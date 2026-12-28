@@ -4,6 +4,16 @@ const FICHIERS = {};
 const CACHE = `preditems-${VERSION}`;
 const MANIFESTE = '__fichiers';
 
+// GitHub peut limiter les demandes trop nombreuses (429) : on patiente puis on réessaie.
+async function telecharger(url) {
+  for (let essai = 1; ; essai++) {
+    const r = await fetch(url, { cache: 'reload' }).catch(() => null);
+    if (r?.ok) return r;
+    if (essai === 5 || (r && r.status !== 429 && r.status < 500)) throw new Error(`${url} : ${r ? r.status : 'réseau coupé'}`);
+    await new Promise((ok) => setTimeout(ok, Math.min(30, Number(r?.headers.get('retry-after')) || 2 ** essai) * 1000));
+  }
+}
+
 self.addEventListener('install', (e) => e.waitUntil((async () => {
   const neuf = await caches.open(CACHE);
   // Les fichiers inchangés sont repris de l'ancienne version : une mise à jour ne retélécharge que le nécessaire.
@@ -16,7 +26,7 @@ self.addEventListener('install', (e) => e.waitUntil((async () => {
       if (await neuf.match(url)) continue;
       let r = null;
       for (const [c, m] of anciens) if (m[url] === empreinte) { r = await c.match(url); if (r) break; }
-      if (!r) { r = await fetch(url, { cache: 'reload' }); if (!r.ok) throw new Error(`${url} : ${r.status}`); }
+      if (!r) r = await telecharger(url);
       await neuf.put(url, r);
     }
   }));

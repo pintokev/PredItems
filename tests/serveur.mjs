@@ -7,6 +7,7 @@ export function servir(dossier, port = 0) {
   const s = createServer(async (q, r) => {
     let p = decodeURIComponent(new URL(q.url, 'http://x').pathname);
     if (!p.startsWith('/PredItems/')) { r.writeHead(404).end(); return; }
+    if (s.refuser?.(p)) { r.writeHead(429, { 'retry-after': '1' }).end(); return; } // imite la limite de GitHub Pages
     p = normalize(p.slice('/PredItems/'.length)); if (p === '.' || p.endsWith('/')) p = 'index.html';
     try { const b = await readFile(join(s.dossier, p)); r.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream', 'cache-control': 'max-age=600' }).end(b); } catch { r.writeHead(404).end('introuvable'); }
   });

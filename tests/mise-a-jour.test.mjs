@@ -23,3 +23,12 @@ test('mise à jour d’une app installée', async () => {
   assert.deepEqual([...new Set(demandes)].filter((x) => !x.endsWith('sw.js')), ['/PredItems/data/corrections.json']);
   await b.close(); await l.fermer();
 });
+
+test('installation malgré un GitHub qui limite les demandes (429)', async () => {
+  const l = await servir(chemin('site')), b = await chromium.launch({ channel: 'chrome' }), p = await b.newPage(); await p.goto(`${l.url}#/a-propos`, { waitUntil: 'commit' });
+  const vus = new Set(); let refus = 0; l.s.refuser = (u) => { if (!/img\/competences\//.test(u) || vus.has(u)) return false; vus.add(u); refus++; return true; }; // chaque image refusée une première fois
+  await p.waitForSelector('html[data-hors-connexion]', { timeout: 110000 }); assert.ok(refus > 50, `${refus} refus`);
+  l.s.dossier = '/nulle/part'; await p.reload(); await p.waitForSelector('html[data-pret]');
+  const manquants = await p.evaluate(async () => { const c = await caches.open((await caches.keys())[0]), l = await (await c.match('__fichiers')).json(), r = []; for (const u of Object.keys(l)) if (!(await c.match(u))) r.push(u); return r; });
+  assert.deepEqual(manquants, []); await b.close(); await l.fermer();
+});
