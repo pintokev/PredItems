@@ -15,16 +15,24 @@ const REGLAGES = {
   items: { garde: 0.74, cote: 176, qualite: 82 },
   heros: { garde: 1, cote: 192, qualite: 78 },
   competences: { garde: 0.86, cote: 80, qualite: 80 },
+  eternels: { garde: 0.8, cote: 320, qualite: 78 },
+  // Pictogrammes blancs sur fond transparent, parfois plus hauts que larges : on les garde entiers.
+  atouts: { entier: true, cote: 176, qualite: 80 },
 };
 
-export async function image(id, genre) {
+export async function image(id, genre, centre = [0.5, 0.5]) {
   const sortie = chemin('img', genre, `${id}.webp`);
   if (existsSync(sortie)) return false;
-  const { garde, cote, qualite } = REGLAGES[genre];
+  const { garde, cote, qualite, entier } = REGLAGES[genre];
   const brut = sharp(await chercher(id));
+  if (entier) {
+    const net = await brut.trim({ background: { r: 0, g: 0, b: 0, alpha: 0 } }).toBuffer();
+    await sharp(net).resize(cote - 16, cote - 16, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).extend({ top: 8, bottom: 8, left: 8, right: 8, background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: qualite, alphaQuality: 80 }).toFile(sortie);
+    return true;
+  }
   const { width: l, height: h } = await brut.metadata();
   const c = Math.round(Math.min(l, h) * garde);
-  await brut.extract({ left: Math.round((l - c) / 2), top: Math.round((h - c) / 2), width: c, height: c })
+  await brut.extract({ left: Math.round((l - c) * centre[0]), top: Math.round((h - c) * centre[1]), width: c, height: c })
     .resize(cote, cote).webp({ quality: qualite, alphaQuality: 80 }).toFile(sortie);
   return true;
 }

@@ -8,8 +8,8 @@ import { comparerNombres } from './nombres.mjs';
 
 const robot = process.argv.includes('--robot'), erreurs = [], avertis = [];
 const erreur = (t) => erreurs.push(t), manque = (t) => (robot ? avertis : erreurs).push(t);
-const [jeu, textes, synergies, lexique, corrections, nouveautes] = ['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes'].map((f) => lire(chemin(`data/${f}.json`)));
-const D = fusionner({ jeu, textes, synergies, lexique, corrections, nouveautes });
+const [jeu, textes, synergies, lexique, corrections, nouveautes, atouts] = ['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes', 'atouts'].map((f) => lire(chemin(`data/${f}.json`)));
+const D = fusionner({ jeu, textes, synergies, lexique, corrections, nouveautes, atouts });
 const image = (d, id, qui) => { const f = chemin('img', d, `${id}.webp`); if (!id || !existsSync(f) || statSync(f).size < 200) erreur(`${qui} : image absente`); };
 const vide = (t) => !t || !String(t).trim();
 const liens = (t, qui) => { for (const m of String(t).matchAll(/\[\[(.*?)\]\]/g)) if (!D.items.has(m[1])) erreur(`${qui} : cite l'item inconnu ${m[1]}`); };
@@ -55,8 +55,26 @@ for (const h of D.heros.values()) {
     for (const p of s.pourquoi.split(/(?<=[.!?])\s+/)) { const k = p.toLowerCase().replaceAll(h.nom.toLowerCase(), '').replace(/\[\[\w+\]\]/g, '').replace(/[^\p{L}\d]+/gu, ' ').trim(); if (k.split(' ').length < 6) continue; if (phrases.has(k)) erreur(`${qui} : phrase déjà utilisée pour ${phrases.get(k)} : « ${p} »`); else phrases.set(k, qui); }
   }
 }
-const revoir = [...D.items.values(), ...[...D.heros.values()].flatMap((h) => h.competences)].filter((i) => i.aRevoir).length;
-console.log(`Version ${D.version} : ${D.items.size} items, ${D.heros.size} héros, ${[...D.heros.values()].reduce((a, h) => a + h.competences.length, 0)} compétences, ${total} synergies, ${D.lexique.length} mots de lexique, ${revoir} textes à revoir.`);
+// ---------- Augments, Éternels et bénédictions ----------
+for (const a of D.atouts.values()) {
+  const qui = `${a.genre} ${a.eternel?.en || (a.genre === 'augment' ? a.heros[0].heros.nom : '')} ${a.en}`.replace(/  +/g, ' ');
+  image(a.dossier, a.icone, qui);
+  if (!a.traduit) manque(`${qui} : nom français absent`);
+  if (!a.effet.length || a.effet.some(vide)) manque(`${qui} : effet complet absent`);
+  else if (!a.aRevoir) for (const p of comparerNombres(a.texte, a.effet.join(' '))) erreur(`${qui} : chiffre ${p}`);
+  if (a.genre !== 'benediction' && !a.aTraduire && vide(a.quand)) erreur(`${qui} : « quand » absent`);
+  if (a.genre === 'eternel' && !a.aTraduire && (vide(a.qui) || !a.pour.length)) erreur(`${qui} : « à qui » absent`);
+}
+for (const e of D.eternels) for (const p of [1, 2]) if (e.benedictions.filter((b) => b.place === p).length !== 3) manque(`${e.en} : ${e.benedictions.filter((b) => b.place === p).length} bénédictions ${p} au lieu de 3`);
+for (const h of D.heros.values()) {
+  // Chaque héros a 3 augments. Un de plus dans les données veut souvent dire qu'un ancien a été retiré du jeu : voir RETIRES dans source.mjs.
+  if (h.augments.length !== 3) manque(`${h.nom} : ${h.augments.length} augments au lieu de 3`);
+  if (h.augments.filter((a) => a.conseille).length !== 1) manque(`${h.nom} : il faut un augment conseillé`);
+  if (h.eternels.length !== 2) manque(`${h.nom} : ${h.eternels.length} Éternels conseillés au lieu de 2`);
+  for (const c of h.eternels) { if (vide(c.pourquoi) || c.pourquoi.length < 60) erreur(`${h.nom} + ${c.eternel.en} : explication trop courte`); if (phrases.has(c.pourquoi)) erreur(`${h.nom} : explication déjà utilisée`); phrases.set(c.pourquoi, h.nom); }
+}
+const revoir = [...D.items.values(), ...D.atouts.values(), ...[...D.heros.values()].flatMap((h) => h.competences)].filter((i) => i.aRevoir).length;
+console.log(`Version ${D.version} : ${D.items.size} items, ${D.heros.size} héros, ${[...D.heros.values()].reduce((a, h) => a + h.competences.length, 0)} compétences, ${total} synergies, ${D.eternels.length} Éternels, ${[...D.atouts.values()].filter((a) => a.genre === 'benediction').length} bénédictions, ${[...D.atouts.values()].filter((a) => a.genre === 'augment').length} augments, ${D.lexique.length} mots de lexique, ${revoir} textes à revoir.`);
 if (avertis.length) console.log(`${avertis.length} avertissements, dont :\n  ${avertis.slice(0, 12).join('\n  ')}`);
 if (erreurs.length) { console.log(`${erreurs.length} ERREURS :\n  ${erreurs.slice(0, 40).join('\n  ')}`); process.exit(1); }
 console.log('CONTRÔLE RÉUSSI : aucune erreur.');

@@ -2,6 +2,12 @@
 import { PROFILS, ligneStats } from './termes.js';
 
 export const TYPES = { effet: 'Son effet', qui: 'À qui il sert', quand: "Quand l'acheter", nom: 'Son nom et ses stats' };
+// Ce qu'on apprend : les genres interrogés, et le nom des types de questions quand il change.
+export const SUJETS = {
+  items: { nom: 'Items', genres: ['fini', 'blason', 'composant', 'conso'], types: TYPES },
+  eternels: { nom: 'Éternels', genres: ['eternel', 'benediction'], types: { effet: 'Son effet', qui: "À qui l'associer", quand: 'Quand le choisir', nom: 'Son nom' } },
+  augments: { nom: 'Augments', genres: ['augment'], types: { effet: 'Son effet', qui: 'À quel héros il appartient', quand: 'Quand le choisir', nom: 'Son nom' } },
+};
 const JOUR = 86400000;
 // Délai avant de revoir un item, selon le nombre de réussites de suite.
 export const DELAIS = [0, 1, 3, 7, 16, 35].map((j) => j * JOUR);
@@ -11,6 +17,10 @@ export const progresVide = () => ({ v: 1, fiches: {} });
 const cle = (id, type) => `${id}:${type}`;
 
 export function typesPossibles(i) {
+  const pret = !i.aTraduire && !i.aRevoir;
+  if (i.genre === 'eternel') return pret ? ['effet', 'qui', 'quand', 'nom'] : ['nom'];
+  if (i.genre === 'augment') return pret ? ['effet', 'qui', 'quand', 'nom'] : ['qui', 'nom'];
+  if (i.genre === 'benediction') return pret ? ['effet', 'qui', 'nom'] : ['qui'];
   if (i.aTraduire || i.aRevoir) return ['nom'];
   if (i.genre === 'conso') return ['effet', 'nom'];
   if (i.genre === 'composant') return i.effets.some((e) => e.texte) ? ['effet', 'nom'] : ['nom'];
@@ -32,8 +42,8 @@ export const niveau = (progres, id, type) => progres.fiches[cle(id, type)]?.b ||
 const melanger = (l, alea) => { const t = [...l]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(alea() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
 
 // Une séance pioche, dans cet ordre : les ratés du moment, ce qui est à revoir aujourd'hui, puis du nouveau.
-export function creerSeance({ items, progres, types = Object.keys(TYPES), longueur = 10, genres = ['fini', 'blason', 'composant', 'conso'], alea = Math.random, maintenant = () => Date.now() }) {
-  const rang = { fini: 0, blason: 1, composant: 2, conso: 3 };
+export function creerSeance({ items, tous, progres, types = Object.keys(TYPES), longueur = 10, genres = ['fini', 'blason', 'composant', 'conso'], alea = Math.random, maintenant = () => Date.now() }) {
+  const rang = { fini: 0, blason: 1, composant: 2, conso: 3, eternel: 0, benediction: 1, augment: 0 };
   const listeItems = [...items].filter((i) => genres.includes(i.genre) && typesPossibles(i).some((t) => types.includes(t)));
   const parId = new Map(listeItems.map((i) => [i.id, i]));
   const ordreNeuf = melanger(listeItems, alea).sort((a, b) => rang[a.genre] - rang[b.genre]);
@@ -76,7 +86,7 @@ export function creerSeance({ items, progres, types = Object.keys(TYPES), longue
       if (this.finie) return null;
       const c = choisir(); if (!c) return null;
       vus.add(c.id); dernier = c.id;
-      return { ...fabriquer(parId.get(c.id), c.type, listeItems.length > 12 ? listeItems : [...items], niveau(progres, c.id, c.type), alea), revient: !!c.revient };
+      return { ...fabriquer(parId.get(c.id), c.type, tous || (listeItems.length > 12 ? listeItems : [...items]), niveau(progres, c.id, c.type), alea), revient: !!c.revient };
     },
     repondre(question, juste) {
       posees++; if (juste) justes++;
@@ -87,7 +97,7 @@ export function creerSeance({ items, progres, types = Object.keys(TYPES), longue
   };
 }
 
-const partage = (a, b) => a.tags.filter((t) => b.tags.includes(t)).length + (a.pour[0] === b.pour[0] ? 1.5 : 0) + Object.keys(a.stats).filter((s) => b.stats[s]).length * 0.4 + (a.genre === b.genre ? 1 : 0);
+const partage = (a, b) => a.tags.filter((t) => b.tags.includes(t)).length + (a.pour[0] === b.pour[0] ? 1.5 : 0) + Object.keys(a.stats).filter((s) => b.stats[s]).length * 0.4 + (a.genre === b.genre ? 1 : 0) + (a.eternel && a.eternel === b.eternel ? 2 : 0);
 
 // Mauvaises réponses : au début elles n'ont rien à voir, puis elles se ressemblent de plus en plus.
 export function leurres(item, candidats, niv, alea, n = 3, texte = (i) => i.id) {
@@ -100,6 +110,7 @@ export function leurres(item, candidats, niv, alea, n = 3, texte = (i) => i.id) 
 }
 
 export function fabriquer(i, type, tous, niv = 0, alea = Math.random) {
+  if (['eternel', 'benediction', 'augment'].includes(i.genre)) return questionAtout(i, type, tous, niv, alea);
   const memes = tous.filter((x) => x.genre === i.genre && !x.aTraduire && !x.aRevoir);
   const bloc = (enonce, forme, texte, candidats) => {
     const faux = leurres(i, candidats, niv, alea, 3, texte);
@@ -118,4 +129,27 @@ export function fabriquer(i, type, tous, niv = 0, alea = Math.random) {
   const avecStats = Object.keys(i.stats).length > 0 && alea() < 0.45;
   if (avecStats) return { ...bloc('Quelles statistiques donne-t-il ?', 'phrase', (x) => ligneStats(x.stats), memes.filter((x) => Object.keys(x.stats).length)), variante: 'stats' };
   return { ...bloc("Comment s'appelle cet item ?", 'court', (x) => x.fr, memes), variante: 'nom' };
+}
+
+// Éternels, bénédictions et augments. « indice » s'affiche sous l'image : plusieurs bénédictions partagent le même dessin, leur nom est donc écrit.
+function questionAtout(a, type, tous, niv, alea) {
+  const memes = tous.filter((x) => x.genre === a.genre), prets = memes.filter((x) => typesPossibles(x).includes(type));
+  const q = (enonce, forme, texte, candidats, plus) => ({ id: a.id, type, enonce, forme, bonne: texte(a), choix: melanger([texte(a), ...leurres(a, candidats, niv, alea, 3, texte).map(texte)], alea), ...plus });
+  const parmi = (bonne, autres) => ({ bonne, choix: melanger([bonne, ...melanger([...new Set(autres)].filter((x) => x !== bonne), alea).slice(0, 3)], alea) });
+  if (a.genre === 'augment') {
+    const x = a.heros[0].heros, siens = x.augments; // les trois augments du même héros : exactement le choix à faire en jeu
+    if (type === 'qui') return { id: a.id, type, enonce: 'À quel héros appartient cet augment ?', forme: 'court', indice: a.fr, ...parmi(x.nom, tous.filter((k) => k.genre === 'augment').map((k) => k.heros[0].heros.nom)) };
+    if (type === 'effet') return q(`Que fait cet augment de ${x.nom} ?`, 'phrase', (k) => k.resume, siens.filter((k) => typesPossibles(k).includes('effet')));
+    if (type === 'quand') return q(`Quand choisir cet augment de ${x.nom} ?`, 'phrase', (k) => k.quand, siens.filter((k) => typesPossibles(k).includes('quand')), { indice: a.fr });
+    return q(`Comment s'appelle cet augment de ${x.nom} ?`, 'court', (k) => k.fr, siens);
+  }
+  if (a.genre === 'benediction') {
+    if (type === 'qui') return { id: a.id, type, enonce: 'De quel Éternel vient cette bénédiction ?', forme: 'court', indice: a.fr, neutre: true, ...parmi(a.eternel.fr, tous.filter((k) => k.genre === 'benediction').map((k) => k.eternel.fr)) };
+    if (type === 'effet') return q('Que fait cette bénédiction ?', 'phrase', (k) => k.resume, prets, { indice: a.fr });
+    return q('Quelle bénédiction a cet effet ?', 'court', (k) => k.fr, prets, { indice: a.resume, long: true });
+  }
+  if (type === 'effet') return q('Que fait cet Éternel ?', 'phrase', (k) => k.resume, prets);
+  if (type === 'qui') return { id: a.id, type, enonce: 'Quel profil en profite le plus ?', forme: 'court', indice: a.fr, ...parmi(PROFILS[a.pour[0]], Object.keys(PROFILS).filter((p) => !a.pour.includes(p)).map((p) => PROFILS[p])) };
+  if (type === 'quand') return q('Dans quelle situation le choisir ?', 'phrase', (k) => k.quand, prets, { indice: a.fr });
+  return q("Comment s'appelle cet Éternel ?", 'court', (k) => k.fr, memes);
 }

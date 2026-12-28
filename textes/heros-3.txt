@@ -81,7 +81,7 @@
 -Vengeance: Un corbeau explosif accompagne régulièrement ton prochain tir.
 +Imperator|3|Purge|Demolisher,Terminus|Purge utilise près de cinq fois ta puissance physique et peut être critique, comme Mercy. L'item donne beaucoup de l'une et améliore l'autre.
 +Terminus|3|Purge|Imperator,Demolisher|Purge et Mercy profitent toutes deux du vol de vie. Entourée d'ennemis, tu récupères tellement que l'excédent te sert de bouclier.
-+Demolisher|3|Bolt|Imperator,Vanquisher|Tout ton kit est physique. Quand les adversaires achètent de l'armure, il te permet de continuer à les tuer à la même vitesse.
++Demolisher|3|Bolt|Imperator,Vanquisher|Tous tes dégâts sont physiques. Quand les adversaires achètent de l'armure, il te permet de continuer à les tuer à la même vitesse.
 +Vanquisher|2|ShadowGlide|Imperator,Demolisher|Chaque élimination remet Shadow Glide à zéro. Achever plus tôt, c'est esquiver plus tôt, et passer à la victime suivante.
 +Solaris|2|Mercy|Imperator,Ashbringer|Mercy ou une esquive, puis un tir renforcé qui soigne. Kira lance des compétences assez souvent pour le garder toujours prêt.
 +Ashbringer|2|Mercy|Solaris,Imperator|Mercy descend sous cinq secondes d'attente. Chaque tir la rapproche encore, et chaque Mercy ajoute trois marques de Vengeance.
@@ -264,7 +264,7 @@
 +Crescelia|3|PhotonDisruptor|Timewarp,TaintedScepter|Le support gagne peu d'or. Drone, tir sur le héros d'en face, douze pièces d'or : tes prochains items arrivent plus tôt.
 +TaintedScepter|2|PhotonDisruptor|Megacosm,Caustica|Le rayon de Photon Disruptor balaie une longue ligne et réduit les soins de chacun, sans que tu quittes l'abri de ton carry.
 +Megacosm|2|IonStrike|TaintedScepter,Caustica|Ennemis enfermés, donc obligés de brûler jusqu'au bout. Tes dégâts deviennent sérieux même avec peu de puissance magique.
-+SpectralSchematics|2|StasisBomb|Dynamo,Timewarp|Deux étourdissements dans ton kit, et une cage pour les réussir. Chacun ajoute des dégâts sur les PV actuels de la cible.
++SpectralSchematics|2|StasisBomb|Dynamo,Timewarp|Deux étourdissements parmi tes compétences, et une cage pour les réussir. Chacun ajoute des dégâts sur les PV actuels de la cible.
 +OblivionCrown|1|PhotonDisruptor|Caustica,WraithLeggings|À réserver au milieu ou à une partie gagnée : Dekker fait mal avec beaucoup de puissance, mais ce n'est pas son premier travail.
 +Combustion|2|StasisBomb|TaintedScepter,Crescelia|L'ennemi étourdi au milieu de ses sbires reçoit l'explosion bonus avec eux. Bon moyen d'aider ton carry à pousser sa voie.
 +Vanguardian|2|RocketBoots|Dynamo,VortexStone|Rocket Boots accélère ton groupe, l'aura le rend plus dur. Tu deviens la personne à côté de qui tout le monde veut se battre.

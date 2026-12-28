@@ -189,13 +189,21 @@ export function autresHeros(D, h, items, n = 5) {
 
 // ---------- Partage ----------
 export const EMPLACEMENTS = 6;
-export function versLien(b) { return `#/build/${b.heros}/${b.blason || '-'}/${b.items.join(',') || '-'}${b.nom ? `/${encodeURIComponent(b.nom)}` : ''}`; }
+// Augment, Éternel et bénédictions sont écrits par la fin de leur identifiant : « AmbushRange,Thraex,TheKing,GoldenMane ».
+const court = (id) => (!id ? '-' : id.startsWith('Perk_') ? id.split('_').slice(2).join('_') : id.split('_').at(-1));
+export function versLien(b) {
+  const atouts = [b.augment, b.eternel, ...(b.benedictions || [])].map(court), choisis = atouts.some((a) => a !== '-');
+  return `#/build/${b.heros}/${b.blason || '-'}/${b.items.join(',') || '-'}${b.nom || choisis ? `/${encodeURIComponent(b.nom || '-')}` : ''}${choisis ? `/${atouts.join(',')}` : ''}`;
+}
 export function depuisLien(D, p) {
-  const [heros, blason, items, nom] = p;
+  const [heros, blason, items, nom, atouts] = p, H = D.heros.get(heros);
   if (!D.heros.has(heros)) return null;
   const l = [];
   for (const id of (items || '').split(',')) { const i = D.items.get(id); if (i && i.genre !== 'blason' && l.length < EMPLACEMENTS && !l.includes(id)) l.push(id); }
   const c = D.items.get(blason);
   let titre = ''; try { titre = decodeURIComponent(nom || '').slice(0, 60); } catch { /* lien abîmé : on ignore le nom */ }
-  return { heros, blason: c?.genre === 'blason' ? blason : null, items: l, nom: titre };
+  if (atouts && titre === '-') titre = '';
+  const [a, e, ...b] = (atouts || '').split(','), E = (D.eternels || []).find((x) => court(x.id) === e);
+  return { heros, blason: c?.genre === 'blason' ? blason : null, items: l, nom: titre, augment: (a && H.augments.find((x) => court(x.id) === a)?.id) || null, eternel: E?.id || null,
+    benedictions: [1, 2].map((n) => (E && E.benedictions.find((x) => x.place === n && court(x.id) === b[n - 1])?.id) || null) };
 }

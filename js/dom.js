@@ -30,6 +30,8 @@ export function ajouter(el, enfants) {
 const image = (dossier, id, cote, alt, paresseux) => h('img', { src: `img/${dossier}/${id}.webp`, width: String(cote), height: String(cote), alt, loading: paresseux ? 'lazy' : 'eager', decoding: 'async', draggable: 'false' });
 export const imgItem = (i, cote = 64, alt = '', paresseux = true) => image('items', i.icone, cote, alt, paresseux);
 export const imgHeros = (x, cote = 64, alt = '', paresseux = true) => image('heros', x.icone, cote, alt, paresseux);
+// Portrait d'un Éternel, ou pictogramme blanc posé sur une pastille à la couleur de l'Éternel.
+export const imgAtout = (a, cote = 54, alt = '', paresseux = true) => { const m = image(a.dossier, a.icone, cote, alt, paresseux); if (a.genre === 'eternel') m.classList.add('portrait'); else { m.classList.add('picto'); m.style.setProperty('--teinte', a.teinte); } return m; };
 export const imgComp = (c, cote = 28, alt = '') => image('competences', c.icone, cote, alt, true);
 
 // Texte enrichi : [[Item]] devient un lien avec le nom actuel, les mots du lexique deviennent cliquables.

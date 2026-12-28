@@ -3,10 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chemin, lire } from '../scripts/commun.mjs';
 import { fusionner, filtrer, FILTRES_VIDES } from '../js/fusion.js';
-import { creerSeance, progresVide, typesPossibles, TYPES, ECART_RATE, DELAIS } from '../js/quiz-moteur.js';
+import { creerSeance, progresVide, typesPossibles, TYPES, SUJETS, ECART_RATE, DELAIS } from '../js/quiz-moteur.js';
 import { totaux, suggerer, alertes, autresHeros, ordreConseille, versLien, depuisLien, incompatibles } from '../js/conseils.js';
 
-const src = Object.fromEntries(['jeu', 'textes', 'synergies', 'lexique', 'nouveautes'].map((f) => [f, lire(chemin(`data/${f}.json`))]));
+const src = Object.fromEntries(['jeu', 'textes', 'synergies', 'lexique', 'nouveautes', 'atouts'].map((f) => [f, lire(chemin(`data/${f}.json`))]));
 const D = fusionner({ ...src, corrections: { noms: {}, synergies: {} } });
 const items = [...D.items.values()], I = (id) => D.items.get(id), H = (id) => D.heros.get(id);
 let g = 7; const alea = () => { g = (g * 16807) % 2147483647; return g / 2147483647; };
@@ -94,11 +94,55 @@ test('totaux : Eden et Legion convertissent la vitesse d’attaque, la limite ne
 });
 test('partage : le lien redonne le même build, un lien abîmé ne casse rien', () => {
   const b = { heros: 'Grux', blason: items.find((i) => i.genre === 'blason').id, items: ['SkySplitter', 'Rapture'], nom: 'Mon build / été 100 % <b>' };
-  assert.deepEqual(depuisLien(D, versLien(b).replace('#/build/', '').split('/')), b);
+  const rien = { augment: null, eternel: null, benedictions: [null, null] }, relire = (x) => depuisLien(D, versLien(x).replace('#/build/', '').split('/'));
+  assert.deepEqual(relire(b), { ...b, ...rien }); assert.deepEqual(versLien({ ...b, ...rien }), versLien(b)); // un ancien build enregistré garde le même lien
+  // Augment, Éternel et bénédictions : pour les 57 héros et leurs deux choix conseillés, avec ou sans nom de build.
+  for (const h of D.heros.values()) for (const a of h.augments) for (const c of h.eternels) for (const nom of ['', 'Été / 2']) {
+    const x = { heros: h.id, blason: null, items: [], nom, augment: a.id, eternel: c.eternel.id, benedictions: c.benedictions.map((k) => k.id) }; assert.deepEqual(relire(x), x);
+  }
+  const partiel = { ...b, augment: null, eternel: 'Eternal_Vermis', benedictions: [null, D.eternels.find((e) => e.id === 'Eternal_Vermis').benedictions.find((k) => k.place === 2).id] }; assert.deepEqual(relire(partiel), partiel);
+  // L'augment d'un autre héros, ou une bénédiction d'un autre Éternel, est ignoré.
+  assert.deepEqual(relire({ ...b, augment: H('Khaimera').augments[0].id, eternel: 'Eternal_Vermis', benedictions: [D.eternels.find((e) => e.id === 'Eternal_Vesh').benedictions[0].id, null] }), { ...b, augment: null, eternel: 'Eternal_Vermis', benedictions: [null, null] });
   assert.equal(depuisLien(D, ['Inconnu']), null);
   assert.deepEqual(depuisLien(D, ['Grux', 'nimporte', 'Faux,SkySplitter,SkySplitter', '%E0%A4%A'])?.items, ['SkySplitter']);
 });
 test('totaux : cas simple recalculé à la main', () => {
   const t = totaux(H('Grux'), 1, [I('SkySplitter')]), b = H('Grux').base;
   assert.equal(t.PHYSIQUE, 35); assert.equal(t.VITESSE_ATT, b.VA[0] + 30); assert.equal(t.PV, b.PV[0]); assert.equal(t.PRIX, 3100);
+});
+
+const atouts = [...D.atouts.values()];
+test('augments, Éternels et bénédictions : tout est là, rattaché au bon héros ou au bon Éternel', () => {
+  assert.equal(D.eternels.length, 16); assert.ok(D.eternels.every((e) => [1, 2].every((p) => e.benedictions.filter((b) => b.place === p).length === 3)));
+  for (const h of D.heros.values()) { assert.equal(h.augments.length, 3, h.nom); assert.equal(h.augments.filter((a) => a.conseille).length, 1, h.nom); assert.equal(h.eternels.length, 2, h.nom);
+    for (const c of h.eternels) { assert.deepEqual(c.benedictions.map((b) => [b.eternel, b.place]), [[c.eternel, 1], [c.eternel, 2]]); assert.ok(c.eternel.heros.some((x) => x.heros === h)); } }
+  assert.ok(atouts.every((a) => a.effet.length && a.traduit && !a.aRevoir && !a.aTraduire));
+});
+test('quiz des Éternels et des augments : une seule bonne réponse, aucun doublon, et la bonne', () => {
+  for (const [sujet, S] of Object.entries(SUJETS)) { if (sujet === 'items') continue;
+    for (const type of Object.keys(S.types)) {
+      const s = creerSeance({ items: [...items, ...atouts], progres: progresVide(), types: [type], longueur: 0, genres: S.genres, alea }), vus = new Set();
+      for (let k = 0; k < 260; k++) {
+        const q = s.suivante(), a = D.atouts.get(q.id); assert.ok(S.genres.includes(a.genre)); vus.add(a.genre); assert.equal(q.type, type); assert.ok(typesPossibles(a).includes(type));
+        const n = a.genre === 'augment' && type !== 'qui' ? 3 : 4; assert.equal(new Set(q.choix).size, n, `${q.id} ${type}`); assert.equal(q.choix.length, n);
+        const x = a.heros[0]?.heros, juste = { effet: a.resume, quand: a.quand, nom: a.fr, qui: a.genre === 'augment' ? x.nom : a.genre === 'benediction' ? a.eternel.fr : null }[type]; if (juste) assert.equal(q.bonne, juste); assert.ok(q.choix.includes(q.bonne));
+        if (a.genre === 'augment' && type !== 'qui') { const siens = x.augments.map((b) => ({ effet: b.resume, quand: b.quand, nom: b.fr })[type]); assert.deepEqual([...q.choix].sort(), [...siens].sort()); assert.ok(q.enonce.includes(x.nom)); }
+        // Un dessin partagé ne suffit pas à reconnaître une bénédiction : la question donne toujours son nom ou son effet, jamais la réponse.
+        if (a.genre === 'benediction') { assert.ok(q.indice); assert.notEqual(q.indice, q.bonne); }
+        s.repondre(q, true);
+      }
+      assert.deepEqual([...vus].sort(), type === 'quand' && sujet === 'eternels' ? ['eternel'] : [...S.genres].sort());
+    } }
+});
+test('quiz : refaire un ou deux ratés propose toujours assez de réponses', () => {
+  const tous = [...items, ...atouts];
+  for (const [ids, n] of [[['SkySplitter'], 4], [['SkySplitter', 'Rebirth'], 4], [['Eternal_Vermis'], 4], [['Blessing_Vermis_Brace'], 4]]) for (const type of ['effet', 'nom']) {
+    const l = ids.map((id) => D.items.get(id) || D.atouts.get(id)), s = creerSeance({ items: l, tous, progres: progresVide(), types: [type], longueur: l.length, genres: l.map((i) => i.genre), alea });
+    for (let q; (q = s.suivante()); s.repondre(q, true)) { assert.ok(ids.includes(q.id)); assert.equal(q.choix.length, n, `${q.id} ${type}`); }
+  }
+});
+test('un augment ou un Éternel changé par un patch est « à revoir » et sort des questions sur son effet', () => {
+  const jeu = structuredClone(src.jeu); jeu.eternels.find((e) => e.id === 'Eternal_Vermis').emp = 'autre'; jeu.heros.find((h) => h.id === 'Khaimera').augments[0].emp = 'autre';
+  const E = fusionner({ ...src, jeu, corrections: { noms: { Eternal_Vermis: 'Le Ver' }, synergies: {} } }), v = E.atouts.get('Eternal_Vermis');
+  assert.equal(v.aRevoir, true); assert.equal(v.fr, 'Le Ver'); assert.ok(v.cherche.includes('vermis')); assert.deepEqual(typesPossibles(v), ['nom']); assert.equal([...E.atouts.values()].filter((a) => a.aRevoir).length, 2);
 });

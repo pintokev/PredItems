@@ -1,0 +1,90 @@
+@Khaimera
+*!AmbushRange|Embuscade féroce|La portée d'Ambush augmente de 10 %.|Le plus joué : tu attrapes des proies qui se croyaient hors de portée.
+*JungleInvasion|Invasion de la jungle|Dans la jungle, tu gagnes 3 à 17 de puissance physique selon ton niveau. / Dans la jungle ennemie, ce bonus double : 6 à 34.|Quand tu comptes te battre surtout dans la jungle, et voler les camps d'en face.
+*MinionRegen|Rôdeur de voie|Ancestral Fury donne aussi de la rage contre les sbires. / Sa régénération de PV est réduite de 25/15/5/0 % aux niveaux 1/6/11/16.|Seulement pour jouer Khaimera sur une voie, pas dans la jungle.
+>Lotus|EarlyBloom|PrimaDonna|Tu cherches les éliminations toute la partie, et chacune augmente ta force. Prima Donna augmente encore les dégâts d'Unleash, si tu sautes au bon moment.
+>Thraex|TheKing|GoldenMane|Tu te colles à une seule cible. Grâce à la marque, tu frappes plus fort et tu encaisses mieux, et toutes les attaques d'Unleash rapportent de l'or.
+@Huntress
+*!EnhancedMercy|Porteuse de pitié|Mercy coûte 10 de mana en moins. / Quand elle inflige des dégâts, la recharge en cours des compétences de Kira baisse de 0,75 s.|Le plus joué : tu tires et tu esquives plus souvent.
+*HealingPurge|Purge siphonnante|Purge te rend en PV 25 % des dégâts infligés aux héros.|Quand on te saute dessus : Purge te soigne au milieu du combat.
+*ImprovedRaven|Lenore|Shadow Glide rend le corbeau de Nevermore disponible aussitôt. / Ce corbeau inflige en plus 30 % de ta puissance physique.|Pour faire très mal juste après une esquive.
+>Weald|Forage|Taproot|Tes attaques de base te soignent selon ta puissance, et Weald finit les cibles que Dusk a presque tuées.
+>Xyris|Furor|Eviscerate|Eviscerate renforce tes premiers tirs sur une cible intacte, et Furor te fait poser tes marques plus vite au début du combat.
+@Kwang
+*AscensionOfTheHeavens|Tacticien céleste|La recharge de Fury of the Heavens est réduite de 20 s. / Kwang ne récupère plus son épée en rentrant à la base.|Pour ruser : laisse l'épée sur place, puis reviens te téléporter dessus.
+*SalvationOfTheHeavens|Aura des cieux|Tu gagnes 5 % d'omnivampirisme. / Les héros alliés proches en gagnent 4 %.|Quand ton équipe se bat groupée autour de toi.
+*!TempestOfTheHeavens|Pourfendeur des cieux|Strike of the Heavens inflige 25 % de dégâts en plus et réduit tes recharges de 25 % de plus.|Presque toujours : c'est le cœur de ton enchaînement.
+>Lotus|Flawless|Fragrance|Tu lances sans arrêt tes compétences au contact : chacune qui touche un héros te soigne grâce à Flawless, et ton équipe avec toi. Fragrance renforce la foudre et les dégâts bruts de l'épée.
+>Vesh|Lich|MindRot|Tes coups de foudre sont magiques et reviennent vite. Vesh les prolonge, et Lich te rend des PV pendant les longs échanges d'offlane.
+@Trooper
+*!AttackZone|Garder l'avantage|Chaque élimination fait apparaître un Rally Point à l'endroit où la cible est morte. / Rally Point ne régénère plus de PV, mais augmente la cadence de tir de Legion de 14/18/22/26/30 % et donne à tes alliés 10/12,5/15/17,5/20 % de vitesse d'attaque.|Quand ton équipe enchaîne les éliminations.
+*HeavyBasics|Gros calibre|Le temps entre deux tirs passe à 0,75 s, mais chaque tir inflige 300 % de ses dégâts et porte 100 unités plus loin. / Le chargeur n'a plus que 6 balles.|Quand tu préfères peu de tirs, mais très lourds.
+*NapalmZone|Terre brûlée|Les explosions de Frag Order et des mines de Saturation Charge laissent du napalm. Orbital Sanction en crée toutes les 0,5 s. / Le napalm inflige 6 dégâts physiques (+7 % de ta puissance physique bonus) toutes les 0,5 s et dure 3 s.|Pour jouer Legion avec ses compétences et tenir une zone.
+>Xyris|Dominance|Eviscerate|Les mines nettoient vite les sbires et font grandir Xyris. Eviscerate renforce une première grenade bien placée sur une cible intacte.
+>Thraex|AlphasCourt|RallyingRoar|Tu tires de loin sur la même cible, qui te fait moins mal en retour. Ton ultime accélère toute ton équipe pour la poursuite.
+@LtBelica
+*BombDamage|Bombes dévastatrices|Void Bomb inflige 15 % de dégâts en plus aux cibles isolées.|Au mid, où ton adversaire est souvent seul.
+*MagicalOnHit|Balles à impulsion|Les attaques de base de Lt. Belica infligent aussi 10 % de ta puissance magique et 12 % de ta puissance physique en dégâts à l'impact.|Pour un build d'attaques de base, plus rare.
+*!PassiveExperience|Vétéran du combat|Tu te déplaces 2,5 % plus vite. / Chaque seconde, tu gagnes 0,1 à 2 points d'expérience, selon ton niveau.|Celui qui gagne le plus souvent au mid, et le plus joué en support.
+>Lotus|EarlyBloom|Immaculate|Vétéran du combat et Early Bloom te donnent tous deux de l'avance en niveaux. Tu as donc tes compétences au maximum avant les autres.
+>Vesh|TitheOfDeath|MindRot|Void Bomb explose deux fois à son rang maximum, et chaque explosion laisse des dégâts. Tes éliminations te rendent du mana.
+@Swiftpaw
+*FerociousFlight|Vol féroce|Pour chaque ennemi touché par Maco Fly!, Maco gagne un bouclier de 20/40/60/80/100 de plus (+15 % de ta puissance magique) (+1 % de tes PV), et la recharge baisse de 1,5 s. / Contre une cible qui n'est pas un héros, cet effet est réduit de 80 %.|Quand tu sautes au milieu des ennemis pour engager.
+*!Longshot|Tir lointain|Les dégâts de Maco Sparkle! augmentent avec la distance parcourue, de 100 % à 200 %.|Si tu vises bien de loin : ta gemme étourdit déjà plus longtemps avec la distance.
+*Shatterbloom|Floraison éclatée|L'explosion de Maco Strike! laisse une zone qui soigne de 20/30/40 PV (+4,5 % de ta puissance magique) toutes les 0,25 s pendant 5 s.|Quand ton équipe se bat groupée autour de ton ultime.
+=Exarch|Illumination|Omnipresent|Maco Gift! soigne un allié et le rend plus rapide à attaquer. Omnipresent s'ajoute à Mach Speed!, qui récompense déjà la course.
+=Aion|BottomlessVial|ArcaneResonance|Tu lances beaucoup de petites compétences : Aion te rend du mana, et Arcane Resonance fait revenir tes soins plus vite.
+@Morigesh
+*!CursedInfestation|Infestation maudite|Hive inflige 10 % de dégâts en plus et sa portée augmente de 10 %.|Le plus joué : simple, et utile du début à la fin.
+*Ritual|Rituel de mort|Curse rend à Morigesh 70/80/90 % des dégâts infligés. / Chaque élimination réduit sa recharge de 20 s.|Quand ton équipe tue beaucoup : ton ultime revient très vite.
+*SpiritShred|Lambeaux d'esprit|Chaque attaque de base de Morigesh retire 3,5 % d'armure magique pendant 4 s, jusqu'à 5 fois.|Contre des ennemis à grosse armure magique, si tu oses attaquer de près.
+>Aion|BottomlessVial|RunicFocus|Tu lances Hive et Mark en boucle, de loin. Aion paie tes sorts et te donne de l'or à chaque héros touché.
+>Vesh|Lich|MindRot|Ton poison retire déjà des PV avec le temps, et Vesh en ajoute par-dessus. Lich te soigne sur la voie, où tu es fragile.
+@Wood
+*ExtractCDR|Extracteur de cauchemars|Lancer une compétence réduit de 20 % la recharge d'Extract.|En offlane : tu te soignes et tu frappes fort plus souvent.
+*!Nightstalker|Rôdeur nocturne|Le bonus de vitesse de déplacement d'Eclipse passe à 70/120/200 %.|De loin le plus joué en support : personne ne t'échappe dans le noir.
+*TerrainHookshot|Racines effroyables|Si Abduct touche un décor, Mourn se tire jusqu'à lui.|Pour surprendre ou t'enfuir par-dessus les murs.
+>Krix|FesteringWounds|Cannibalism|Extract frappe et soigne selon tes PV, que Krix fait grandir. Contagion blesse tes ennemis en continu et coupe donc leurs soins.
+>Exarch|Preservation|DelayedFate|Contagion soigne tes alliés, et Eclipse en couvre toute la carte : Exarch renforce alors l'équipe entière.
+@Murdock
+*!JusticesReach|Le bras de la justice|Shots Fired traverse les ennemis et porte 250 unités plus loin.|Le plus joué : ton tir chargé touche toute la vague et le héros derrière.
+*LockdownProtocol|Coup de filet|Tu peux garder 2 charges de Static Trap de plus, et tes pièges sont 20 % plus larges.|Celui qui gagne le plus souvent, si tu places bien tes pièges autour de toi.
+*SharpShot|Loi martiale|Long Arm of the Law inflige 15 % de dégâts en plus et rapporte 50 or quand il tue un héros.|Si tu aimes finir les blessés de très loin.
+>Weald|DryadsBoon|WindRider|Tes attaques de base raccourcissent l'attente entre deux pièges. Les cibles immobilisées tombent vite sous le seuil de Weald.
+>Xyris|Dominance|BoneCollector|Shots Fired tue bien les sbires, donc Xyris grandit vite. Les coups critiques de Bone Collector servent toute la fin de partie.
+@Muriel
+*!AlacrityAllyCD|Réinitialisation|Donner un bouclier à un héros avec Alacrity réduit de 1,5 s la recharge en cours de ses compétences.|Celui qui gagne le plus souvent, surtout avec un allié qui dépend de ses compétences.
+*SerenityManaBurn|Annuleur d'essence|Serenity chargée à fond retire aussi 10 de mana (+3/4,5/6/7,5/9 % du mana actuel de la cible) et l'inflige en dégâts bruts.|Contre des mages ou des supports qui ont beaucoup de mana.
+*UltimateGround|Sacro-saint|Lancer Reversal Of Fortune sur un allié crée aussitôt une Consecrated Ground à cet endroit, à son niveau actuel.|Pour sauver un allié qui se bat dans une petite zone.
+>Exarch|Illumination|Omnipresent|Tu donnes des boucliers sans arrêt, et chacun rend ton tireur plus rapide et plus fort. Omnipresent t'aide à revenir vite près de lui.
+>Exarch|Preservation|Fervour|Pour rester en vie : les soins que tu reçois sont plus forts, et tes attaques de base vous soignent, toi et les alliés autour de toi.
+@Narbash
+*!PercussiveTear|Déchirure percutante|Chaque coup de Crash Bang Boom! retire 2,5 % d'armure physique et magique pendant 3 s.|Le plus joué : ton ultime prépare le terrain pour toute l'équipe.
+*PhysPowerAura|Hymne de guerre|Les compétences de Narbash soignent 50 % de moins. / L'aura de soin donne 5/7/9/11/13 de puissance physique. / Le soin de March! donne aussi 14/23/32/41/50 de puissance physique.|Quand ton équipe est pleine de héros physiques et préfère frapper que se soigner.
+*PickableThunk|Thonk|La baguette de Thunk tombe au sol quand elle touche un ennemi. / Si Narbash la ramasse, il récupère 35 % de la recharge et 50 % du coût en mana.|Si tu te bats de près : tu étourdis bien plus souvent.
+>Exarch|Illumination|DelayedFate|Ta musique soigne tout le monde autour de toi en permanence : le bonus d'Exarch reste donc actif sur toute l'équipe.
+>Exarch|Revelation|Omnipresent|Chaque compétence lancée raccourcit les autres, et tu cours encore plus vite entre deux combats, avec ton équipe derrière toi.
+@Weaver
+*StealthDash|Fantôme dans la machine|Après la ruée d'Erase Vector, tu deviens invisible pendant 1 s.|Pour entrer et sortir d'un combat sans te faire attraper.
+*!TakedownPower|RAM|Chaque élimination te donne 5 de puissance magique et 25 % de régénération de mana de base, sans limite. / À 3 charges, tu te déplaces 5 % plus vite. / Mourir te fait perdre 50 % de tes charges, arrondies au-dessus.|Celui qui gagne le plus souvent : chaque élimination augmente ta puissance.
+*TrinketWallHack|Dox|Ta balise est remplacée par Dox, qui te donne 5 % de puissance magique et 15 % de mana max en plus. / L'activer te montre les héros ennemis à moins de 3000 unités pendant 4 s.|Quand on te surprend souvent, ou pour préparer une embuscade.
+>Vesh|Lich|Phylactery|Final Thread te fait enchaîner les compétences surchargées : Phylactery te protège et fait avancer tes recharges pendant ce temps.
+=Lotus|Masterpiece|Fragrance|L.I.N.X fait des dégâts bruts au retour, que Fragrance augmente. RAM et Lotus grandissent tous les deux avec tes éliminations.
+@Phase
+*AllyManaRegen|Soutien psychique|Essence Catalyst rend aussi à ton allié lié 12 % de son mana manquant sur la durée.|Quand ton allié lié manque souvent de mana.
+*!HealingUlt|Lien fraternel|Hyperflux donne 10 % de vitesse de déplacement de plus et une régénération de 1,2 % des PV pendant sa durée.|Le plus joué : ton allié renforcé survit plus longtemps.
+*LethalBeam|Éclair final|Energy Lance est 30 % plus courte, mais inflige 20/30/40/50/70 % de dégâts en plus.|Pour jouer Phase de façon agressive, de près.
+>Exarch|Revelation|Fervour|Ton passif soigne ton allié à chaque compétence : le bonus d'Exarch ne tombe jamais. Il s'ajoute à la vitesse d'Hyperflux.
+=Aion|Sacrifice|ArcaneResonance|Energy Lance touche longtemps et rapporte de l'or. Le mana gagné te permet de renouveler sans arrêt les soins de ton passif.
+@Rampage
+*CrushingImpact|Roc choquant|Boulder Throw inflige de 0 à 100 % de dégâts en plus selon la distance parcourue, avec un maximum à 4000 unités.|Si tu vises bien de très loin.
+*RumbleChannel|Le grondement|La recharge de Rumble t'est rendue quand il touche, mais il inflige 35 % de dégâts en moins et coûte 5 de mana de plus. / Il te ralentit de 60 % tant qu'il est actif.|Pour frapper le sol en boucle au milieu d'un groupe.
+*!TinyTitan|Petit titan|Behemoth te rapetisse au lieu de te grandir et te donne 25/27,5/30 % de vitesse d'attaque totale. / Pendant ce temps, tu subis 45 % de dégâts en plus.|Le plus joué : beaucoup plus de dégâts, mais tu dois éviter les coups.
+>Krix|Bulk|ThickHide|Tes PV te donnent déjà de la puissance et de la régénération. Avec Krix, ils ajoutent aussi des dégâts à tes attaques, et Thick Hide compense la fragilité de Petit titan.
+=Idrisil|FrostSnap|Glacier|Rumble ralentit et Boulder Throw étourdit : tu infliges plus de dégâts à ces cibles. Ta régénération énorme profite du bouclier pour repartir.
+@Bright
+*AlliedDrain|Communion|Mortal Coil n'exécute plus, mais son rayon augmente de 20 %. / Les alliés se soignent en blessant les ennemis dans sa zone, à 100 % d'efficacité.|Quand ton équipe se bat groupée dans ton orbe.
+*Avarice|Essence vitale|Ramasser une essence te donne 4 or et te rend 3 % de tes PV et de ton mana manquants.|Pour rester longtemps sur ta voie, et prendre un peu d'avance en or.
+*!WaveChannelShield|Rempart du néant|Utiliser Soulfire te donne un bouclier de 40 (+35 % de ta puissance magique) pendant 2 s.|De loin le plus joué : tu attaques et tu te protèges en même temps.
+>Vesh|Lich|Millennia|Soulfire touche trois fois et traverse tout le monde : Vesh s'applique à chaque vague. Abyssal Rift frappe de plus en plus fort au fil du temps.
+>Aion|Philosopher|ArcaneResonance|Tes trois vagues rapportent de l'or à chaque passage. Plus tu régénères de mana, plus Soulfire et son bouclier reviennent vite.

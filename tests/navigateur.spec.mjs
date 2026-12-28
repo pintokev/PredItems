@@ -11,10 +11,11 @@ import { servir } from './serveur.mjs';
 import { chemin, lire } from '../scripts/commun.mjs';
 
 const EN_LIGNE = process.env.SITE;
-const jeu = lire(chemin('data/jeu.json')), textes = lire(chemin('data/textes.json')), syn = lire(chemin('data/synergies.json'));
+const jeu = lire(chemin('data/jeu.json')), textes = lire(chemin('data/textes.json')), syn = lire(chemin('data/synergies.json')), at = lire(chemin('data/atouts.json'));
 // Ce que l'app doit afficher pour un item ou une compétence, tiré des données et non de l'app.
 const net = (t) => t.replace(/[\u00a0\u202f]/g, ' '), brut = (t) => net(t).replace(/\[\[(\w+)\]\]/g, (_, id) => textes[id].fr);
 const effetItem = (id) => (parId.get(id).effets.some((e) => e.texte) ? (textes[id].effet || []) : []).map(brut), effetComp = (h, c) => syn[h].effets[c].t.map(brut);
+const effetAt = (id) => at.atouts[id].effet.map(brut), bens = jeu.eternels.flatMap((e) => e.benedictions), imagesAtouts = [...jeu.eternels.map((e) => `img/eternels/${e.icone}.webp`), ...new Set([...bens, ...jeu.heros.flatMap((h) => h.augments)].map((a) => `img/atouts/${a.icone}.webp`))];
 const fr = (id) => textes[id].fr, parId = new Map(jeu.items.map((i) => [i.id, i]));
 let nav, local, URL_SITE;
 before(async () => { nav = await chromium.launch({ channel: 'chrome' }); if (!EN_LIGNE) local = await servir(chemin('site')); URL_SITE = EN_LIGNE || local.url; console.log('Site testé :', URL_SITE); });
@@ -152,10 +153,13 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
         // Recharge et coût : première et dernière valeur du jeu.
         if (c.touche !== 'PASSIVE') for (const l of [c.delai, c.cout]) if (l.some((v) => v > 0)) for (const v of [l[0], l.at(-1)]) assert.ok(vu.includes(String(v).replace('.', ',')), `${h.id}/${k} : ${v} absent`);
       }
+      // Ses trois augments et ses deux Éternels, chacun avec tout son effet et ses bénédictions.
+      assert.deepEqual((await p.locator('#augments-heros [data-atout]').evaluateAll((l) => l.map((e) => e.dataset.atout))).sort(), h.augments.map((a) => a.id).sort()); const zone = net(await p.locator('#augments-heros').textContent()); for (const a of h.augments) for (const e of [at.atouts[a.id].fr, a.en, ...effetAt(a.id), brut(at.atouts[a.id].quand)]) assert.ok(zone.includes(e), `${h.id} : « ${e} » absent`);
+      const eter = (await p.locator('#eternels-heros [data-choix]').allTextContents()).map(net); assert.equal(eter.length, 2); at.heros[h.id].forEach((c, k) => { for (const e of [brut(c.pourquoi), ...effetAt(c.eternel), ...c.benedictions.flatMap((b) => [at.atouts[b].fr, ...effetAt(b)])]) assert.ok(eter[k].includes(e), `${h.id} : « ${e} » absent`); });
       for (const s of syn[h.id].items) { const vu = net(await p.locator(`[data-synergie="${s.id}"]`).textContent()); for (const e of effetItem(s.id)) assert.ok(vu.includes(e), `${h.id} : effet de ${s.id} absent`); }
       // 6 lignes pour tous, 2 de plus avec du mana, 1 de plus si la cadence de tir varie (Eden et Legion la convertissent).
       const fixe = h.competences.some((c) => /converts? 1% (bonus )?attack speed/i.test(c.texte)); assert.equal(await p.locator('#stats-heros tbody tr').count(), 6 + (h.base.MANA?.[0] ? 2 : 0) + (fixe ? 0 : 1), h.nom); }
-    const ko = await p.evaluate(async (l) => { const r = []; await Promise.all(l.map((u) => new Promise((ok) => { const m = new Image(); m.onload = () => { if (!m.naturalWidth) r.push(u); ok(); }; m.onerror = () => { r.push(u); ok(); }; m.src = u; }))); return r; }, [...new Set([...jeu.items.map((i) => `img/items/${i.icone}.webp`), ...jeu.heros.flatMap((h) => [`img/heros/${h.icone}.webp`, ...h.competences.map((c) => `img/competences/${c.icone}.webp`)])])]);
+    const ko = await p.evaluate(async (l) => { const r = []; await Promise.all(l.map((u) => new Promise((ok) => { const m = new Image(); m.onload = () => { if (!m.naturalWidth) r.push(u); ok(); }; m.onerror = () => { r.push(u); ok(); }; m.src = u; }))); return r; }, [...new Set([...imagesAtouts, ...jeu.items.map((i) => `img/items/${i.icone}.webp`), ...jeu.heros.flatMap((h) => [`img/heros/${h.icone}.webp`, ...h.competences.map((c) => `img/competences/${c.icone}.webp`)])])]);
     assert.deepEqual(ko, []); await p.finir();
   });
 
@@ -163,7 +167,7 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     const p = await ouvrir(taille); await p.aller('items/Mutilator'); await p.getByRole('link', { name: 'Comparer avec un autre item' }).click(); await p.getByRole('button', { name: 'Choisir un item' }).click();
     await p.locator('dialog input').fill('infernum'); await p.locator('dialog [data-item=Infernum]').click(); await p.waitForSelector('#comparaison');
     const t = (await p.locator('#comparaison').textContent()).replace(/[\u00a0\u202f]/g, ' '); assert.ok(t.includes('3 150') && t.includes('3 000') && t.includes('Omnivampirisme')); assert.match(p.url(), /comparer\/Mutilator\/Infernum$/);
-    await p.aller('nouveautes'); const n = lire(chemin('data/nouveautes.json')); assert.equal(await p.locator('#ajoutes .synergie').count(), n.ajoutes.length); const nouv = net(await p.locator('#ajoutes').textContent()); for (const id of n.ajoutes) for (const e of effetItem(id)) assert.ok(nouv.includes(e), `nouveauté ${id}`); assert.equal(await p.locator('#modifies .synergie').count(), n.modifies.length); const modif = net(await p.locator('#modifies').textContent()); for (const m of n.modifies) for (const e of effetItem(m.id)) assert.ok(modif.includes(e), `modifié ${m.id}`); await p.sansDebord('nouveautés');
+    await p.aller('nouveautes'); const n = lire(chemin('data/nouveautes.json')); assert.equal(await p.locator('#ajoutes .synergie').count(), n.ajoutes.length); const nouv = net(await p.locator('#ajoutes').textContent()); for (const id of n.ajoutes) for (const e of effetItem(id)) assert.ok(nouv.includes(e), `nouveauté ${id}`); assert.equal(await p.locator('#modifies .synergie').count(), n.modifies.length); const modif = net(await p.locator('#modifies').textContent()); for (const m of n.modifies) for (const e of effetItem(m.id)) assert.ok(modif.includes(e), `modifié ${m.id}`); for (const [zone, ids] of [['#atouts-ajoutes', n.atouts.ajoutes], ['#atouts-modifies', n.atouts.modifies.map((m) => m.id)]]) { assert.deepEqual(await p.locator(`${zone} > [data-atout]`).evaluateAll((l) => l.map((e) => e.dataset.atout)), ids); const vu = net(await p.locator(zone).textContent()); for (const id of ids) for (const e of effetAt(id)) assert.ok(vu.includes(e), `${zone} ${id}`); } for (const r of n.atouts.retires) assert.ok(net(await p.locator('#atouts-patch').textContent()).includes(r.en)); await p.sansDebord('nouveautés');
     await p.aller('lexique'); assert.ok(await p.locator('.lexique dt').count() >= 50); await p.locator('input[type=search]').fill('haste'); assert.match(await p.locator('.lexique').textContent(), /Accélération/);
     for (const r of ['plus', 'a-propos', 'admin', 'builds', 'heros']) { await p.aller(r); await p.sansDebord(r); } await p.finir();
   });
@@ -199,15 +203,67 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     await p.finir();
   });
 
+  test('Éternels et augments : pages complètes, recherche, liens', async () => {
+    const p = await ouvrir(taille); await p.aller('items'); await p.locator('.rayons').getByRole('link', { name: 'Éternels' }).click(); await p.waitForSelector('[data-famille]');
+    assert.equal(await p.locator('.eternel').count(), 16); assert.equal(await p.locator('[data-famille]').count(), new Set(jeu.eternels.map((e) => e.famille)).size); const liste = net(await p.locator('#vue').textContent()); for (const e of jeu.eternels) for (const t of effetAt(e.id)) assert.ok(liste.includes(t), `${e.id} : effet absent de la liste`); await p.sansDebord('éternels');
+    for (const e of jeu.eternels) {
+      await p.aller(`eternels/${e.id.replace('Eternal_', '')}`); assert.equal(await p.locator('h1').textContent(), at.atouts[e.id].fr); const vu = net(await p.locator('#vue').textContent());
+      for (const t of [e.famille, brut(at.atouts[e.id].resume), brut(at.atouts[e.id].qui), brut(at.atouts[e.id].quand), ...effetAt(e.id)]) assert.ok(vu.includes(t), `${e.id} : « ${t} » absent`);
+      for (const n of [1, 2]) { const siennes = e.benedictions.filter((b) => b.place === n); assert.deepEqual(await p.locator(`[data-place="${n}"] > [data-atout]`).evaluateAll((l) => l.map((x) => x.dataset.atout)), siennes.map((b) => b.id)); for (const b of siennes) { const l = net(await p.locator(`[data-atout="${b.id}"]`).textContent()); for (const t of [at.atouts[b.id].fr, b.en, ...effetAt(b.id)]) assert.ok(l.includes(t), `${b.id} : « ${t} » absent`); } }
+      const conseils = Object.entries(at.heros).flatMap(([h, l]) => l.filter((c) => c.eternel === e.id).map((c) => brut(c.pourquoi))); assert.equal(await p.locator('#heros-eternel > .synergie').count(), conseils.length); for (const t of conseils) assert.ok(vu.includes(t)); await p.sansDebord(e.id);
+    }
+    await p.aller('eternels/Inconnu'); assert.match(await p.locator('#vue').textContent(), /n'existe pas/);
+    await p.aller('augments'); assert.equal(await p.locator('[data-atout]').count(), jeu.heros.length * 3); await p.sansDebord('augments'); await p.locator('input[type=search]').fill('khaimera'); assert.equal(await p.locator('[data-atout]').count(), 3); await p.locator('input[type=search]').fill('feral ambush'); assert.deepEqual(await p.locator('[data-atout]').evaluateAll((l) => l.map((e) => e.dataset.atout)), ['Perk_Khaimera_AmbushRange']); await p.locator('input[type=search]').fill('zzzz'); assert.match(await p.locator('#liste-augments').textContent(), /Aucun augment/);
+    // Depuis la recherche des items, puis lien direct vers la bonne partie de la page du héros.
+    await p.aller('items'); await p.fill('#recherche', 'vermis'); assert.ok(await p.locator('#ailleurs [data-atout=Eternal_Vermis]').count()); await p.fill('#recherche', ''); assert.equal(await p.locator('#ailleurs [data-atout]').count(), 0);
+    await p.aller('heros/Kwang/eternels'); await p.waitForTimeout(150); const y = await p.locator('#eternels-heros').evaluate((e) => e.getBoundingClientRect().top); assert.ok(y > -5 && y < 500, `partie Éternels à ${y}`); await p.finir();
+  });
+
+  test('build : augment, Éternel et bénédictions, enregistrés et partagés', async () => {
+    const p = await ouvrir(taille); await p.aller('build/Khaimera'); const choisi = at.heros.Khaimera[0], fermee = () => p.waitForFunction(() => !document.querySelector('dialog'));
+    await p.click('#slot-augment'); assert.equal(await p.locator('dialog [data-atout]').count(), 3); await p.locator('dialog [data-atout=Perk_Khaimera_JungleInvasion] button').click(); await fermee(); assert.match(await p.locator('#slot-augment').textContent(), new RegExp(at.atouts.Perk_Khaimera_JungleInvasion.fr));
+    await p.click('#slot-eternel'); assert.equal(await p.locator('dialog [data-choix]').count(), 2); await p.locator(`dialog [data-choix=${choisi.eternel}] button`).click(); await fermee();
+    let vu = net(await p.locator('#atouts-build').textContent()); for (const id of ['Perk_Khaimera_JungleInvasion', choisi.eternel, ...choisi.benedictions]) for (const t of effetAt(id)) assert.ok(vu.includes(t), `${id} : « ${t} » absent`); assert.ok(vu.includes(brut(choisi.pourquoi)));
+    // Un autre Éternel : ses bénédictions sont à choisir une par une.
+    await p.click('#changer-eternel'); await p.locator('dialog > .feuille-corps > section').last().locator('[data-atout=Eternal_Pilow] button').click(); await fermee(); const pil = jeu.eternels.find((e) => e.id === 'Eternal_Pilow'), prises = [];
+    for (const n of [1, 2]) { await p.click(`#benediction-${n}`); assert.deepEqual(await p.locator('dialog [data-atout]').evaluateAll((l) => l.map((e) => e.dataset.atout)), pil.benedictions.filter((b) => b.place === n).map((b) => b.id)); const b = pil.benedictions.filter((k) => k.place === n)[1]; prises.push(b.id); await p.locator(`dialog [data-atout=${b.id}] button`).click(); await fermee(); }
+    vu = net(await p.locator('#atouts-build').textContent()); for (const id of ['Eternal_Pilow', ...prises]) for (const t of effetAt(id)) assert.ok(vu.includes(t), `${id} absent`); await p.sansDebord('build avec Éternel');
+    await p.click('#enregistrer'); const lien = await p.evaluate(() => location.href), attendu = `/JungleInvasion,Pilow,${prises.map((x) => x.split('_').at(-1)).join(',')}`; assert.ok(lien.endsWith(attendu), lien);
+    await p.aller('builds'); assert.match(await p.locator('[data-build]').textContent(), /Pilow/); await p.reload(); await p.locator('[data-build] a.nom').click(); await p.waitForSelector('#changer-eternel'); assert.equal(await p.evaluate(() => location.href), lien);
+    const q = await ouvrir(taille); await q.goto(lien); await q.waitForSelector('#changer-eternel'); assert.match(await q.locator('#slot-eternel').textContent(), /Pilow/); await q.finir();
+    // Changer de héros garde l'Éternel, pas l'augment ; un ancien lien s'ouvre toujours ; la complétion remplit tout.
+    await p.locator('.build-tete button').click(); await p.locator('dialog [data-heros=Grux]').click(); await p.waitForFunction(() => document.querySelector('h1')?.textContent === 'Grux'); assert.match(await p.locator('#slot-augment').textContent(), /À choisir/); assert.match(await p.locator('#slot-eternel').textContent(), /Pilow/);
+    await p.locator('#atouts-build').getByRole('button', { name: 'Retirer Pilow' }).click(); assert.equal(await p.locator('#atouts-build [data-atout]').count(), 0);
+    await p.aller('build/Khaimera/Judgement/Ashbringer,Draconum/Khaimera%20jungle'); assert.equal(await p.locator('#achats li').count(), 2); assert.equal(await p.locator('#nom-build').inputValue(), 'Khaimera jungle'); await p.click('#remplir'); assert.equal(await p.locator('#achats li').count(), 6); assert.doesNotMatch(await p.locator('.avant').textContent(), /À choisir/); await p.finir();
+  });
+
+  test('quiz des Éternels et des augments', async () => {
+    const p = await ouvrir(taille);
+    for (const [sujet, dossier] of [['Éternels', 'eternels'], ['Augments', 'atouts']]) {
+      await p.aller('quiz'); await p.getByRole('radio', { name: sujet, exact: true }).click(); await p.waitForTimeout(60); assert.equal(await p.getByRole('radiogroup', { name: 'Quels items' }).count(), 0); await p.click('#commencer');
+      for (let k = 0; k < 6; k++) {
+        assert.match(await p.locator('.devine').getAttribute('src'), new RegExp(`img/${dossier}/`)); const n = await p.locator('#choix button').count(); assert.ok(n === 4 || (sujet === 'Augments' && n === 3)); await p.sansDebord(`quiz ${sujet}`);
+        await p.locator('#choix button').nth(k % n).click(); await p.waitForSelector('#suivant'); assert.equal(await p.locator('#choix .juste').count(), 1);
+        // La réponse montre le nom et l'effet complet, comme dans le jeu.
+        const nom = net(await p.locator('.verdict-tete h2').textContent()), fiche = net(await p.locator('#fiche-quiz').textContent()), icone = (await p.locator('.devine').getAttribute('src')).match(/([^/]+)\.webp/)[1], possibles = [...jeu.eternels, ...bens, ...jeu.heros.flatMap((h) => h.augments)].filter((a) => a.icone === icone && at.atouts[a.id].fr === nom); assert.ok(possibles.length, nom); assert.ok(possibles.some((a) => effetAt(a.id).every((t) => fiche.includes(t))), `${nom} : effet absent`);
+        await p.click('#suivant');
+      }
+      await p.getByRole('button', { name: 'Arrêter', exact: true }).click(); await p.waitForSelector('#score'); for (const l of await p.locator('[data-rate]').evaluateAll((x) => x.map((e) => [e.dataset.rate, e.textContent]))) for (const t of effetAt(l[0])) assert.ok(net(l[1]).includes(t), `bilan ${l[0]}`); await p.sansDebord('bilan'); await p.getByRole('button', { name: 'Réglages' }).click();
+    }
+    // Un seul raté à refaire : toujours autant de réponses proposées.
+    await p.aller('quiz'); await p.getByRole('radio', { name: 'Items', exact: true }).click(); await p.click('#commencer'); for (let faux = false; !faux;) { await p.locator('#choix button').first().click(); faux = /Raté/.test(await p.locator('#mot').textContent()); if (!faux) await p.click('#suivant'); if (await p.locator('#encore').count()) { await p.click('#encore'); } }
+    await p.getByRole('button', { name: 'Arrêter', exact: true }).click(); await p.click('#refaire'); assert.equal(await p.locator('#choix button').count(), 4); await p.finir();
+  });
+
   test('hors connexion : tout fonctionne réseau coupé', async () => {
     const p = await ouvrir(taille, { sw: true, panne: true }); await p.goto(`${URL_SITE}#/quiz`); await p.waitForSelector('html[data-hors-connexion]', { timeout: 90000 });
     const recues = []; p.context().on('response', (r) => { if (!r.fromServiceWorker()) recues.push(r.url()); });
     if (!EN_LIGNE) { local.s.closeAllConnections(); local.s.dossier = '/nulle/part'; } await p.context().setOffline(true);
     try {
       await p.reload(); await p.waitForSelector('#commencer'); await p.click('#commencer'); await p.locator('#choix button').first().click(); await p.waitForSelector('#suivant');
-      for (const r of ['items/Rebirth', 'heros/Kwang', 'build/Grux/-/SkySplitter,Rapture', 'comparer/Rebirth/Infernum', 'nouveautes', 'lexique', 'a-propos']) { await p.aller(r); assert.ok((await p.locator('#vue').textContent()).length > 200, r); }
+      for (const r of ['items/Rebirth', 'heros/Kwang', 'build/Grux/-/SkySplitter,Rapture', 'comparer/Rebirth/Infernum', 'eternels', 'eternels/Vesh', 'augments', 'nouveautes', 'lexique', 'a-propos']) { await p.aller(r); assert.ok((await p.locator('#vue').textContent()).length > 200, r); }
       await p.goto(URL_SITE); await p.waitForSelector('#commencer');
-      const ko = await p.evaluate(async (l) => (await Promise.all(l.map((u) => fetch(u).then((r) => r.ok && r.blob()).then((b) => (b?.size > 200 ? null : u), () => u)))).filter(Boolean), [...jeu.items.map((i) => `img/items/${i.icone}.webp`), ...jeu.heros.map((h) => `img/heros/${h.icone}.webp`), ...jeu.heros.flatMap((h) => h.competences.map((c) => `img/competences/${c.icone}.webp`)), 'polices/sofia-sans.woff2', 'polices/sofia-sans-etroite.woff2']);
+      const ko = await p.evaluate(async (l) => (await Promise.all(l.map((u) => fetch(u).then((r) => r.ok && r.blob()).then((b) => (b?.size > 200 ? null : u), () => u)))).filter(Boolean), [...imagesAtouts, ...jeu.items.map((i) => `img/items/${i.icone}.webp`), ...jeu.heros.map((h) => `img/heros/${h.icone}.webp`), ...jeu.heros.flatMap((h) => h.competences.map((c) => `img/competences/${c.icone}.webp`)), 'polices/sofia-sans.woff2', 'polices/sofia-sans-etroite.woff2']);
       assert.deepEqual(ko, []); assert.deepEqual(recues, []); assert.deepEqual(p.erreurs, []);
     } finally { if (!EN_LIGNE) local.s.dossier = chemin('site'); }
     await p.context().close();
@@ -226,7 +282,7 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
       contenu = JSON.parse(Buffer.from(corps.content, 'base64').toString()); sha = 'sha-3'; return rep(200, {});
     });
     // Sans clé : aucun bouton de modification nulle part.
-    for (const r of ['items/Rebirth', 'heros/Grux', 'admin']) { await p.aller(r); assert.equal(await p.locator('#modifier-nom, [data-modifier], #ajouter-synergie').count(), 0, r); }
+    for (const r of ['items/Rebirth', 'heros/Grux', 'eternels/Vermis', 'augments', 'admin']) { await p.aller(r); assert.equal(await p.locator('#modifier-nom, [data-nom], [data-modifier], #ajouter-synergie').count(), 0, r); }
     await p.fill('#cle', 'bonjour'); await p.click('#verifier-cle'); assert.match(await p.locator('#erreur-cle').textContent(), /ne ressemble pas/); assert.equal(appels.length, 0);
     await p.fill('#cle', `github_pat_${'Z9'.repeat(20)}`); await p.click('#verifier-cle'); await p.waitForFunction(() => /refuse cette clé/.test(document.querySelector('#erreur-cle')?.textContent)); await p.aller('items/Rebirth'); assert.equal(await p.locator('#modifier-nom').count(), 0); assert.equal(await p.evaluate(() => localStorage.getItem('preditems.v1.cle')), null);
     // Même en trichant avec une fausse clé dans le stockage, GitHub refuse et rien ne change.
@@ -241,6 +297,8 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     await p.locator('[data-modifier=Citadel]').click(); await p.getByRole('button', { name: 'Retirer cette synergie' }).click(); await p.waitForFunction(() => !document.querySelector('[data-synergie=Citadel]')); assert.equal(contenu.synergies.Grux.Citadel, null);
     // La correction reste visible après rechargement, en attendant la remise en ligne, puis peut être annulée.
     await p.reload(); await p.waitForSelector('[data-synergie=OnixianQuiver]'); await p.aller('admin'); assert.ok(await p.locator('#corrections .ligne-item').count() >= 4); await p.locator('#corrections .ligne-item', { hasText: 'Résurrection' }).getByRole('button', { name: 'Annuler' }).click(); await p.waitForFunction(() => !/Résurrection/.test(document.querySelector('#corrections')?.textContent)); assert.equal(contenu.noms.Rebirth, undefined);
+    // Même chose pour un Éternel, une bénédiction et un augment.
+    for (const [route, id, nom] of [['eternels/Vermis', 'Eternal_Vermis', 'Le Ver'], ['eternels/Vermis', 'Blessing_Vermis_Brace', 'Garde haute'], ['heros/Khaimera', 'Perk_Khaimera_AmbushRange', 'Bond sauvage']]) { await p.aller(route); await p.locator(`[data-nom=${id}]`).click(); await p.fill('#nouveau-nom', nom); await p.locator('dialog').getByRole('button', { name: 'Enregistrer' }).click(); await p.waitForFunction((n) => !document.querySelector('dialog') && document.querySelector('#vue').textContent.includes(n), nom); assert.equal(contenu.noms[id], nom); } await p.aller('admin'); assert.match(await p.locator('#corrections').textContent(), /Bond sauvage/);
     await p.click('#oublier-cle'); await p.aller('heros/Grux'); assert.equal(await p.locator('[data-modifier]').count(), 0); assert.ok(appels.every((a) => a[1].startsWith('https://api.github.com/repos/pintokev/PredItems')));
     assert.deepEqual(p.erreurs.filter((e) => !/status of (401|409)/.test(e)), []); await p.context().close();
   });

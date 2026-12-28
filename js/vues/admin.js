@@ -1,5 +1,5 @@
 import { app, rangement } from '../etat.js';
-import { h, feuille, annoncer, imgItem, segments } from '../dom.js';
+import { h, feuille, annoncer, imgItem, imgAtout, segments } from '../dom.js';
 import { verifierCle, corriger, DEPOT } from '../github.js';
 import { NOTES } from '../termes.js';
 import { choisirItem } from './items.js';
@@ -16,7 +16,7 @@ const enregistrer = async (bouton, erreur, changer, message, fermer) => {
 
 export function boutonNom(i) {
   if (!app.cle) return null;
-  return h('p', h('button.bouton', { type: 'button', id: 'modifier-nom', onclick: () => {
+  return h('p', h('button.bouton', { type: 'button', ...(app.D.items.has(i.id) ? { id: 'modifier-nom' } : { 'data-nom': i.id }), onclick: () => {
     const champ = h('input', { type: 'text', id: 'nouveau-nom', maxlength: '60', value: i.fr }), erreur = h('p.erreur-texte', { role: 'alert' });
     const b = h('button.bouton.or', { type: 'submit' }, 'Enregistrer');
     const envoyer = (nom) => enregistrer(b, erreur, (c) => { if (nom) c.noms[i.id] = nom; else delete c.noms[i.id]; }, nom ? `Nom français de ${i.en} : ${nom}` : `Nom français d'origine pour ${i.en}`, () => d.close());
@@ -53,10 +53,10 @@ export function vueAdmin(vue) {
     return;
   }
   const annuler = (faire, message) => h('button.bouton.nu', { type: 'button', onclick: (e) => { const er = h('span'); enregistrer(e.target, er, faire, message, null).then(() => er.textContent && annoncer(er.textContent)); } }, 'Annuler');
-  vue.replaceChildren(h('div', h('h1', 'Admin'), h('p.prose', "Ta clé est active sur cet appareil. Un bouton « Modifier » apparaît sur chaque fiche d'item et de héros."),
-    h('div.section.rang', h('a.bouton', { href: '#/items' }, 'Corriger un item'), h('a.bouton', { href: '#/heros' }, 'Corriger un héros'), h('button.bouton.nu', { type: 'button', id: 'oublier-cle', onclick: () => { app.cle = null; rangement.ecrire('cle', null); vueAdmin(vue); annoncer('Clé effacée de cet appareil.'); } }, 'Oublier la clé')),
+  vue.replaceChildren(h('div', h('h1', 'Admin'), h('p.prose', "Ta clé est active sur cet appareil. Un bouton « Modifier » apparaît sur chaque item, héros, augment, Éternel et bénédiction."),
+    h('div.section.rang', h('a.bouton', { href: '#/items' }, 'Corriger un item'), h('a.bouton', { href: '#/heros' }, 'Corriger un héros'), h('a.bouton', { href: '#/eternels' }, 'Corriger un Éternel'), h('button.bouton.nu', { type: 'button', id: 'oublier-cle', onclick: () => { app.cle = null; rangement.ecrire('cle', null); vueAdmin(vue); annoncer('Clé effacée de cet appareil.'); } }, 'Oublier la clé')),
     h('section.section', h('h2', 'Corrections en place'), noms.length + syn.length === 0 && h('p.discret', "Aucune pour l'instant."), h('div', { id: 'corrections' },
-      noms.filter(([id]) => app.D.items.has(id)).map(([id, n]) => { const i = app.D.items.get(id); return h('div.ligne-item', imgItem(i, 52), h('span', h('span.nom', n), h('br'), h('span.sous', `Nom français de ${i.en}`)), annuler((k) => { delete k.noms[id]; }, `Nom français d'origine pour ${i.en}`)); }),
+      noms.map(([id, n]) => [id, n, app.D.items.get(id) || app.D.atouts.get(id)]).filter((x) => x[2]).map(([id, n, i]) => { return h('div.ligne-item', app.D.items.has(id) ? imgItem(i, 52) : imgAtout(i, 52), h('span', h('span.nom', n), h('br'), h('span.sous', `Nom français de ${i.en}`)), annuler((k) => { delete k.noms[id]; }, `Nom français d'origine pour ${i.en}`)); }),
       syn.filter(([x, i]) => app.D.heros.has(x) && app.D.items.has(i)).map(([x, id, v]) => { const i = app.D.items.get(id), H = app.D.heros.get(x); return h('div.ligne-item', imgItem(i, 52), h('span', h('span.nom', `${i.fr} sur ${H.nom}`), h('br'), h('span.sous', v ? NOTES[v.note] : 'Synergie retirée')), annuler((k) => { delete k.synergies[x][id]; if (!Object.keys(k.synergies[x]).length) delete k.synergies[x]; }, `Synergie d'origine : ${i.en} sur ${H.nom}`)); }))),
     h('p.section.discret', `Les corrections sont enregistrées dans le projet ${DEPOT}, et un patch ne les efface jamais.`)));
 }

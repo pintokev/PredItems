@@ -101,3 +101,11 @@ Jungle|jungler,junglers|Jungle
 La zone entre les voies, pleine de monstres. Le jungler y gagne son or et aide les voies.
 Carry|carrys|Carry
 Le héros qui fait le plus de dégâts en fin de partie, souvent un tireur, protégé par son support.
+Éternel|Éternels|Eternal
+Une créature que tu choisis pendant la sélection des héros. Elle te donne une bénédiction majeure et deux bénédictions mineures, actives toute la partie.
+Bénédiction majeure|bénédictions majeures|Major Blessing
+Le pouvoir principal d'un Éternel. Tu l'as toujours quand tu choisis cet Éternel.
+Bénédiction mineure|bénédictions mineures|Minor Blessing
+Un petit bonus de ton Éternel. Tu en prends deux : une parmi trois, puis une autre parmi trois.
+Augment|augments|Augment
+Une amélioration propre à ton héros, choisie avant la partie. Chaque héros en a trois, et tu en prends une.

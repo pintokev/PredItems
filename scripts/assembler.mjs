@@ -9,7 +9,8 @@ rmSync(SITE, { recursive: true, force: true }); mkdirSync(SITE);
 for (const f of ['index.html', 'manifest.webmanifest', 'sw.js', 'css', 'js', 'polices', 'icones', 'data']) cpSync(chemin(f), join(SITE, f), { recursive: true });
 // Seules les images utilisées par la version actuelle partent en ligne.
 const jeu = lire(chemin('data/jeu.json'));
-const utiles = { items: new Set(jeu.items.map((i) => i.icone)), heros: new Set(jeu.heros.map((h) => h.icone)), competences: new Set(jeu.heros.flatMap((h) => h.competences.map((c) => c.icone))) };
+const utiles = { items: new Set(jeu.items.map((i) => i.icone)), heros: new Set(jeu.heros.map((h) => h.icone)), competences: new Set(jeu.heros.flatMap((h) => h.competences.map((c) => c.icone))),
+  eternels: new Set(jeu.eternels.map((e) => e.icone)), atouts: new Set([...jeu.heros.flatMap((h) => h.augments), ...jeu.eternels.flatMap((e) => e.benedictions)].map((a) => a.icone)) };
 for (const [d, ids] of Object.entries(utiles)) { mkdirSync(join(SITE, 'img', d), { recursive: true }); for (const id of ids) if (id) cpSync(chemin('img', d, `${id}.webp`), join(SITE, 'img', d, `${id}.webp`)); }
 writeFileSync(join(SITE, '.nojekyll'), '');
 

@@ -1,0 +1,142 @@
+// @Héros
+// *identifiant|nom français|effet complet, phrases séparées par " / "|quand le choisir   (un ! devant l'identifiant : augment conseillé)
+// >Éternel|bénédiction 1|bénédiction 2|pourquoi    combinaison souvent jouée sur ce héros (statz.gg, patch 1.19)
+// =Éternel|bénédiction 1|bénédiction 2|pourquoi    autre idée, rédigée d'après les compétences
+@Hemlock
+*DoubleThorns|Tyran des épines|Quand c'est Adele qui déclenche Crown of Thorns, l'effet a 400 % de son efficacité. / Royal Flourish a une recharge de 9/8,5/8/7,5/7 s et te donne 50 % de vitesse de déplacement, mais n'hypnotise plus.|En offlane, quand tu te bats sans allié à côté de toi et que personne d'autre ne profite de tes épines.
+*FriendlyShield|Cour des roses|Iron Rose donne à l'allié le plus proche une barrière de 5 s qui réduit ses dégâts subis de 20 %. / Des ronces s'accrochent aussi aux héros ennemis proches et leur infligent 75 % des dégâts habituels.|En support, pour garder ton tireur en vie.
+*!ThornWhip|Graines de domination|Imperial Lash fait pousser un buisson d'épines sous la cible vers laquelle tu fonces, et sa recharge baisse de 10 %. / Dans le buisson, les ennemis sont ralentis de 10 % et subissent 2 dégâts bruts toutes les 35 unités parcourues.|En support, quand tu veux engager souvent et punir ceux qui fuient.
+>Krix|Bulk|Cannibalism|Royal Flourish et les ronces d'Iron Rose frappent selon tes PV. Avec Krix, chaque échange de coups et chaque élimination les rend plus forts.
+=Idrisil|Mending|Glacier|Tu passes les combats au milieu des ennemis, derrière Iron Rose. Si tes PV tombent quand même très bas, le bouclier d'Idrisil prend le relais.
+@DemonKing
+*CamoWall|Démon embusqué|Accroché à un décor, Akeron devient camouflé. / Tant qu'il y reste, il récupère 1,5 % de ses PV max et gagne 8 charges de faim par seconde.|Quand tu aimes attendre une proie, en embuscade au-dessus d'un passage.
+*!DeathFromAbove|La mort vient d'en haut|Depuis un mur ou le sol, Akeron peut tirer une toile de plus, une fois. / Il peut donc bondir d'une surface à l'autre, ou immobiliser un ennemi depuis l'endroit où il est accroché.|Presque toujours : tu te déplaces mieux et tu peux immobiliser d'en haut.
+*VortexOfTorment|Rugissement de tourment|Consume repousse les ennemis au lieu de les attirer, et chaque impact inflige 275 % de dégâts en plus. / Il ne peut plus mordre.|Pour un build de dégâts, si tu acceptes de perdre l'exécution et ses PV définitifs.
+>Nihil|FromTheAbyss|Inescapable|Les boules de feu de Hellfire et tes morsures blessent les héros en continu : les bonus de Nihil montent tout seuls. L'ennemi qui fuit avec une ruée ou un bond est ralenti.
+>Krix|FesteringWounds|Cannibalism|Crushing Maw et Consume dépendent de tes PV. Krix en ajoute toute la partie, et ta toile qui immobilise coupe les soins de ta proie.
+@Emerald
+*DamageToMana|Catalyseur de mana|Tu récupères en mana 12 % des dégâts infligés aux héros. / Les attaques de base en rendent 2 fois plus.|Quand Particle Shredder te laisse souvent sans mana.
+*PassiveSpeed|Moteur arcanique|Blesser un héros avec une compétence te donne 1,75 % de vitesse de déplacement pendant 1,5 s, sans limite de cumul. / Un cumul possible toutes les 0,15 s.|Quand on te saute souvent dessus et que tu dois reculer en tirant.
+*!UltRange|Oblitération infinie|Les rayons de Synaptic Obliterator ont une portée infinie, vont 50 % plus vite et ralentissent 50 % plus longtemps.|Le plus joué : tu finis un blessé à l'autre bout de la carte.
+>Vesh|Lich|MindRot|Particle Shredder touche plein de fois et chaque projectile laisse des dégâts derrière lui. Le vol de vie magique te garde en bonne santé sur ta voie.
+>Aion|Philosopher|RunicFocus|Tes rafales coûtent cher en mana : Aion t'en rend et transforme tes dégâts en or. C'est la version qui gagne le plus souvent au mid.
+@Aurora
+*!CrystalWall|Épines glaciales|Glacial Charge fait apparaître à sa base des cristaux qui infligent 40/60/80/100/120 dégâts (+20 % de ta puissance magique) et immobilisent pendant 0,5 s.|Presque toujours : ta glissade devient un vrai moyen d'attraper quelqu'un.
+*FrozenFury|Fureur gelée|Frost Storm te donne 10 à 34 % de vitesse d'attaque tant qu'elle est active, selon ton niveau.|Pour un build qui compte sur les attaques de base.
+*SweepShred|Hypothermie|Toucher un héros ennemi avec Boreal Sweep lui retire 15 % d'armure physique et magique et ralentit sa vitesse d'attaque de 20 % pendant 3 s.|En offlane, contre un héros solide ou qui attaque vite.
+>Krix|Voracity|ThickHide|Tu te bats au contact et tu as beaucoup de PV : Krix ajoute régulièrement des dégâts bruts à tes attaques et te soigne. Boreal Sweep et Hoarfrost gardent l'ennemi près de toi.
+>Idrisil|Mending|Glacier|Hoarfrost t'oblige à aller au milieu des ennemis. L'armure en plus et le bouclier d'Idrisil te laissent le temps d'en ressortir.
+@Cryptmaker
+*FrenziedFighter|Combattant frénétique|Berserk n'a plus de recharge et reste actif tant que tu es sous le seuil de PV.|Quand tu sais survivre avec très peu de PV, grâce au vol de vie.
+*RapidStrike|Frappes rapides|Après une compétence, Bayle gagne 45 % de vitesse d'attaque pour une attaque. / Il commence aussi directement par la 3e attaque de son enchaînement, qui inflige toujours 20 % de dégâts en moins.|Pour enchaîner compétence puis attaque de base, sans attendre d'être blessé.
+*!Ultimaslash|Requiem du traître|Kingslayer projette en l'air tous les ennemis autour de la première cible. / Sa recharge est réduite de 15 %.|Celui qui gagne le plus souvent, surtout quand l'ennemi reste groupé.
+>Thraex|AlphasCourt|Ferocity|Tu cherches le duel : ta cible marquée prend plus et frappe moins. Ferocity s'ajoute à la vitesse énorme de Berserk quand le combat dure.
+>Marrow|Leech|Jealousy|Berserk s'active quand il te reste très peu de PV, juste au moment où Marrow soigne le plus. À prendre avec « Combattant frénétique ».
+@Boris
+*ArmorPassive|Barricade d'ours|Tant que Tesseract Core est actif, tes armures augmentent de 15 %.|Quand tu joues Boris en résistant plutôt qu'en tueur.
+*MarkShred|Lacération sauvage|Consommer la marque de Detection Protocol retire 35 % d'armure physique à la cible pendant 5 s.|Quand l'équipe d'en face a des tanks.
+*!MaulPrey|Prédateur suprême|Chrono Swipe inflige 70 % de dégâts en plus aux héros sous 20 % de leurs PV max.|De loin le plus joué : ta ruée devient un coup de grâce.
+>Weald|DryadsBoon|WindRider|Tes cartouches te font attaquer très vite, et chaque coup raccourcit tes recharges. Quand l'ennemi est presque mort, Weald et ta ruée le finissent ensemble.
+>Thraex|TheKing|RallyingRoar|Tu marques un héros et tu ne le lâches plus. The King transforme toute cette vitesse d'attaque en or.
+@Countess
+*BloodPool|Puits de sang|Chaque élimination fait apparaître une mare de sang de 18 charges pendant 120 s. / Dans la mare, Countess utilise une charge toutes les 0,25 s pour récupérer 2 % de ses PV max et 2,5 % de son mana max.|Quand les combats s'enchaînent au même endroit, autour d'un objectif.
+*IsolationDamage|Taillade sanguine|Blade Siphon inflige 20 % de dégâts en plus et soigne 50 % de plus contre une cible isolée.|Dans la jungle, quand tu attaques des héros seuls.
+*!SlipReturnDamage|Écho d'ombre|Quand tu changes de place avec ton ombre, Shadow Slip frappe aussi à l'endroit que tu quittes.|Le plus joué sur une voie : ton aller-retour frappe deux fois.
+>Vesh|TitheOfDeath|MindRot|Tu vides toutes tes compétences en deux secondes, puis tu repars. Vesh continue de blesser ta cible pendant que tu es déjà loin.
+>Vesh|Lich|Phylactery|Au mid, le vol de vie magique s'ajoute au soin de Blade Siphon. Feast te donne en plus un bouclier, au moment où tu prends le plus de risques.
+@Crunch
+*!AttackSpeedOnHit|Combo de Crunch|Infliger des dégâts avec Cross Crunch te donne 7,5 % de vitesse d'attaque totale pendant 3 s, jusqu'à 4 fois.|Presque toujours : tu alternes déjà compétence et attaque de base.
+*DashRange|Fente de Crunch|Forward Crunch va 15 % plus loin.|Dans la jungle, pour surprendre de plus loin.
+*UppercutHeight|Crunch du faucon|Right Crunch renforcé inflige 20 % de dégâts en plus et te lance 4 fois plus haut si tu l'utilises en l'air. / Dans ce cas, sa recharge est 25 % plus longue.|Pour s'amuser à passer par-dessus les murs. Difficile à bien jouer.
+>Thraex|TheKing|GoldenMane|Ton style demande une attaque de base après chaque compétence : la marque reste donc toujours active, et chaque coup rapporte de l'or.
+=Weald|DryadsBoon|WindRider|Forward Crunch est une ruée, qui déclenche le bonus de vitesse d'attaque. Tes coups raccourcissent ensuite la recharge de tes compétences normales.
+@Dekker
+*!LinebeamCDR|Efficacité photonique|Photon Disruptor inflige 10 % de dégâts en plus. / Sa recharge est réduite de 15 % quand il touche un héros.|Le plus joué : ton rayon revient plus souvent, tu harcèles toute la voie.
+*ShieldUlt|Frappe polarisée|Ion Strike donne aussi aux héros alliés un bouclier de 200/350/500 (+50 % de ta puissance magique) (+15 % de leurs PV manquants) pendant 3,5 s.|Quand ton équipe se bat groupée et doit être sauvée d'un coup.
+*StasisGold|En plein dans le mille|Quand Stasis Bomb blesse un héros, tu gagnes 25 or et 2 de puissance magique.|Si tu touches souvent avec ta bombe. Plus tu vises bien, plus il rapporte.
+>Vesh|TitheOfDeath|MindRot|Photon Disruptor touche de loin, encore et encore. Chaque élimination, même en aide, raccourcit tes recharges pour le reste de la partie.
+>Lotus|Masterpiece|PrimaDonna|Tu restes loin derrière tes alliés, donc le défaut de Prima Donna te gêne peu. Tu participes à beaucoup d'éliminations, et Lotus grandit vite.
+@Drongo
+*!ExplodingRounds|Que ça explose|Quand Rad Rounds explose, 60 % de ses dégâts touchent les ennemis proches.|Le plus joué : utile contre les sbires comme dans les gros combats.
+*FrequentUltimate|Folie du shrapnel|La recharge de Shrapnel Cannon est réduite de 80 %, mais il inflige 50 % de dégâts en moins.|Quand tu veux réduire l'armure et te propulser en arrière très souvent.
+*HealingGrenade|Thérapie par le smog|Dans le nuage de Gag Grenade, toi et tes alliés récupérez 10/55/100/145/190 PV (+115 % de ta puissance physique) (+120 % de ta puissance magique) sur toute sa durée.|Quand ton équipe manque de soins et se bat dans tes nuages.
+>Weald|Forage|Taproot|Rad Rounds te fait tirer vite, et chaque balle te soigne un peu. Tes cibles qui saignent finissent sous le seuil où Weald tire ses projectiles.
+>Xyris|Furor|CulltheWeak|« Que ça explose » nettoie les vagues de sbires. Tu montes donc vite les dégâts de Xyris, qui renforcent ensuite tes attaques et toutes tes compétences.
+@Mech
+*MeleeMoveSpeed|Valse cinétique|Axiom Strike inflige 90 % de ses dégâts et sa recharge est réduite de 30 %. / S'il blesse un héros ennemi, tu gagnes 35 % de vitesse de déplacement pendant 1,5 s.|Quand tu joues surtout la posture au corps à corps.
+*!RangedShred|Lentille focale|Toucher un héros ennemi avec Tachyon Lance lui retire 25 % d'armure physique pendant 4 s et réduit la recharge de 10 %.|Presque toujours : ton laser prépare la cible pour toi et pour ton équipe.
+*UltimateCooldowns|Limit Break : écho|Après Limit Break, les recharges des compétences normales de ta posture actuelle sont remises à zéro.|Pour tout lancer deux fois dans le même combat.
+>Xyris|IronWill|CulltheWeak|Ta vitesse d'attaque devient de la puissance : chaque tir pèse lourd, et une part de ces dégâts te soigne. Les sbires font monter Xyris.
+>Weald|NaturalResistance|Taproot|Taproot soigne selon ta puissance physique, et Eden en a énormément. Si on t'attrape, tu te libères dès que tes PV tombent très bas.
+@Celestial
+*!BookBuddy|Livre compagnon|Un livre lancé qui ne touche personne reste au sol pendant 6/7/8/10/15 s. / Il révèle et poursuit les ennemis qui s'approchent, et s'ouvre à leur contact ou après 2,5 s.|Celui qui gagne le plus souvent : tes livres surveillent les passages.
+*ShardStacking|Éclats d'âme|Tous les 5 Heavenly Shards ramassés, la force de tes soins et boucliers augmente de 2 % pour toute la partie.|Le plus joué : tu soignes toujours plus fort, si tu penses à ramasser les éclats.
+*Spellweaver|Libellus|Lancer une compétence te donne un petit livre pendant 5 s, 2 au maximum. / Une attaque de base l'envoie sur l'ennemi : 8 dégâts magiques (+4 par niveau) (+20 % de ta puissance magique). / Sur un héros, la recharge de tes compétences normales baisse de 1 s.|Pour jouer de façon agressive et mêler attaques de base et compétences.
+>Exarch|Illumination|Fervour|Chaque soin rend ton allié plus rapide et plus dangereux. Fervour soigne encore quand tu attaques, entre deux compétences.
+>Lotus|EarlyBloom|Immaculate|Tu participes à presque toutes les éliminations de ta voie. Lotus te rend plus solide et raccourcit tes recharges au fil de la partie.
+@FengMao
+*!ImperialDuelist|Duelliste impérial|Tes attaques de base marquent la cible pendant 3 s. / Contre elle, tu infliges 5 % de dégâts en plus et tu en subis 5 % en moins.|Presque toujours : tu cherches des duels, et il les fait pencher de ton côté.
+*OnKillSustain|Glaive ichoreux|Tuer un ennemi te rend 4 % de tes PV manquants, et 35 % avec une exécution d'Earth Shatter.|Dans la jungle, pour rester en forme et enchaîner les combats.
+*SeismicSmash|Fracas sismique|Earth Shatter projette aussi les ennemis en l'air et les étourdit un court instant.|Quand ton équipe manque de contrôles.
+>Demiurge|BioMechanicalFusion|Bloatware|Tu gagnes vite de l'or en tuant, et Demiurge rend chaque item meilleur. Bloatware te donne un peu de résistance, ce qui manque à un assassin.
+>Lotus|Masterpiece|PrimaDonna|Tu vises une cible seule et tu la tues vite. Le bonus après une élimination t'emmène directement vers la suivante.
+@Gadget
+*!AutoLockAmp|Ampli de visée|Le drone de Seek and Destroy suit sa cible 20 % plus vite.|Le plus joué : ton drone colle mieux, donc brûle et ralentit plus longtemps.
+*BlastZone|Zone d'explosion|L'explosion de Sticky Mine est 35 % plus large. / Renforcer une mine posée sur un héros ennemi donne 3 charges de FDA de plus.|Contre une équipe qui reste groupée, si tu places bien tes mines.
+*FDALevelUp|Eurêka !|À 200 charges de FDA, tu gagnes un niveau. / À 500 charges, tu sautes 60 % plus haut.|Quand tu achèves très bien les sbires et que la partie va durer.
+>Vesh|Lich|MindRot|Ton drone et ton dôme blessent longtemps la même cible : Vesh y ajoute ses dégâts en continu. Lich te soigne pendant ce temps.
+>Aion|Philosopher|RunicFocus|Gadget devient très forte avec le temps, et l'or d'Aion t'y amène plus tôt. C'est la version qui gagne le plus souvent au mid.
+@Gideon
+*AbyssalMantle|Manteau abyssal|Lancer Black Hole te donne un bouclier de 50 (+75 % de ta puissance magique) pendant 4 s.|Quand on te tue souvent pendant ton trou noir. Attention : le bouclier n'empêche pas un étourdissement de l'interrompre.
+*EventHorizon|Horizon des événements|Cosmic Rift inflige en plus 4 % des PV max de la cible aux ennemis au centre.|Contre les tanks, si tu places bien tes météores.
+*!InfiniteImpact|Impact infini|Void Breach a une portée infinie.|Le plus joué : ta comète harcèle et achève de très loin.
+>Vesh|TitheOfDeath|Phylactery|Phylactery dépend de ton mana max, et Gideon en a énormément. Le bouclier arrive pendant Black Hole, quand tout le monde te vise.
+>Aion|BottomlessVial|Perfection|Tu lances tes comètes de loin et gardes donc beaucoup de PV : Perfection reste active et raccourcit toutes tes recharges. Aion te rend du mana entre deux sorts.
+@Greystone
+*!BlightSword|Serment souillé|Sacred Oath réduit les soins des ennemis touchés de 50 % pendant 4,5 s.|Le plus joué, et indispensable contre une équipe qui se soigne.
+*LargeUltimate|Âme impériale|Stone Forged Soul inflige 12 % de dégâts en plus et sa zone est 20 % plus large.|Quand tu ouvres les gros combats en plongeant sur plusieurs héros.
+*MakeWayAmp|Coupe au plus près|Make Way inflige 20 % de dégâts en plus à l'ennemi le plus proche.|En offlane, pour gagner les duels.
+>Krix|Bulk|Cannibalism|Tu passes ton temps au milieu des ennemis, à frapper et à encaisser. Plus tu as de PV, plus Krix frappe, et plus ton armure te sert.
+>Thraex|TheKing|RallyingRoar|Assault The Gates te colle à une cible et la marque la garde affaiblie. Ton ultime fait en plus courir toute ton équipe.
+@GRIMexe
+*InstantReload|Recharge instantanée|GTFO exécute les héros qui passent sous 5 % de leurs PV max. / Dans ce cas, tu peux relancer GTFO pendant 8 s.|Quand ton équipe blesse beaucoup de monde et te laisse finir.
+*QuickRestart|Reboot.exe|Déclencher Pulsefire réduit de 10 % la recharge en cours de tes compétences normales, et de 25 % contre un héros.|Pour lancer très souvent Displacement Blast.
+*!SystemRestore|Restauration système|Bloquer une compétence avec Energy Shield te rend 20 PV (+10 % de tes PV max) et te donne 20 % de vitesse de déplacement, qui diminue en 2 s.|Celui qui ressort dans les statistiques : il te garde en vie sur ta voie.
+>Xyris|IronWill|Eviscerate|Tes tirs lents et lourds sont parfaits contre une cible encore en pleine forme, là où Eviscerate s'active. Iron Will te soigne à chaque tir.
+=Vesh|Lich|MindRot|Les tirs de GRIM.exe sont magiques, et Displacement Blast fait très mal. Vesh ajoute des dégâts après chaque compétence qui touche.
+@Grux
+*BlinkCDR|Blink du chef|La recharge de ton Blink est réduite de 35 %.|Quand tu ouvres les combats : Blink puis Smash 'n Grab, plus souvent.
+*!BloodlustSpeed|Brume rouge|Chaque héros ennemi ou chef de camp qui saigne à cause de Bloodlust à moins de 1800 unités te donne 10 % de vitesse d'attaque totale.|Celui qui gagne le plus souvent, en offlane comme dans la jungle.
+*MaxBleedHealing|Soif de sang|Tu récupères en PV 5 à 11,3 % des dégâts infligés aux ennemis qui ont le maximum de charges de Bloodlust, selon ton niveau.|Quand tu joues tank et que tu cherches de longs duels.
+>Thraex|SavageStrikes|Ferocity|Double Pain et ta vitesse d'attaque appliquent sans arrêt les coups de Savage Strikes, qui te soignent. Ferocity monte pendant tout le combat.
+>Weald|NaturalResistance|Taproot|Dans la jungle, chaque coup te rend des PV selon ta puissance. Tes cibles saignent et tombent vite sous le seuil de Weald.
+@Howitzer
+*BlastOff|Décollage !|La recharge de Land Mine est réduite de 15 % et elle projette 30 % plus loin.|Quand un assassin te saute dessus : tu le repousses, ou tu t'enfuis.
+*!CombatThrusters|Propulseurs de combat|Pendant Make It Rain, tu te déplaces 30/60/115 % plus vite.|Le plus joué : tu suis les ennemis depuis le ciel.
+*SniperShells|Obus de précision|Chaque attaque de base te donne 4 % de vitesse d'attaque totale et 1,5 % d'omnivampirisme pendant 4,5 s, jusqu'à 5 fois.|Pour jouer Howitzer en tireur, avec des items d'attaque de base.
+>Vesh|TitheOfDeath|Phylactery|Les grenades et Make It Rain touchent plusieurs fois, et chaque coup laisse des dégâts. Le bouclier te couvre pendant que tu voles.
+=Aion|BottomlessVial|RunicFocus|Tu bombardes de très loin et tu dépenses beaucoup de mana. Aion t'en rend, et paie chaque missile qui touche.
+@IggyScorch
+*BelchDamage|Rot des Badlands|Le rot final inflige en plus 7/8,5/10 % des PV manquants de la cible et repousse 30 % plus loin.|Quand tu veux finir les combats avec Inferno.
+*MolotovDamage|Tiens-moi ça !|Chaque fois que l'explosion de Molotov touche un héros, elle gagne 5 dégâts contre les héros pour toute la partie.|Si tu touches souvent tes cocktails et que la partie va durer.
+*!TurretAmmo|Fou des tourelles|Tu peux avoir 4 tourelles à la fois, mais elles ont 20 % de PV en moins.|Le plus joué, toutes voies confondues : tu tiens une zone presque tout seul.
+>Vesh|TitheOfDeath|MindRot|L'huile et le feu blessent longtemps : Vesh s'ajoute à chaque brûlure. Les éliminations raccourcissent l'attente entre deux tourelles.
+>Aion|BottomlessVial|ArcaneResonance|Poser des tourelles et de l'huile toute la partie vide ton mana. Aion t'en rend, et Arcane Resonance le change en recharges plus courtes.
+@Seastrider
+*BuffingZap|Cascade|Toucher avec Fathom donne des charges. À 5 charges, ton prochain Brine direct inflige 15 dégâts bonus (+30 % de ta puissance magique). / Blesser un ennemi avec une compétence te donne 12 % de vitesse d'attaque pendant 4 s, une fois par compétence, jusqu'à 4 fois.|Pour mêler attaques de base et compétences.
+*!GrowingBubble|Les ténèbres|Les bulles grandissent jusqu'à 25 % de plus en 3 s. / Ikra et ses alliés sont camouflés à l'intérieur.|Le plus joué : tes bulles touchent mieux et cachent ton équipe.
+*TravelOrb|Courant sous-marin|Les héros suspendus par Narcosis dérivent lentement vers Ikra. / Quand Narcosis blesse un héros ennemi, sa recharge baisse de 1,5 s.|Pour attraper une cible et la ramener vers ton équipe.
+>Vesh|Lich|Millennia|Vesh est un Souverain : avec lui, le passif d'Ikra raccourcit la recharge d'Hydroclasm et agrandit Genesis. Tu lances donc plus de bulles, plus fort.
+=Aion|Philosopher|ArcaneResonance|Aion est une Anomalie : Brine et Hydroclasm brûlent alors des PV max et coupent les soins. Parfait contre des tanks qui se soignent.
+@Frostbane
+*CrossCutShockwave|Traque sans fin|Toucher un héros avec Pale Twins ou une compétence réduit de 3 % la recharge de Winter's Pursuit (3 % aussi sur un chef de camp).|Quand tu veux relancer ta ruée sans arrêt pour poursuivre.
+*SpinFast|Chasse implacable|Razorstorm frappe une fois de plus par tranche de 20 % de vitesse d'attaque, jusqu'à 10 coups de plus, et peut faire des coups critiques. / Rimeglass ne donne plus d'armure.|Pour jouer Kaelen en dégâts, avec de la vitesse d'attaque. Tu perds en solidité.
+*!UltimateShield|Dernier hiver|Frostfall donne 20 % de vitesse de déplacement pendant 3 s aux alliés dans la zone visée. / En retombant, Kaelen gagne un bouclier de 8 % de ses PV max (+3 % par héros touché) pendant 4 s.|Le plus joué : tu ouvres les combats et ton équipe te suit.
+>Idrisil|Mending|Glacier|Razorstorm augmente déjà tes armures, et Idrisil les multiplie. Tu restes donc longtemps au milieu, à couvrir le sol de glace.
+>Krix|FesteringWounds|ThickHide|Rimefang étourdit et ta glace brûle : les deux coupent les soins ennemis. Krix te fait gagner les échanges au corps à corps.
+@Kallari
+*CriticalOverride|Surcharge critique|Les compétences de Kallari peuvent faire des coups critiques, mais ses dégâts critiques sont réduits de 35 %.|Seulement avec plusieurs items de coup critique.
+*!ExecutionLoop|Ordre d'exécution|Chaque élimination réduit de 40 % la recharge en cours de tes compétences normales.|Celui qui gagne le plus souvent : une élimination prépare la suivante.
+*RapidCuts|Finesse mortelle|Si Crippling Dagger touche un héros ou tue un ennemi, sa recharge baisse de 1,25 s. / Toucher un héros te rend aussi 20 de mana.|Pour nettoyer la jungle plus vite et harceler de loin.
+>Lotus|Masterpiece|PrimaDonna|Tu tues une cible fragile puis tu disparais : l'ennemi a peu de temps pour profiter de ta fragilité. Lotus grandit à chaque victime.
+>Lotus|EarlyBloom|Immaculate|La version prudente : Shadow Walk te soigne hors de vue, donc tu commences chaque attaque avec tous tes PV et la protection d'Immaculate.

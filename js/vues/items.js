@@ -1,10 +1,11 @@
 import { app, rangement } from '../etat.js';
 import { h, imgItem, imgHeros, riche, feuille, puces, remplir } from '../dom.js';
 import { filtrer, FILTRES_VIDES, PRIX } from '../fusion.js';
-import { STATS, ORDRE_STATS, PROFILS, RARETES, GENRES, UTILITES, NOTES, nombre, valeurStat, statsTriees, enumerer, ligneStats } from '../termes.js';
+import { sansAccent, STATS, ORDRE_STATS, PROFILS, RARETES, GENRES, UTILITES, NOTES, nombre, valeurStat, statsTriees, enumerer, ligneStats } from '../termes.js';
 import { statsListe } from './quiz.js';
 import { boutonNom } from './admin.js';
 import { detailItem, effetComp, nomComp } from './detail.js';
+import { rayons, ligneAtout } from './atouts.js';
 
 let F = { ...FILTRES_VIDES };
 export const large = matchMedia('(min-width: 62rem)');
@@ -42,7 +43,7 @@ export function vueItems(vue, [id]) {
   if (id && !item) { vue.replaceChildren(h('p.attente', "Cet item n'existe pas, ou plus, dans cette version du jeu. ", h('a', { href: '#/items' }, 'Voir tous les items'))); return; }
   if (item && !large.matches) { vue.replaceChildren(h('div.fiche.scene', { vars: { '--teinte': item.teinte } }, h('a.retour', { href: '#/items' }, 'Tous les items'), fiche(item))); return; }
 
-  const resultats = h('div', { id: 'resultats' }), actifs = h('div.actifs'), compte = h('p.discret', { id: 'compte', role: 'status' });
+  const resultats = h('div', { id: 'resultats' }), ailleurs = h('div', { id: 'ailleurs' }), actifs = h('div.actifs'), compte = h('p.discret', { id: 'compte', role: 'status' });
   const panneau = large.matches ? h('aside.fiche.scene', { 'aria-label': "Fiche de l'item" }) : null;
   const dessiner = () => {
     const l = filtrer(app.D, F), r = resumeFiltres();
@@ -50,11 +51,14 @@ export function vueItems(vue, [id]) {
     actifs.replaceChildren(...r.map(([t, oter]) => h('button', { type: 'button', 'aria-label': `Retirer le filtre ${t}`, onclick: () => { oter(); dessiner(); } }, t)));
     bouton.textContent = r.length ? `Filtres (${r.length})` : 'Filtres';
     resultats.replaceChildren(...(l.length ? grilles(l, (i) => ({ actif: i.id === id })) : [h('p.attente', 'Aucun item ne correspond. ', h('button.bouton', { type: 'button', onclick: () => { F = { ...FILTRES_VIDES }; champ.value = ''; dessiner(); } }, 'Tout effacer'))]));
+    // Un nom d'Éternel, de bénédiction ou d'augment tapé ici se trouve aussi.
+    const m0 = sansAccent(F.q), trouves = m0.length > 2 ? [...app.D.atouts.values()].filter((a) => a.cherche.includes(m0)).slice(0, 12) : [];
+    ailleurs.replaceChildren(...(trouves.length ? [h('section.groupe', h('h2', 'Éternels, bénédictions et augments'), trouves.map((a) => ligneAtout(a, { lien: true, origine: true })))] : []));
     if (panneau) { const m = item || l.find((i) => i.genre === 'fini') || l[0]; if (m) { panneau.style.setProperty('--teinte', m.teinte); remplir(panneau, fiche(m)); } }
   };
   const champ = h('input', { type: 'search', id: 'recherche', placeholder: 'Nom français ou anglais', 'aria-label': 'Chercher un item', autocomplete: 'off', value: F.q, oninput: () => { F.q = champ.value; dessiner(); } });
   const bouton = h('button.bouton', { type: 'button', id: 'filtres', onclick: () => ouvrirFiltres(dessiner) }, 'Filtres');
-  const liste = h('div', h('h1', 'Items'), h('div.recherche', champ, bouton), actifs, compte, resultats);
+  const liste = h('div', h('h1', 'Items'), rayons('items'), h('div.recherche', champ, bouton), actifs, compte, resultats, ailleurs);
   vue.replaceChildren(panneau ? h('div.volets', liste, panneau) : liste);
   dessiner();
 }
@@ -164,5 +168,14 @@ export function vueNouveautes(vue) {
     h('div.section', h('h2', 'Items modifiés'), h('div', { id: 'modifies' }, modif.map(({ m, i, d, e }) => h('div.synergie', h('a', { href: `#/items/${i.id}`, tabindex: '-1', 'aria-hidden': 'true' }, imgItem(i, 54)),
       h('div', h('a.nom', { href: `#/items/${i.id}` }, i.fr), h('ul.change', d.map(([n, x, y, mieux]) => h('li', `${n} : ${x}, devient `, h(`b.${mieux ? 'plus' : 'moins'}`, y))), e && h('li', h('b', 'Effet modifié. '), riche(i.resume, { termes: false }))),
         detailItem(i),
-        e && h('details', h('summary', 'Avant et après, en anglais'), h('div', h('p', h('b', 'Avant : '), enTexte(m.avant.effets)), h('p', h('b', 'Après : '), enTexte(m.apres.effets)))))))))));
+        e && h('details', h('summary', 'Avant et après, en anglais'), h('div', h('p', h('b', 'Avant : '), enTexte(m.avant.effets)), h('p', h('b', 'Après : '), enTexte(m.apres.effets))))))))),
+    nouveauxAtouts(N.atouts)));
+}
+function nouveauxAtouts(N) {
+  const D = app.D, a = (N?.ajoutes || []).map((id) => D.atouts.get(id)).filter(Boolean), m = (N?.modifies || []).filter((x) => D.atouts.has(x.id)), r = N?.retires || [];
+  if (!a.length && !m.length && !r.length) return null;
+  return h('div.section', { id: 'atouts-patch' }, h('h2', 'Éternels, bénédictions et augments'),
+    a.length > 0 && [h('h3', 'Ajoutés'), h('div', { id: 'atouts-ajoutes' }, a.map((x) => ligneAtout(x, { lien: true, origine: true })))],
+    m.length > 0 && [h('h3.section', 'Modifiés'), h('div', { id: 'atouts-modifies' }, m.map((x) => ligneAtout(D.atouts.get(x.id), { lien: true, origine: true, bouton: h('details', h('summary', 'Avant et après, en anglais'), h('div', h('p', h('b', 'Avant : '), x.avant), h('p', h('b', 'Après : '), x.apres))) })))],
+    r.length > 0 && [h('h3.section', 'Retirés du jeu'), h('p', enumerer(r.map((x) => x.en)))]);
 }

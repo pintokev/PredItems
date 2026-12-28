@@ -8,6 +8,19 @@ const CHAMPS_ITEM = `name displayName icon price totalPrice rarity slotType clas
   stats { stat value showPercent } effects { name active condition cooldown text }
   buildsFrom { name } buildsInto { name } blocks { name } blockedBy { name }`;
 
+const CHAMPS_ATOUT = `name displayName slot icon description displayOrder unlockLevel iconCenterPosition heroData { name }
+  eternalCategoryData { displayName displayNameSingular color } minorBlessings { name }`;
+
+// pred.gg garde dans ses données des augments qui n'existent plus en jeu. Chacun a été vérifié dans les notes officielles :
+// retirés au patch 1.12 (dont deux de Dekker, intégrés à ses compétences), jamais sortis (Scarlet), ou simples cases vides.
+export const RETIRES = new Set([
+  'Perk_Aurora_DeepFreeze', 'Perk_Aurora_IceAge', 'Perk_Boost_SuppressiveFire', 'Perk_Countess_ShadowSlipRefund', 'Perk_Dekker_LargerUlt', 'Perk_Dekker_AllySpeed',
+  'Perk_DemonKing_InsatiableHunger', 'Perk_Gadget_IonBarrier', 'Perk_Grux_UltimateExtension', 'Perk_Huntress_LethalDusk', 'Perk_Muriel_UltimateCleanse',
+  'Perk_Narbash_BerserkersBeat', 'Perk_Narbash_RhythmicRecharge', 'Perk_Riktor_EnhanceHook', 'Perk_Riktor_EnhancedElectrocute', 'Perk_Serath_WrathUnleashed',
+  'Perk_Shinbi_ExtraUltStacks', 'Perk_Shinbi_JungleHaste', 'Perk_Shinbi_PassiveCooldownReduction', 'Perk_Sparrow_Vanish', 'Perk_Steel_Bulldozer',
+  'Perk_Twinblast_RecoilBarrage', 'Perk_Wood_ContagionUlt', 'Perk_Scarlet_EnhancedPassive', 'Perk_Scarlet_Dummy', 'Perk_Frostbane_Dummy', 'Perk_Impaler_Dummy',
+]);
+
 async function requete(query, essais = 3) {
   for (let n = 1; ; n++) {
     try {
@@ -34,12 +47,13 @@ export async function telecharger() {
   const items = (await requete(`{ items { slug data { ${CHAMPS_ITEM} } } }`)).items;
   const heros = (await requete(`{ heroes { slug data { name displayName icon classes roles
     attributes { stat values } abilities { name displayName key type icon cooldown cost gameDescription menuDescription } } } }`)).heroes;
-  return { versions, items, heros };
+  const atouts = (await requete(`{ perks { data { ${CHAMPS_ATOUT} } } }`)).perks.map((p) => p.data).filter(Boolean);
+  return { versions, items, heros, atouts };
 }
 
 export async function telechargerVersion(id) {
-  const v = (await requete(`{ version(by: { id: "${Number(id)}" }) { name itemData { ${CHAMPS_ITEM} } } }`)).version;
-  return garder(v.itemData).map((d) => formerItem(d));
+  const v = (await requete(`{ version(by: { id: "${Number(id)}" }) { name itemData { ${CHAMPS_ITEM} } perkData { ${CHAMPS_ATOUT} } } }`)).version;
+  return { items: garder(v.itemData).map((d) => formerItem(d)), atouts: formerAtouts(v.perkData) };
 }
 
 // pred.gg masque les blasons légendaires, alors qu'ils s'obtiennent en jeu : on les garde s'ils
@@ -104,4 +118,18 @@ export function formerHeros(h) {
     competences: comp,
     emp: empreinte([d.classes, d.roles, comp.map((c) => [c.id, c.texte, c.detail])]),
   };
+}
+
+// Augments de héros, Éternels et bénédictions. Les anciens augments communs (COMMON_1 et 2) ont été remplacés par les Éternels au patch 1.14,
+// et seules les bénédictions rattachées à un Éternel existent encore.
+export function formerAtouts(perks) {
+  const un = (d) => { const texte = nettoyer(d.description); return { id: d.name, en: d.displayName.trim(), icone: d.icon, texte, emp: empreinte(texte) }; };
+  const parNom = new Map(perks.map((d) => [d.name, d])), augments = {};
+  for (const d of perks) if (d.slot === 'HERO_SPECIFIC_1' && d.heroData && !RETIRES.has(d.name) && !/placeholder/i.test(d.description || '')) (augments[d.heroData.name] ??= []).push(un(d));
+  for (const l of Object.values(augments)) l.sort((a, b) => a.id.localeCompare(b.id));
+  const eternels = perks.filter((d) => d.slot === 'ETERNAL_1').sort((a, b) => a.displayOrder - b.displayOrder || a.name.localeCompare(b.name)).map((d) => ({
+    ...un(d), famille: d.eternalCategoryData?.displayName || '', teinte: `#${d.eternalCategoryData?.color || '8aa0ab'}`.toLowerCase(), centre: d.iconCenterPosition || [0.5, 0.3],
+    benedictions: (d.minorBlessings || []).map((b) => parNom.get(b.name)).filter(Boolean).map((b) => ({ ...un(b), place: b.slot.endsWith('1') ? 1 : 2 })).sort((a, b) => a.place - b.place || a.id.localeCompare(b.id)),
+  }));
+  return { augments, eternels };
 }

@@ -134,7 +134,7 @@
 -SynapticObliterator: Jusqu'à cinq rayons à très longue portée, plus forts sur les blessés.
 -Disintegrate: Chaque touche de sort augmente les dégâts de la suivante, sans limite sur les héros.
 +Caustica|3|ParticleShredder|OblivionCrown,Entropy|Particle Shredder fait mal par addition de dizaines de petites touches. Une armure magique élevée les réduirait à rien : l'item en ignore 35 %.
-+OblivionCrown|3|SynapticObliterator|Caustica,WraithLeggings|Les rayons de ton ultime, la rafale et même les charges de Disintegrate utilisent la puissance magique. Tout ton kit monte d'un cran.
++OblivionCrown|3|SynapticObliterator|Caustica,WraithLeggings|Les rayons de ton ultime, la rafale et même les charges de Disintegrate utilisent la puissance magique. Toutes tes compétences montent d'un cran.
 +Entropy|3|ParticleShredder|Caustica,AzureCore|Aucun autre mage ne touche aussi souvent que ta rafale. Chaque projectile ou presque ajoute son bonus, en plus de Disintegrate.
 +AzureCore|3|ParticleShredder|Entropy,OblivionCrown|Particle Shredder boit ton mana à chaque tir. L'item t'en donne des centaines, puis en change une partie en puissance.
 +WraithLeggings|2|SynapticObliterator|OblivionCrown,Caustica|Tes rayons gagnent déjà jusqu'à 150 % de dégâts sur un héros blessé. Avec 12 % de plus, personne ne rentre à la base sous ton feu.
@@ -160,7 +160,7 @@
 +WraithLeggings|2|UltimateV3|OblivionCrown,Caustica|La bombe de Final Thread fait presque deux fois plus mal à un héros mourant. L'item ajoute 12 % exactement dans ce cas.
 +TaintedScepter|2|DroneReturn|Caustica,Timewarp|L'aller de ton drone inflige des dégâts magiques sur toute une ligne. Un bon moyen de réduire les soins de plusieurs ennemis sans t'approcher.
 +Noxia|1|LobPull|OblivionCrown,Caustica|Les fils te poussent à varier les sorts, ce que [[Noxia]] demande aussi. À prendre si tu arrives à toucher deux fois la même personne.
-+AstralCatalyst|1|UltimateV3|Timewarp,OblivionCrown|Si tu enchaînes les éliminations, Final Thread revient bien plus vite, et tout ton kit reste surchargé plus souvent.
++AstralCatalyst|1|UltimateV3|Timewarp,OblivionCrown|Si tu enchaînes les éliminations, Final Thread revient bien plus vite, et tes compétences restent surchargées plus souvent.
 
 @Bright|Une prêtresse des âmes qui ramasse l'essence des morts pour renforcer ses sorts.
 -SacredBeam: Attaque de base à distance.

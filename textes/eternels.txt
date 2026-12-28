@@ -1,0 +1,172 @@
+// Éternels et bénédictions. Chaque chiffre est comparé au texte officiel par scripts/nombres.mjs.
+// %Famille anglaise|nom français|ce qui la caractérise
+// &Éternel|nom|profils (A assassin, C combattant, M mage, T tireur, S support, K tank)|résumé
+// =bénédiction majeure, phrases séparées par " / "
+// ?à qui il sert|quand le choisir
+// ~bénédiction mineure|nom français|effet complet
+%Harbingers|Annonciateurs|Pour ceux qui gagnent les longs combats à force d'attaques.
+%Primarchs|Primarques|Pour ceux qui foncent dans la mêlée, avec autant de dégâts que de résistance.
+%Dreadnoughts|Cuirassés|Pour ceux qui encaissent et gênent l'ennemi.
+%Sovereigns|Souverains|Pour ceux qui font très mal, surtout avec leurs compétences.
+%Divines|Divins|Pour ceux qui soignent, protègent, ou deviennent forts petit à petit.
+%Anomalies|Anomalies|Pour ceux qui aiment les règles bizarres et les paris risqués.
+
+&Eternal_Vermis|Vermis|T,C|Trois attaques de base rapprochées font un gros coup en plus.
+=Toucher un héros ennemi avec 3 attaques de base en 2,5 s inflige 25 dégâts physiques (+7 par niveau) à l'impact.
+?Aux héros qui enchaînent vite les attaques de base sur la même cible.|Quand tu peux rester à portée d'un héros assez longtemps pour placer trois attaques, surtout avec de la vitesse d'attaque.
+~Blessing_Vermis_Brace|Sur ses gardes|Quand un héros ennemi te blesse alors que tu n'étais pas en combat contre un héros, tu subis 10 % de dégâts en moins et gagnes 100 % de ténacité pendant 2,5 s.
+~Blessing_Vermis_Crush|Broyage|Immobiliser un héros ennemi lui inflige 8 % de ses PV max en dégâts physiques bonus. / Recharge de 8 s par cible.
+~Blessing_Vermis_Mechadrive|Méca-moteur|Chaque attaque de base réduit de 10 % la recharge en cours de ta compétence secondaire (5 % si la cible n'est pas un héros).
+~Blessing_Vermis_Breach|Brèche|Les dégâts de ton ultime réduisent l'armure physique du héros touché de 35 % pendant 4 s.
+~Blessing_Vermis_MeltingPoint|Point de fusion|Tu infliges 10 % de dégâts en plus aux cibles qui ont plus de 125 d'armure physique.
+~Blessing_Vermis_SubSurface|Sous la surface|Tu subis 7 % de dégâts en moins des compétences en zone.
+
+&Eternal_Marrow|Marrow|C,A|Te soigne quand tu blesses des héros, surtout quand il te reste peu de PV.
+=Tu récupères en PV 6/7/8/9 % des dégâts que tu infliges aux héros. / Plus il te manque de PV, plus le soin augmente, jusqu'à 15/20/25/30 %. / L'efficacité est de 65 % pour les attaques en zone et de 15 % contre les monstres.
+?Aux combattants et assassins qui plongent dans la mêlée et tapent sans s'arrêter.|Quand tu te bats longtemps et souvent avec peu de PV. Moins bon si l'ennemi te tue d'un coup.
+~Blessing_Marrow_BloodBank|Banque du sang|Tous les dégâts infligés aux héros (100 %) sont gardés en réserve pendant 3 s. / Tu gagnes 0,75 % de vol de vie par tranche de 100 en réserve.
+~Blessing_Marrow_Hunger|Sangsue|Tu voles 200 % de la régénération de PV de base des héros ennemis à moins de 550 unités.
+~Blessing_Marrow_TasteofIron|Goût du fer|Infliger des dégâts sur la durée à un héros ennemi augmente tes dégâts de 6 % pendant 3 s.
+~Blessing_Marrow_Jealousy|Jalousie|Moins tu as de PV, plus tu fais mal : de 1 % à 8 % de dégâts en plus, quand tes PV passent de 100 % à 20 %.
+~Blessing_Marrow_Roses|Roses|Tuer un héros augmente le soin de Marrow de 50 % pendant 8 s. / Chaque élimination rapporte 20 or de plus par élimination précédente, 5 au maximum.
+~Blessing_Marrow_TheMaw|La gueule|Tes attaques de base infligent 10 % de dégâts bruts en plus aux cibles sous 45 % de leurs PV max.
+
+&Eternal_Weald|Weald|T,A|Achève les héros blessés avec une salve de projectiles.
+=Blesser un héros ennemi qui a moins de 30 % de ses PV tire 4 projectiles, plus 1 par tranche de 30 % de vitesse d'attaque bonus. / Chacun inflige 7 dégâts bruts (+1 par niveau) et applique les effets à l'impact à 20 % de leur efficacité. / Recharge de 10 s par héros.
+?Aux tireurs et aux junglers avec beaucoup de vitesse d'attaque et d'effets à l'impact.|Quand il te manque souvent un petit coup pour finir ta cible. Il suit très bien un build de vitesse d'attaque.
+~Blessing_Weald_DryadsBoon|Don de la dryade|Chaque attaque de base réduit de 0,15 s la recharge de tes compétences normales.
+~Blessing_Weald_Forage|Cueillette|Chaque sbire ou monstre tué rapporte 3 or et 3 d'expérience de plus.
+~Blessing_Weald_NaturalResistance|Résistance naturelle|Sous 25 % de tes PV max, tu retires tous les contrôles que tu subis et gagnes 400 de ténacité. / Recharge de 20 s pour retirer les contrôles.
+~Blessing_Weald_Barkskin|Peau d'écorce|Un héros ennemi qui te touche avec une attaque de base subit 3 dégâts physiques (+1 par niveau). / Ces dégâts déclenchent les effets à l'impact à 50 % de leur efficacité.
+~Blessing_Weald_Taproot|Racine nourricière|Chaque attaque de base te rend 1 PV (+6 % de ta puissance physique bonus).
+~Blessing_Weald_WindRider|Porté par le vent|Après une ruée, un bond ou une téléportation, ou en sortant de l'invisibilité, tu gagnes 15 % de vitesse d'attaque (+1 % par niveau) pendant 4 s.
+
+&Eternal_Thraex|Thraex|C,T|Choisis un adversaire : tu lui fais plus mal, et lui te fait moins mal.
+=Tes attaques de base marquent un héros ennemi pendant 3 s. / Tu lui infliges 3 % de dégâts en plus (+0,4 % par niveau) et il t'en inflige 1,5 % en moins (+0,35 % par niveau).
+?À ceux qui se battent en duel : combattants d'offlane et tireurs.|Quand tu affrontes longtemps le même héros. Il marche avec presque tous les builds.
+~Blessing_Thraex_AlphasCourt|Cour de l'alpha|Tu infliges 6 % de dégâts en plus quand aucun héros allié n'est à moins de 800 unités.
+~Blessing_Thraex_SavageStrikes|Frappes sauvages|Tes attaques infligent 1,5 dégât physique (+0,4 par niveau) à l'impact. / Attaquer un héros ennemi augmente ce bonus de 100 % pendant 3 s, jusqu'à 3 fois. / Tu récupères ces dégâts en PV.
+~Blessing_Thraex_TheKing|Le roi|Chaque attaque de base sur un héros ennemi rapporte 6 or.
+~Blessing_Thraex_Ferocity|Férocité|Chaque seconde en combat contre un héros te donne 1 % de vitesse d'attaque totale. / Il n'y a pas de limite, et tout retombe à la fin du combat.
+~Blessing_Thraex_GoldenMane|Crinière dorée|Tu subis 8 % de dégâts en moins des attaques qui ne sont pas en zone.
+~Blessing_Thraex_RallyingRoar|Rugissement de ralliement|Tu gagnes 10 d'accélération d'ultime. / Lancer ton ultime vous donne 25 % de vitesse de déplacement, à toi et aux alliés à moins de 1500 unités, pendant 4 s. / Recharge de 20 s.
+
+&Eternal_Nihil|Nihil|K,C|Ta puissance augmente tant que le combat continue.
+=Blesser un héros te donne « Doom » pendant 3 s. / Toutes les 3 s où Doom reste actif, tu gagnes 1 de puissance physique, 2 de puissance magique, 1 d'armure physique et 1 d'armure magique. / Ces bonus sont 17,5 % plus efficaces par niveau et par élimination.
+?Aux tanks et combattants qui blessent sans arrêt, même un peu.|Quand tes combats durent longtemps et que tu participes à beaucoup d'éliminations. Lent au début, très fort à la fin.
+~Blessing_Nihil_FromTheAbyss|Venu des abysses|Tu récupères 0,2/0,4/0,6/0,8 % de tes PV max par seconde en combat contre un héros, ou quand l'ennemi ne te voit pas.
+~Blessing_Nihil_GrowingThreat|Menace grandissante|À partir de 16 minutes de jeu, tu infliges 12 % de dégâts en plus et gagnes 5 % d'omnivampirisme.
+~Blessing_Nihil_Siphon|Siphon de mana|Chaque compétence qui touche un héros ennemi lui vole 10 de mana (+1 % de son mana max).
+~Blessing_Nihil_AdaptivePlating|Blindage adaptatif|Subir des dégâts physiques ou magiques augmente de 1 % l'armure de ce type, jusqu'à 10 fois par type. / Le bonus disparaît quand tu n'es plus en combat contre un héros.
+~Blessing_Nihil_Inescapable|Inévitable|Les héros ennemis qui font une ruée, un bond ou un Blink (la petite téléportation de base) à moins de 800 unités de toi sont ralentis de 25 % pendant 1,75 s.
+~Blessing_Nihil_Terror|Terreur|Tu subis 35 % de dégâts en moins des sbires et des monstres, et 25 % en moins des tours.
+
+&Eternal_Idrisil|Idrisil|K,S|Plus d'armure, puis un gros bouclier quand tu vas mourir.
+=Au-dessus de 30 % de tes PV max, tes armures physique et magique augmentent de 15 %. / Quand tu passes sous 30 % de tes PV, tu reçois un bouclier de 4 s égal à 150 % de la somme de tes armures. / Recharge de 75 à 32,5 s.
+?Aux tanks et supports qui achètent beaucoup d'armure.|Quand tu dois ouvrir les combats et survivre au milieu des ennemis.
+~Blessing_Idrisil_ColdHearted|Cœur froid|Un héros ennemi qui te touche avec une attaque de base est ralenti de 3 % pendant 2 s, jusqu'à 4 fois.
+~Blessing_Idrisil_FrostSnap|Morsure du gel|Tu infliges 10 % de dégâts en plus aux cibles immobilisées ou ralenties.
+~Blessing_Idrisil_Mending|Guérison|Après avoir subi des dégâts d'un héros, tu récupères 2,5/3,5/4,5/5,5 % de tes PV manquants en 8 s.
+~Blessing_Idrisil_DiamondTip|Pointe de diamant|Tu gagnes 4 % de pénétration physique et magique par item de rang 3.
+~Blessing_Idrisil_Glacier|Glacier|Tu gagnes 1 d'armure magique tous les 300 or gagnés au total.
+~Blessing_Idrisil_IcyTouch|Toucher glacé|Tes attaques de base réduisent de 3 % la vitesse d'attaque du héros touché pendant 3 s, jusqu'à 4 fois.
+
+&Eternal_Krix|Krix|K,C|Tes attaques de base frappent selon tes PV et te font grossir.
+=Blesser un héros ennemi avec une attaque de base te donne 5 PV max définitifs et inflige des dégâts bruts égaux à 2 % de tes PV max (au moins 10 à 60). / Tu récupères ces dégâts en PV. / Pour les héros à distance, les dégâts et les PV gagnés n'ont que 40 % d'efficacité. / Recharge de 8 à 4 s par héros.
+?Aux tanks et combattants au corps à corps qui achètent des PV.|Quand tu échanges souvent des coups avec l'ennemi, dès le début de la partie.
+~Blessing_Krix_Bulk|Corpulence|Tu gagnes 3 % de PV max (+0,2 % par niveau). / Tu grossis aussi, selon 0,5 % de tes PV max.
+~Blessing_Krix_FesteringWounds|Plaies purulentes|Tes dégâts sur la durée et tes effets qui immobilisent réduisent de 45 % les soins des héros ennemis touchés, pendant 3 s.
+~Blessing_Krix_Feast|Voracité|Tuer un sbire, un monstre ou un héros te rend 0,75 % de tes PV max et rapporte 2 or de plus.
+~Blessing_Krix_Cannibalism|Cannibalisme|Chaque élimination te donne 25 PV max, pour toute la partie.
+~Blessing_Krix_FeedingFrenzy|Frénésie dévorante|Tu gagnes 10 % de vitesse d'attaque par héros ennemi à moins de 1200 unités.
+~Blessing_Krix_ThickHide|Cuir épais|Tu subis 5 dégâts en moins (+1 par niveau) des attaques de base et des compétences des héros ennemis, une fois par compétence.
+
+&Eternal_Knell|Knell|S,K|Ronge l'armure de ta cible et te donne ce qu'elle perd.
+=Tes attaques de base et tes compétences posent une charge de « Rust » sur les héros ennemis pendant 4 s. / Chaque charge retire 2 % (+0,2 % par niveau) d'armure physique et magique, jusqu'à 4 fois. / Tu gagnes 70 % des armures retirées.
+?Aux supports et tanks qui touchent souvent, pour aider toute l'équipe à faire mal.|Quand l'équipe d'en face a des tanks, ou quand ton équipe mélange dégâts physiques et magiques.
+~Blessing_Knell_Dampening|Amortissement|Les dégâts d'un ennemi à plus de 1100 unités sont réduits de 10 %.
+~Blessing_Knell_Frequency|Fréquence|Tu gagnes 2 % de vitesse d'attaque totale et 2 d'accélération par charge de Rust active.
+~Blessing_Knell_Patina|Patine|Après 10 s sans subir de dégâts, tu reçois un bouclier de 30 (+10 par niveau). / Tant qu'il tient, tu te déplaces 3 % plus vite.
+~Blessing_Knell_Fracture|Fracture|Tu infliges 3 % de dégâts en plus (+0,2 % par niveau) aux ennemis qui ont le maximum de charges de Rust.
+~Blessing_Knell_Peal|Carillon|Tu gagnes 15 d'accélération d'ultime. / Après ton ultime, tes attaques de base et compétences posent d'un coup le maximum de charges de Rust pendant 4 s. / Recharge de 20 s.
+~Blessing_Knell_ResonantRepair|Réparation résonnante|Quand tu es immobilisé, tu gagnes 20 de ténacité et récupères 3,5 % de tes PV max en 4 s.
+
+&Eternal_Vesh|Vesh|M,A|Tes compétences continuent de faire mal après avoir touché.
+=Les dégâts de tes compétences sur les héros ennemis ajoutent 7 % (+0,35 % par minute de jeu) de ces dégâts, étalés sur 3 s.
+?Aux mages et à tous ceux qui tuent surtout avec leurs compétences.|Presque toujours un bon choix pour un mage. Il grandit tout seul avec la durée de la partie.
+~Blessing_Vesh_Lich|Liche|Tu gagnes 4/6/9/12 % de vol de vie magique.
+~Blessing_Vesh_TheTenthSeal|Le dixième sceau|Au niveau 10, tu gagnes 5 % de dégâts d'ultime et 20 d'accélération d'ultime.
+~Blessing_Vesh_TitheOfDeath|Dîme de la mort|Chaque élimination te rend 15 % de ton mana max et te donne 2 d'accélération pour toute la partie, 30 au maximum.
+~Blessing_Vesh_Milennia|Millénaires|Toutes les 60 s, les dégâts de ton ultime augmentent de 0,75 %.
+~Blessing_Vesh_MindRot|Pourriture mentale|Vesh inflige en plus 2 % des PV actuels de la cible sur la durée de l'effet.
+~Blessing_Vesh_Phylactery|Phylactère|Lancer ton ultime te donne un bouclier égal à 12 % de ton mana max et fait avancer tes recharges 75 % plus vite pendant 4 s. / Recharge de 20 s.
+
+&Eternal_Xyris|Xyris|T,C|Plus tu tues de sbires, plus tu fais mal.
+=Tu infliges 3 % de dégâts en plus. / Tu gagnes encore 0,4 % de dégâts tous les 10 sbires, monstres ou héros tués, jusqu'à 400.
+?Aux tireurs, qui tuent des sbires toute la partie.|Quand tu sais bien achever les sbires et que tu vises la fin de partie.
+~Blessing_Xyris_Dominance|Domination|Chaque élimination te rend 100 PV (+15 % de tes PV manquants).
+~Blessing_Xyris_Furor|Fureur|Entrer en combat contre un héros te donne 17,5 % de vitesse d'attaque totale pendant 4 s.
+~Blessing_Xyris_IronWill|Volonté de fer|Tu récupères en PV 3 % des dégâts de tes attaques de base, et 6 % sur un coup critique.
+~Blessing_Xyris_BoneCollector|Collectionneur d'os|Après 100 sbires, monstres ou héros tués, tu gagnes 10 % de chance de coup critique pour toute la partie.
+~Blessing_Xyris_CulltheWeak|Éliminer les faibles|Tu infliges 7 % de dégâts en plus aux sbires et aux monstres. / Chaque ennemi tué te rend 1,25 % de ton mana manquant.
+~Blessing_Xyris_Eviscerate|Éviscération|Tu infliges 15 % de dégâts en plus aux cibles au-dessus de 80 % de leurs PV.
+
+&Eternal_Exarch|Exarch|S,M|Ceux que tu soignes ou protèges attaquent plus fort.
+=Quand tu soignes ou donnes un bouclier (à toi aussi), la cible gagne 10 % de vitesse d'attaque totale pendant 4 s. / Pendant ce temps, ses attaques de base infligent en plus 10 % de dégâts magiques à l'impact.
+?Aux supports qui soignent ou donnent des boucliers.|Quand tu accompagnes un tireur : chacun de tes soins le rend plus dangereux.
+~Blessing_Exarch_Illumination|Illumination|Tu gagnes autant de régénération de PV que tu as de régénération de mana bonus.
+~Blessing_Exarch_Preservation|Préservation|Les soins et boucliers que tu reçois augmentent de 10 %.
+~Blessing_Exarch_Revelation|Révélation|Chaque compétence lancée réduit de 0,3 s la recharge de tes compétences normales.
+~Blessing_Exarch_DelayedFate|Destin retardé|20 % des dégâts de compétences que tu subis sont étalés sur 3 s au lieu d'arriver d'un coup.
+~Blessing_Exarch_Fervour|Ferveur|Tes attaques de base sur un héros ennemi te rendent 2 PV (+0,5 par niveau) (+5 % de ta puissance magique), à toi et aux alliés à moins de 1000 unités.
+~Blessing_Exarch_Omnipresent|Omniprésent|Hors combat, tu te déplaces 7 % plus vite.
+
+&Eternal_Lotus|Lotus|M,A|Te donne un petit bonus au hasard toute la partie.
+=Toutes les 2 minutes et à chacune de tes éliminations, tu gagnes au hasard : 1 % de dégâts, 4 d'accélération, 0,75 % de vitesse de déplacement ou 1,25 % de PV max.
+?À presque tout le monde, surtout à ceux qui participent à beaucoup d'éliminations.|Quand tu gagnes souvent tes combats : chaque élimination augmente un peu ta puissance. Facile à jouer, rien à déclencher.
+~Blessing_Lotus_EarlyBloom|Floraison précoce|Quand tu atteins le niveau 12, tu gagnes tout de suite un niveau de plus.
+~Blessing_Lotus_Flawless|Sans défaut|Toucher un héros ennemi avec une compétence te rend 8 PV (+10 % de ta puissance magique), à toi et aux alliés à moins de 1000 unités, une fois par lancer.
+~Blessing_Lotus_Masterpiece|Chef-d'œuvre|Tuer un ennemi te donne 4 % de dégâts et 5 % de vitesse de déplacement en plus pendant 12 s.
+~Blessing_Lotus_Fragrance|Parfum|Contre les héros ennemis à moins de 800 unités, tu infliges 4 % de dégâts magiques et 12 % de dégâts bruts en plus.
+~Blessing_Lotus_Immaculate|Immaculé|Au-dessus de 85 % de tes PV, tu subis 10 % de dégâts en moins.
+~Blessing_Lotus_PrimaDonna|Prima donna|Tu infliges 10 % de dégâts en plus aux héros ennemis, mais tu subis 6 % de dégâts en plus, d'où qu'ils viennent.
+
+&Eternal_Pilow|Pilow|S,K|Te rend plus petit et affaiblit les ennemis autour de toi.
+=Tu es 10 % plus petit. / Lancer une compétence affaiblit les héros ennemis à moins de 650 unités : ils infligent 4 % de dégâts en moins pendant 3,5 s, jusqu'à 3 fois.
+?Aux supports et tanks qui restent près des ennemis et lancent souvent leurs compétences.|Quand tu veux protéger toute ton équipe dans les gros combats.
+~Blessing_Pilow_Bioluminescence|Bioluminescence|Les ennemis que tu blesses subissent 3 % de dégâts en plus et sont révélés pendant 4 s.
+~Blessing_Pilow_Diffusion|Diffusion|L'affaiblissement de Pilow touche une zone 50 % plus large et dure 1,5 s de plus.
+~Blessing_Pilow_HarmonicCurrents|Courants harmoniques|Lancer une compétence te rend 2 % de tes PV manquants et de ton mana manquant en 3 s.
+~Blessing_Pilow_Convection|Convection|Tu gagnes 4 d'armure physique et 4 d'armure magique par charge de Pilow active sur les héros ennemis proches.
+~Blessing_Pilow_LilSucker|Petite ventouse|Tes attaques de base volent 2 % de la vitesse de déplacement de la cible pendant 3 s, jusqu'à 3 fois.
+~Blessing_Pilow_Neurotoxin|Neurotoxine|Chaque charge de Pilow augmente aussi de 1,5 % les dégâts que l'ennemi subit.
+
+&Eternal_Demiurge|Demiurge|A,C|Rend tous tes items un peu plus forts.
+=Les statistiques de tes items augmentent de 10 % (sans compter leurs passifs), et les dégâts de tes items de 10 %.
+?À ceux qui gagnent beaucoup d'or et finissent vite leurs items.|Quand ton build compte surtout sur ses statistiques brutes. Faible au début, très bon une fois ton build complet.
+~Blessing_Demiurge_BioMechanicalFusion|Fusion biomécanique|Tu gagnes 1 de puissance physique par tranche de 8 de puissance magique.
+~Blessing_Demiurge_Construct|Construction|Tu gagnes 10 PV et 0,75 d'accélération par niveau.
+~Blessing_Demiurge_TriCore|Tri-cœur|Tes attaques infligent 5 % de dégâts en plus à l'impact : physiques, magiques ou bruts, au hasard.
+~Blessing_Demiurge_Bloatware|Logiciel gonflé|Chaque item te donne 0,5 % de dégâts en plus et 0,75 % de dégâts subis en moins.
+~Blessing_Demiurge_CursedCorrupted|Maudit et corrompu|Chaque 1 % de chance de coup critique est changé en 0,8 d'accélération.
+~Blessing_Demiurge_MemoryLeak|Fuite de mémoire|Chaque compétence lancée ajoute 4 % de son coût en mana ou en énergie à ton mana max, pour toute la partie. / À 400 de mana max gagnés, tu te déplaces 4 % plus vite.
+
+&Eternal_Aion|Aion|M,S|Plus de mana, et de l'or quand tes compétences touchent des héros.
+=Lancer une compétence te donne 1 de régénération de mana pendant 8 s, jusqu'à 5 fois. / Tu gagnes aussi de l'or : 5 % des dégâts que tes compétences infligent aux héros ennemis.
+?Aux mages et supports qui lancent beaucoup de compétences et manquent de mana.|Quand tu touches souvent les héros de loin : tu finis tes items plus vite que ton adversaire.
+~Blessing_Aion_BottomlessVial|Fiole sans fond|Tuer un monstre de la rivière te rend une charge de potion et te donne 5 de puissance magique pour toute la partie.
+~Blessing_Aion_Philosopher|Philosophe|Tu gagnes 3,5 or toutes les 10 s. / L'accélération raccourcit ce délai.
+~Blessing_Aion_Sacrifice|Sacrifice|Blesser un héros ennemi avec une compétence te rend 3 % de ton mana manquant en 5 s. / Le tuer t'en rend 25 % en 5 s.
+~Blessing_Aion_ArcaneResonance|Résonance arcanique|Les recharges de tes compétences normales et l'or de Philosophe avancent 0,6 % plus vite pour chaque 1 de régénération de mana, jusqu'à 50 %.
+~Blessing_Aion_Perfection|Perfection|Au-dessus de 85 % de tes PV, tu gagnes 25 d'accélération.
+~Blessing_Aion_RunicFocus|Concentration runique|Tu gagnes 0,15 % de puissance magique pour chaque 1 % de mana qu'il te reste.
+
+&Eternal_Satariel|Satariel|A,T|Un pari : moins de PV, mais plus de puissance à chaque élimination.
+=Chaque élimination donne une charge de « Fearless », jusqu'à 6. / Tes PV max sont réduits de 6 %, et de 6,5 % de plus par charge si tu te bats au corps à corps (7,5 % à distance). / Tu gagnes 4 % de puissance physique, de puissance magique et de vitesse d'attaque, plus 4 % par charge. / Tu perds toutes tes charges en mourant.
+?Aux assassins et tireurs très à l'aise, qui meurent rarement.|Quand tu prends l'avantage tôt dans la partie. À éviter tant que tu débutes : tu deviens très fragile.
+~Blessing_Satariel_DemonicBargain|Marché démoniaque|Tu reçois 350 or de plus aux niveaux 1 et 10.
+~Blessing_Satariel_HellfireStrikes|Frappes infernales|Tes attaques de base infligent 3 dégâts bruts (+1,25 par niveau) à l'impact.
+~Blessing_Satariel_Risen|Relevé des morts|À partir de 3 charges de Fearless, tu gagnes 15 % d'omnivampirisme.
+~Blessing_Satariel_BrokenWings|Ailes brisées|Ni les items ni les compétences ne peuvent changer ta vitesse de déplacement, en bien comme en mal.
+~Blessing_Satariel_Bloodlust|Psychose|Tu infliges 3 % de dégâts en plus (+0,3 % par niveau) au héros ennemi le plus proche, mais 10 % en moins à tous les autres.
+~Blessing_Satariel_Rite|Rite|Tes compétences coûtent 5 PV de plus (+2,5 par niveau), mais tu gagnes 15 d'accélération (+1 par niveau) pour toute la partie.

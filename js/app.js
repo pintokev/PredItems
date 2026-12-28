@@ -7,9 +7,10 @@ import { vueHeros } from './vues/heros.js';
 import { vueBuilds, vueBuild } from './vues/builds.js';
 import { vuePlus, vueLexique, vueAPropos } from './vues/plus.js';
 import { vueAdmin } from './vues/admin.js';
+import { vueEternels, vueAugments } from './vues/atouts.js';
 
 const ROUTES = {
-  quiz: [vueQuiz, 'quiz', 'Quiz'], items: [vueItems, 'items', 'Items'], comparer: [vueComparer, 'items', 'Comparer'], heros: [vueHeros, 'heros', 'Héros'], builds: [vueBuilds, 'builds', 'Builds'], build: [vueBuild, 'builds', 'Build'],
+  quiz: [vueQuiz, 'quiz', 'Quiz'], items: [vueItems, 'items', 'Items'], comparer: [vueComparer, 'items', 'Comparer'], eternels: [vueEternels, 'items', 'Éternels'], augments: [vueAugments, 'items', 'Augments'], heros: [vueHeros, 'heros', 'Héros'], builds: [vueBuilds, 'builds', 'Builds'], build: [vueBuild, 'builds', 'Build'],
   plus: [vuePlus, 'plus', 'Plus'], nouveautes: [vueNouveautes, 'plus', 'Nouveautés'], lexique: [vueLexique, 'plus', 'Lexique'], admin: [vueAdmin, 'plus', 'Admin'], 'a-propos': [vueAPropos, 'plus', 'À propos'],
 };
 const vue = document.getElementById('vue');
@@ -21,13 +22,14 @@ function afficher() {
   if (precedente !== null) hauteurs.set(precedente, scrollY);
   fermerFeuilles();
   f(vue, p);
-  const cible = (nom === 'items' && app.D.items.get(p[0])?.fr) || ((nom === 'heros' || nom === 'build') && app.D.heros.get(p[0])?.nom) || titre;
+  const cible = (nom === 'items' && app.D.items.get(p[0])?.fr) || (nom === 'eternels' && app.D.atouts.get(`Eternal_${p[0]}`)?.fr) || ((nom === 'heros' || nom === 'build') && app.D.heros.get(p[0])?.nom) || titre;
   document.title = `${cible}, PredItems`;
   for (const a of document.querySelectorAll('.onglet')) a.toggleAttribute('aria-current', a.dataset.onglet === onglet);
   const h1 = location.hash || '#/quiz';
   // Sur PC, changer de fiche ne doit pas faire remonter la liste.
   const memeListe = large.matches && nom === 'items' && /^#\/items/.test(precedente || '');
   scrollTo(0, memeListe ? scrollYAvant : retourArriere ? hauteurs.get(h1) || 0 : 0);
+  if (nom === 'heros' && p[1] && !(retourArriere && hauteurs.has(h1))) document.getElementById(`${p[1]}-heros`)?.scrollIntoView({ block: 'start' });
   if (precedente !== null && !memeListe) vue.focus({ preventScroll: true });
   precedente = h1; retourArriere = false;
 }
@@ -39,8 +41,8 @@ document.addEventListener('click', (e) => { if (e.target.closest?.('a')) setTime
 const lire = async (f) => { const r = await fetch(`data/${f}.json`); if (!r.ok) throw new Error(`${f} : ${r.status}`); return r.json(); };
 
 async function demarrer() {
-  const [jeu, textes, synergies, lexique, corrections, nouveautes] = await Promise.all(['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes'].map(lire));
-  app.refusionner = (c, redessiner = true) => { app.D = fusionner({ jeu, textes, synergies, lexique, nouveautes, corrections: c }); if (redessiner) afficher(); };
+  const [jeu, textes, synergies, lexique, corrections, nouveautes, atouts] = await Promise.all(['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes', 'atouts'].map(lire));
+  app.refusionner = (c, redessiner = true) => { app.D = fusionner({ jeu, textes, synergies, lexique, nouveautes, atouts, corrections: c }); if (redessiner) afficher(); };
   // Une correction tout juste enregistrée reste visible en attendant la remise en ligne du site.
   const locales = rangement.lire('corrections', null);
   const plusRecentes = locales?.maj && locales.maj > (corrections.maj || '');

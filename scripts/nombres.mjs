@@ -5,13 +5,17 @@ import { chemin, lire } from './commun.mjs';
 
 const LONGUE = 6; // au-delà, une liste (une valeur par niveau de héros) peut s'écrire « de la première à la dernière »
 // Coquilles repérées dans le texte officiel : [écrit par le jeu, lu par le contrôle]. Khaimera : une 19e valeur « -1.5 » collée à la 18e.
-const COQUILLES = [['/1.38/1.54-1.5(', '/1.38/1.54(']];
+// Satariel : « Levels 1/0 » pour 1/10, comme l'écrivent les notes du patch 1.17.
+const COQUILLES = [['/1.38/1.54-1.5(', '/1.38/1.54('], ['at Levels 1/0.', 'at Levels 1 and 10.']];
 const net = (s) => s.split('/').map((x) => String(Number(x))).join('/');
 const suites = (t) => [...t.matchAll(/\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)*/g)].map((m) => net(m[0]));
 
 export function comparerNombres(anglais, francais) {
   for (const [a, b] of COQUILLES) anglais = anglais.replace(a, b);
-  const en = suites(anglais), fr = suites(francais.replace(/(\d),(\d)/g, '$1.$2')), pb = [];
+  const fr = suites(francais.replace(/(\d),(\d)/g, '$1.$2')), pb = [];
+  // « 6%/7%/8% » est la même liste que « 6/7/8 % », à condition que le français la donne en entier.
+  anglais = anglais.replace(/\d+(?:\.\d+)?%?(?:\/\d+(?:\.\d+)?%?)+/g, (s) => fr.includes(net(s.replaceAll('%', ''))) ? s.replaceAll('%', '') : s);
+  const en = suites(anglais);
   const permis = new Set(en), voulu = [];
   for (const s of en) {
     const v = s.split('/');

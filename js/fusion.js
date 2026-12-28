@@ -1,7 +1,7 @@
 // Assemble les chiffres du jeu, les textes rédigés et les corrections de l'admin. Aucune dépendance au navigateur.
 import { statsTriees, partitif, enumerer, genre, sansAccent, PROFILS } from './termes.js';
 
-export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, nouveautes = null, lexique = [] }) {
+export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, nouveautes = null, lexique = [], atouts = {} }) {
   const items = new Map(), heros = new Map();
   const nomsAdmin = corrections.noms || {}, synAdmin = corrections.synergies || {};
 
@@ -33,6 +33,19 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
     i.cherche = sansAccent(`${i.fr} ${i.en} ${textes[i.id]?.fr || ''}`);
   }
 
+  // Augments de héros, Éternels et bénédictions : mêmes champs qu'un item, pour servir aussi au quiz.
+  const parId = new Map(), eternels = [];
+  const atout = (b, genre, plus) => {
+    const t = atouts.atouts?.[b.id] || {}, fr = nomsAdmin[b.id] || t.fr || b.en;
+    const a = { ...b, genre, dossier: genre === 'eternel' ? 'eternels' : 'atouts', fr, nomOfficiel: false, nomCorrige: !!nomsAdmin[b.id], traduit: !!(nomsAdmin[b.id] || t.fr), effet: t.effet || [], resume: t.resume || (t.effet || []).join(' ') || b.texte,
+      qui: t.qui, quand: t.quand, pour: t.pour || [], conseille: !!t.conseille, aRevoir: !!(t.emp && t.emp !== b.emp), aTraduire: !t.effet, tags: [], stats: {}, vers: [], effets: [{ texte: b.texte }], heros: [], ...plus };
+    a.cherche = sansAccent(`${a.fr} ${a.en} ${t.fr || ''}`); parId.set(a.id, a); return a;
+  };
+  for (const e of jeu.eternels || []) {
+    const f = atouts.familles?.[e.famille], E = atout(e, 'eternel', { familleFr: f?.fr || e.famille, familleTexte: f?.texte || '' });
+    E.benedictions = e.benedictions.map((b) => atout(b, 'benediction', { teinte: e.teinte, eternel: E })); eternels.push(E);
+  }
+
   for (const h of jeu.heros) {
     const s = synergies[h.id] || {}, c = synAdmin[h.id] || {};
     let liste = (s.items || []).map((x) => ({ ...x }));
@@ -48,11 +61,14 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
     })).sort((a, b) => b.note - a.note);
     const competences = h.competences.map((k) => { const e = s.effets?.[k.id]; return { ...k, effet: e?.t || [], aRevoir: !!(e && e.emp !== k.emp) }; });
     const H = { ...h, competences, resume: s.resume || '', texteComp: s.competences || {}, items: liste, aRevoir: !!(s.emp && s.emp !== h.emp), cherche: sansAccent(`${h.nom} ${h.id}`) };
+    H.augments = (h.augments || []).map((a) => atout(a, 'augment', { teinte: '#7fa9b8', heros: [{ heros: H }] })).sort((a, b) => b.conseille - a.conseille || a.fr.localeCompare(b.fr, 'fr'));
+    H.eternels = (atouts.heros?.[h.id] || []).map((c) => ({ ...c, eternel: parId.get(c.eternel), benedictions: c.benedictions.map((b) => parId.get(b)) })).filter((c) => c.eternel && c.benedictions.every(Boolean));
+    for (const c of H.eternels) c.eternel.heros.push({ heros: H, ...c });
     heros.set(h.id, H);
     for (const x of liste) items.get(x.id).heros.push({ heros: H, ...x });
   }
   for (const i of items.values()) i.heros.sort((a, b) => b.note - a.note || a.heros.nom.localeCompare(b.heros.nom, 'fr'));
-  return { version: jeu.version, sortie: jeu.sortie, notes: jeu.notes, items, heros, nouveautes, lexique, corrections };
+  return { version: jeu.version, sortie: jeu.sortie, notes: jeu.notes, items, heros, atouts: parId, eternels, nouveautes, lexique, corrections };
 }
 
 export const FILTRES_VIDES = { q: '', stats: [], profils: [], heros: '', tags: [], prix: '', raretes: [], genres: [] };

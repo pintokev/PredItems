@@ -83,17 +83,58 @@ export function compiler({ refaireEmpreintes = [] } = {}) {
     if (JSON.stringify([v.resume, v.competences]) === JSON.stringify([s.resume, s.competences])) s.emp = v.emp;
     for (const x of s.items) { const y = v.items.find((k) => k.id === x.id); if (y && y.pourquoi === x.pourquoi) x.emp = y.emp; }
   }
+  const atouts = compilerAtouts(jeu, lire(chemin('data/atouts.json'), {}), (id, heros) => tout || refaireEmpreintes.includes(id) || refaireEmpreintes.includes(heros), erreurs);
   if (erreurs.length) throw new Error(erreurs.join('\n'));
+  ecrire(chemin('data/atouts.json'), atouts, { compact: true });
   ecrire(chemin('data/textes.json'), textes, { compact: true });
   ecrire(chemin('data/lexique.json'), lexique, { compact: true });
   ecrire(chemin('data/synergies.json'), synergies, { compact: true });
-  return { textes, lexique, synergies };
+  return { textes, lexique, synergies, atouts };
 }
+
+// Éternels, bénédictions et augments de héros. Le format est décrit en tête de textes/eternels.txt et textes/augments-1.txt.
+function compilerAtouts(jeu, anciens, relu, erreurs) {
+  const familles = {}, atouts = {}, heros = {};
+  const eternels = new Map(jeu.eternels.map((e) => [e.id, e])), source = new Map([...jeu.eternels.flatMap((e) => [e, ...e.benedictions]), ...jeu.heros.flatMap((h) => h.augments)].map((x) => [x.id, x]));
+  const ajouter = (id, t, h) => {
+    if (!source.has(id)) erreurs.push(`atout inconnu ${id}`);
+    if (atouts[id]) erreurs.push(`${id} en double`);
+    const v = anciens.atouts?.[id], memes = v && JSON.stringify(v.effet) === JSON.stringify(t.effet);
+    atouts[id] = { ...t, emp: memes && !relu(id, h) ? v.emp : source.get(id)?.emp };
+    return atouts[id];
+  };
+  let E = null;
+  for (const l of lignes('eternels.txt')) {
+    const c = l.slice(1).split('|');
+    if (l[0] === '%') familles[c[0]] = { fr: c[1], texte: c[2] };
+    else if (l[0] === '&') E = { id: c[0], fr: c[1], pour: liste(c[2]).map((x) => PROFILS[x] || erreurs.push(`${c[0]} : profil ${x}`)), resume: c[3] };
+    else if (l[0] === '=') { const { id, ...t } = E; E.fini = ajouter(id, { ...t, effet: saut(l.slice(1)) }); }
+    else if (l[0] === '?') Object.assign(E.fini, { qui: c[0], quand: c[1] });
+    else if (l[0] === '~') { if (!eternels.get(E.id)?.benedictions.some((b) => b.id === c[0])) erreurs.push(`${E.id} : n'a pas la bénédiction ${c[0]}`); ajouter(c[0], { fr: c[1], effet: saut(c[2]) }); }
+    else erreurs.push(`eternels.txt : ligne inattendue ${l}`);
+  }
+  for (const f of readdirSync(chemin('textes')).filter((f) => /^augments-\d+\.txt$/.test(f)).sort()) {
+    let H = null;
+    for (const l of lignes(f)) {
+      const c = l.slice(1).split('|');
+      if (l[0] === '@') { H = jeu.heros.find((h) => h.id === c[0]); if (!H || heros[c[0]]) erreurs.push(`${f} : héros inconnu ou en double ${c[0]}`); heros[c[0]] = []; }
+      else if (l[0] === '*') {
+        const conseille = c[0][0] === '!', nom = c[0].replace('!', ''), a = H.augments.find((x) => x.id.split('_').slice(2).join('_') === nom);
+        if (!a) erreurs.push(`${H.id} : augment inconnu ${nom}`); else ajouter(a.id, { fr: c[1], effet: saut(c[2]), quand: c[3], ...(conseille && { conseille }) }, H.id);
+      } else if ('>='.includes(l[0])) heros[H.id].push({ eternel: `Eternal_${c[0]}`, benedictions: [trouverBenediction(eternels, c[0], c[1], 1), trouverBenediction(eternels, c[0], c[2], 2)].map((b, k) => b || erreurs.push(`${H.id} : bénédiction ${c[k + 1]}`)), pourquoi: c[3], joue: l[0] === '>' });
+      else erreurs.push(`${f} : ligne inattendue ${l}`);
+    }
+  }
+  return { familles, atouts, heros };
+}
+// Dans les textes, une bénédiction s'écrit par la fin de son identifiant ou par son nom anglais, sans espaces.
+const colle = (s) => s.toLowerCase().replace(/[^a-z]/g, '');
+const trouverBenediction = (eternels, e, nom, place) => eternels.get(`Eternal_${e}`)?.benedictions.find((b) => b.place === place && [b.id.split('_').at(-1), b.en].map(colle).includes(colle(nom)))?.id;
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   // node scripts/compiler.mjs            : compile, les textes inchangés gardent leur statut
   // node scripts/compiler.mjs tout       : tout a été relu, plus rien n'est « à revoir »
   // node scripts/compiler.mjs Grux Rebirth : seuls ces textes ont été relus
-  try { const r = compiler({ refaireEmpreintes: process.argv.slice(2) }); console.log(`${Object.keys(r.textes).length} textes d'items, ${r.lexique.length} mots de lexique, ${Object.keys(r.synergies).length} héros`); }
+  try { const r = compiler({ refaireEmpreintes: process.argv.slice(2) }); console.log(`${Object.keys(r.textes).length} textes d'items, ${r.lexique.length} mots de lexique, ${Object.keys(r.synergies).length} héros, ${Object.keys(r.atouts.atouts).length} augments, Éternels et bénédictions`); }
   catch (e) { console.error(e.message); process.exit(1); }
 }
