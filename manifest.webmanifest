@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "PredItems : les items de Predecessor",
+  "short_name": "PredItems",
+  "description": "Quiz, encyclopédie en français, héros et builds. Projet de fan non officiel.",
+  "lang": "fr",
+  "start_url": "./#/quiz",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15222b",
+  "theme_color": "#15222b",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Quiz", "url": "./#/quiz", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Chercher un item", "url": "./#/items", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192" }] }
+  ]
+}

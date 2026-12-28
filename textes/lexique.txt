@@ -1,0 +1,103 @@
+// Terme|autres formes reconnues (séparées par des virgules)|nom anglais
+Puissance physique||Physical Power
+Augmente les dégâts de tes attaques de base et des compétences marquées « physiques ». C'est la stat principale des tireurs, assassins et combattants.
+Puissance magique||Magical Power
+Augmente les dégâts des compétences marquées « magiques », ainsi que les soins et boucliers de la plupart des supports. C'est la stat principale des mages.
+PV|PV max,points de vie|Health
+Tes points de vie. À zéro, tu meurs. Plus tu en as, plus il faut de coups pour te tuer.
+Armure physique|armures|Physical Armor
+Réduit les dégâts physiques que tu reçois : ceux des attaques de base, des tireurs et des assassins.
+Armure magique||Magical Armor
+Réduit les dégâts magiques que tu reçois : ceux des mages et de beaucoup de tanks.
+Pénétration physique|pénétration|Physical Penetration
+Ignore une partie de l'armure physique de ta cible. Très utile contre les cibles fragiles quand c'est un nombre fixe, et contre les tanks quand c'est un pourcentage.
+Pénétration magique||Magical Penetration
+Ignore une partie de l'armure magique de ta cible.
+Pénétration hybride||Hybrid Penetration
+Ignore à la fois un peu d'armure physique et un peu d'armure magique.
+Vitesse d'attaque||Attack Speed
+Le nombre d'attaques de base par seconde. La limite est de 3 attaques par seconde.
+Coup critique|coups critiques,critique,critiques,chance de coup critique|Critical Strike
+Une attaque de base qui fait beaucoup plus mal que d'habitude. La chance de coup critique dit à quelle fréquence cela arrive.
+Accélération de compétences|accélération|Ability Haste
+Réduit le temps de recharge de tes compétences. Plus tu en as, plus tu peux les relancer souvent.
+Accélération d'ultime||Ultimate Haste
+Comme l'accélération de compétences, mais seulement pour ton ultime.
+Temps de recharge|recharge,recharges|Cooldown
+Le temps à attendre avant de pouvoir relancer une compétence ou un effet.
+Vol de vie||Lifesteal
+Tes attaques de base te rendent une part des dégâts qu'elles infligent.
+Vol de vie magique||Magical Lifesteal
+Tes dégâts magiques te rendent une part de ce qu'ils infligent.
+Omnivampirisme||Omnivamp
+Tous tes dégâts te rendent des PV, attaques de base comme compétences.
+Ténacité||Tenacity
+Réduit la durée des contrôles que tu subis : étourdissements, ralentissements, enracinements.
+Soins et boucliers||Heal and Shield Power
+Augmente la force des soins et des boucliers que tu donnes.
+Régénération de PV||Health Regeneration
+Les PV que tu récupères tout seul, seconde après seconde.
+Régénération de mana||Mana Regeneration
+Le mana que tu récupères tout seul, seconde après seconde.
+Mana||Mana
+La réserve qui sert à lancer tes compétences. Certains héros n'en ont pas besoin.
+Bouclier|boucliers|Shield
+Des PV temporaires, qui encaissent les dégâts avant tes vrais PV.
+Bouclier anti-sort||Spell Shield
+Un bouclier qui annule complètement la prochaine compétence ennemie, puis se recharge.
+À l'impact|effets à l'impact|On-Hit
+Un effet qui se déclenche à chaque attaque de base réussie. Plus tu attaques vite, plus il rapporte.
+Dégâts bruts||True Damage
+Des dégâts qu'aucune armure ne réduit.
+Dégâts sur la durée|brûlure,saignement|Damage over Time
+Des dégâts étalés sur plusieurs secondes au lieu d'un seul coup.
+Contrôle|contrôles|Crowd Control
+Tout ce qui empêche un ennemi de jouer normalement : étourdir, ralentir, projeter, réduire au silence…
+Immobiliser|immobilisé,immobilises,immobilisent|Immobilize
+Empêcher un ennemi de se déplacer, avec un étourdissement, un enracinement ou une projection.
+Enracinement|enraciné,enracine|Root
+Le héros ne peut plus se déplacer, mais peut encore attaquer et lancer des compétences.
+Étourdissement|étourdissements,étourdit,étourdir|Stun
+Le héros ne peut plus rien faire pendant un court instant.
+Silence||Silence
+Le héros ne peut plus lancer de compétences, mais peut encore bouger et attaquer.
+Purge|purgé|Cleanse
+Retire les effets négatifs que tu subis : ralentissements, étourdissements, brûlures…
+Ruée|ruées|Dash
+Un déplacement très rapide sur une courte distance.
+Camouflage|camouflé|Camouflage
+Tu deviens invisible pour les ennemis qui ne sont pas tout près de toi.
+Attaque de base|attaques de base|Basic Attack
+Ton attaque normale, sans temps de recharge ni coût en mana.
+Compétence alternative||Alternate Ability
+Une des compétences de ton héros, rangée à part des autres (clic droit sur PC).
+Ultime||Ultimate
+Ta compétence la plus forte, avec la plus longue recharge. Elle se débloque plus tard que les autres.
+Anti-soin||Anti-Heal
+Réduit les soins reçus par la cible. Indispensable contre les soigneurs et les héros qui se soignent en frappant.
+Participer à une élimination|élimination,éliminations|Takedown
+Tuer un héros, ou aider un allié à le tuer.
+Chef de camp||Camp Leader
+Le plus gros monstre d'un camp de la jungle.
+Sbire|sbires|Minion
+Les petits soldats qui avancent tout seuls sur chaque voie. Les tuer rapporte de l'or.
+Sbire de siège||Siege Minion
+Un sbire plus gros et plus résistant, qui abîme les tours.
+Blason||Crest
+Un item spécial, gratuit, choisi au début de la partie. Il évolue deux fois et finit par donner un pouvoir actif.
+Item fini||
+Un item complet, au bout de sa chaîne de fabrication. C'est lui qui porte les effets importants.
+Composant|composants|
+Un item peu cher qui sert à fabriquer un item fini.
+Build|builds|
+L'ensemble des items que tu achètes dans une partie, et leur ordre.
+Balise|balises|Ward
+Un petit objet invisible que tu poses pour voir une zone de la carte.
+Offlane||Offlane
+La voie jouée en solo, souvent par des combattants et des tanks.
+Midlane|mid|Midlane
+La voie du milieu, souvent jouée par des mages.
+Jungle|jungler,junglers|Jungle
+La zone entre les voies, pleine de monstres. Le jungler y gagne son or et aide les voies.
+Carry|carrys|Carry
+Le héros qui fait le plus de dégâts en fin de partie, souvent un tireur, protégé par son support.

@@ -1,0 +1,353 @@
+// Blasons de départ, blasons évolués, blasons légendaires, consommables et balises.
+#AssassinCrest||A|SO,EV
+Le blason d'assassin amélioré, à une étape de sa forme légendaire.
+Toucher un héros ou un monstre avec une compétence rend 3 PV, tuer une unité 4 PV. / Après 200 PV rendus, retourne à la base pour choisir un blason légendaire.
+Aux assassins et junglers physiques qui jouent avec leurs compétences.
+C'est l'évolution de l'item [[RogueCrest]]. Il devient [[AbyssalDart]], [[Nex]], [[Ortus]] ou [[Witchstalker]].
+#RogueCrest||A|SO,EV
+Le blason de départ des assassins : pénétration et petits soins.
+Toucher un héros ou un monstre avec une compétence rend 3 PV, tuer une unité 4 PV. / Après 200 PV rendus, il devient [[AssassinCrest]].
+Aux assassins et junglers physiques qui jouent avec leurs compétences.
+Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[AbyssalDart]], [[Nex]], [[Ortus]] ou [[Witchstalker]].
+#ChampionCrest||C|SO,EV
+Le blason de guerrier amélioré, à une étape de sa forme légendaire.
+Blesser un héros ou un monstre, ou tuer une unité, rend 8 % de ta puissance physique en PV en 10 s. / Après 200 PV rendus, retourne à la base pour choisir un blason légendaire.
+Aux combattants physiques qui se battent longtemps au corps à corps.
+C'est l'évolution de [[WarriorCrest]]. Il devient [[Brutallax]], [[Gravitum]], [[IceskornTalons]] ou [[Judgement]].
+#WarriorCrest||C|SO,EV
+Le blason de départ des combattants : puissance, PV et soins réguliers.
+Blesser un héros ou un monstre, ou tuer une unité, rend 8 % de ta puissance physique en PV en 10 s. / Après 200 PV rendus, il devient [[ChampionCrest]].
+Aux combattants physiques qui se battent longtemps au corps à corps.
+Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[Brutallax]], [[Gravitum]], [[IceskornTalons]] ou [[Judgement]].
+#MagicianCrest||M|EV,RE
+Le blason de départ des mages qui consomment beaucoup de mana.
+Toucher un héros ou un monstre avec une compétence rend 4 de mana, tuer une unité 5. / Après 300 de mana rendus, il devient [[WizardCrest]].
+Aux mages qui lancent beaucoup de sorts.
+Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[Epoch]], [[Soulbearer]], [[TimeFluxBand]] ou [[Voidgazer]].
+#WizardCrest||M|EV,RE
+Le blason de magicien amélioré, à une étape de sa forme légendaire.
+Toucher un héros ou un monstre avec une compétence rend 4 de mana, tuer une unité 5. / Après 300 de mana rendus, retourne à la base pour choisir un blason légendaire.
+Aux mages qui lancent beaucoup de sorts.
+C'est l'évolution de [[MagicianCrest]]. Il devient [[Epoch]], [[Soulbearer]], [[TimeFluxBand]] ou [[Voidgazer]].
+#OccultCrest||M|EV,SO
+Le blason de départ des mages qui se battent de près.
+Blesser un héros ou un monstre avec une compétence, ou tuer une unité, rend 3 PV (4 en tuant). / Après 200 PV rendus, il devient [[WarlockCrest]].
+Aux mages qui encaissent des coups et veulent des PV plutôt que du mana.
+Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[Obelisk]], [[Tempest]], [[Typhoon]] ou [[WintersFury]].
+#WarlockCrest||M|EV,SO
+Le blason occulte amélioré, à une étape de sa forme légendaire.
+Blesser un héros ou un monstre avec une compétence, ou tuer une unité, rend 3 PV (4 en tuant). / Après 200 PV rendus, retourne à la base pour choisir un blason légendaire.
+Aux mages qui encaissent des coups et veulent des PV plutôt que du mana.
+C'est l'évolution de [[OccultCrest]]. Il devient [[Obelisk]], [[Tempest]], [[Typhoon]] ou [[WintersFury]].
+#MarksmanCrest||T|EV,SO
+Le blason de départ des tireurs : vitesse d'attaque et vol de vie.
+Une attaque de base sur un héros ou un monstre rend 1 PV, tuer une unité 3 PV. / Après 150 PV rendus, il devient [[SharpshooterCrest]].
+Aux tireurs et aux héros qui misent sur leurs attaques de base.
+Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[Eviscerator]], [[Exodus]], [[Liberator]] ou [[Pacifier]].
+#SharpshooterCrest||T|EV,SO
+Le blason de tireur amélioré, à une étape de sa forme légendaire.
+Une attaque de base sur un héros ou un monstre rend 1 PV, tuer une unité 3 PV. / Après 150 PV rendus, retourne à la base pour choisir un blason légendaire.
+Aux tireurs et aux héros qui misent sur leurs attaques de base.
+C'est l'évolution de [[MarksmanCrest]]. Il devient [[Eviscerator]], [[Exodus]], [[Liberator]] ou [[Pacifier]].
+#ConsortCrest||S|EV,FA
+Le blason de départ des supports qui lancent beaucoup de sorts.
+Près d'un héros allié, blesser un ennemi inflige 10 dégâts et rapporte 15 pièces d'or. Une charge toutes les 30 s, 3 au maximum. / Après 150 pièces, il devient [[KeeperCrest]]. / Tuer des sbires rapporte de moins en moins d'or.
+Aux supports soigneurs ou magiques, qui ont besoin de mana.
+Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[PygmyDust]], [[Reclamation]], [[Silentium]] ou [[Tranquility]].
+#KeeperCrest||S|EV,FA
+Le blason de consort amélioré, à une étape de sa forme légendaire.
+Près d'un héros allié, blesser un ennemi inflige 15 dégâts et rapporte 15 pièces d'or. Une charge toutes les 30 s, 3 au maximum. / Après 150 pièces, retourne à la base pour choisir un blason légendaire. / Tuer des sbires rapporte de moins en moins d'or.
+Aux supports soigneurs ou magiques, qui ont besoin de mana.
+C'est l'évolution de [[ConsortCrest]]. Il devient [[PygmyDust]], [[Reclamation]], [[Silentium]] ou [[Tranquility]].
+#GuardianCrest||S,K|EV,FA,SU
+Le blason de départ des supports résistants.
+Près d'un héros allié, blesser un ennemi te rend 20 PV et rapporte 15 pièces d'or. Une charge toutes les 30 s, 3 au maximum. / Après 150 pièces d'or gagnées, il évolue. / Tuer des sbires rapporte de moins en moins d'or.
+Aux supports tanks qui vont au contact.
+Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[Florescence]], [[Leafsong]], [[RiftWalkers]] ou [[Sanctification]].
+#WardenCrest||S,K|EV,FA,SU
+Le blason de gardien amélioré, à une étape de sa forme légendaire.
+Près d'un héros allié, blesser un ennemi te rend 30 PV et rapporte 15 pièces d'or. Une charge toutes les 30 s, 3 au maximum. / Après 150 pièces, retourne à la base pour choisir un blason légendaire. / Tuer des sbires rapporte de moins en moins d'or.
+Aux supports tanks qui vont au contact.
+C'est l'évolution de [[GuardianCrest]]. Il devient [[Florescence]], [[Leafsong]], [[RiftWalkers]] ou [[Sanctification]].
+#TitanCrest||K|EV,SU
+Le blason de départ des tanks : PV et armures.
+Subir des dégâts ou tuer une unité te rend 1 % de tes PV en 10 s. / Après 340 PV rendus, il devient [[GoliathCrest]].
+Aux tanks d'offlane et de jungle.
+Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[GoblinGlue]], [[NyrWarboots]], [[Razorback]] ou [[SaphirsMantle]].
+#GoliathCrest||K|EV,SU
+Le blason de Titan amélioré, à une étape de sa forme légendaire.
+Subir des dégâts ou tuer une unité te rend 1 % de tes PV en 10 s. / Après 340 PV rendus, retourne à la base pour choisir un blason légendaire.
+Aux tanks d'offlane et de jungle.
+C'est l'évolution de [[TitanCrest]]. Il devient [[GoblinGlue]], [[NyrWarboots]], [[Razorback]] ou [[SaphirsMantle]].
+#AbyssalDart||A|MO,BU,CO
+Actif : marque un héros à distance, puis téléporte-toi sur lui.
+Actif (90 s) : tire une fléchette qui inflige 10 dégâts et marque un héros pendant 2,5 s. Réactive pour te téléporter sur lui : 80 dégâts, plus 20 % de ta puissance physique, et 70 % de ralentissement pendant 1 s.
+Aux assassins qui n'ont pas de quoi atteindre leur cible.
+Quand les cibles fragiles se tiennent loin derrière leur équipe.
+#Nex||A,C|BU,MO
+Actif : une courte ruée qui libère les dégâts accumulés.
+Tu stockes 18 % des dégâts infligés aux héros pendant 4 s (8 % pour les compétences de zone). / Actif (90 s) : une courte ruée qui inflige 100 % de ta puissance physique, plus les dégâts stockés, et ralentit de 20 % pendant 1 s.
+Aux assassins et combattants qui veulent un dernier coup après leur enchaînement.
+Quand il te manque un peu de dégâts pour finir ta cible.
+#Ortus||A,C|EV,MO
+Actif : plus de vitesse et de puissance, avec un gain permanent à chaque élimination.
+Actif (90 s) : +20 % de vitesse de déplacement et +10 % de puissance physique pendant 7 s. Une élimination pendant ce temps donne 3 de puissance physique pour toujours et relance la durée.
+Aux assassins qui participent à beaucoup d'éliminations.
+Quand tu es en avance et que tu te bats souvent.
+#Witchstalker||A,C|PU,BU,SO
+Actif : te libère des contrôles et renforce ton prochain coup.
+Actif (165 s) : retire tous tes effets négatifs. Ton prochain coup dans les 8 s inflige 4 % des PV max de la cible, le double si un effet a été retiré, et te soigne d'autant.
+Aux assassins qui se font bloquer en plongeant.
+Quand un contrôle adverse t'empêche de jouer.
+#Brutallax||C|PU
+Actif : te libère des contrôles et t'en protège tant que tu frappes.
+Actif (165 s) : retire tous tes effets négatifs et donne 100 de ténacité pendant 4 s. Chaque attaque de base prolonge l'effet de 0,5 s.
+Aux combattants qui attaquent vite et doivent rester sur leur cible.
+Quand l'équipe adverse a beaucoup d'étourdissements.
+#Gravitum||C|CO
+Actif : un projectile qui cloue un héros au sol.
+Actif (100 s) : tire un projectile à portée infinie qui traverse tout sauf les héros. 80 dégâts, plus 20 % de ta puissance physique, et le premier héros touché ne peut plus sauter ni faire de ruée pendant 2 s.
+Aux combattants qui doivent rattraper des cibles très mobiles.
+Contre des héros qui s'échappent avec une ruée ou un bond.
+#IceskornTalons|Griffes de givre|C|EQ,MO
+Actif : une plaque de glace qui renforce tes alliés et ralentit les ennemis.
+Actif (45 s) : crée une zone de glace pendant 8 s. Les alliés dessus gagnent 12 % de puissance physique et de vitesse de déplacement pendant 3 s. Les ennemis y sont ralentis de 10 %.
+Aux combattants qui se battent au même endroit que leur équipe.
+Quand ton équipe est surtout physique, ou pour les objectifs comme les grands monstres.
+#Judgement||C,A|SO,ZO
+Actif : une frappe autour de toi qui te soigne beaucoup.
+Actif (24 à 10 s) : inflige 70 dégâts, plus 40 % de ta puissance physique, autour de toi. Toucher un héros te rend 30 % de ta puissance physique plus 8 % de tes PV (moitié moins pour les héros suivants).
+Aux combattants d'offlane et de jungle qui restent dans la mêlée.
+Presque toujours un bon choix pour un combattant : sa recharge est très courte.
+#GoblinGlue|Glu gamma|K|CO,ZO
+Actif : cloue au sol et ralentit les ennemis autour de toi.
+Actif (120 s) : 80 dégâts, plus 3 % de tes PV, à 550 unités à la ronde. Les ennemis touchés ne peuvent plus sauter ni faire de ruée pendant 1,5 s, et une flaque les ralentit de 30 % pendant 5 s. / Activé en l'air, il te fait d'abord bondir.
+Aux tanks qui engagent le combat.
+Contre des équipes mobiles qui s'échappent facilement.
+#NyrWarboots|Bottes de Nyr|K|MO,SU
+Actif : tu cours vite et tu récupères des PV.
+Actif (75 s) : +50 % de vitesse de déplacement qui diminue en 5 s, et 3 % de tes PV max rendus chaque seconde pendant 5 s.
+Aux tanks sans moyen d'approcher, ou qui veulent pouvoir fuir.
+Quand tu es trop lent pour atteindre les ennemis ou sortir du combat.
+#Razorback||K|SU,RP,RM
+Actif : plus d'armures, et une partie des dégâts est renvoyée.
+Actif (100 s) : +20 % d'armures pendant 5 s. 15 % des dégâts reçus des héros leur sont renvoyés.
+Aux tanks que toute l'équipe adverse attaque.
+Quand les ennemis te visent en premier et font de gros dégâts.
+#SaphirsMantle|Manteau de Saphir|K|EV,ZO,SU
+Actif : tu grandis, tu frappes autour de toi et tu gagnes des PV pour toujours.
+Actif (75 s) : +10 % de taille et de PV max pendant 6 s, et 60 dégâts, plus 1,25 % de tes PV, aux héros proches. Ensuite, 20 % des dégâts infligés deviennent des PV max permanents.
+Aux tanks qui se battent souvent, dès le début.
+Quand la partie s'annonce longue et que tu peux l'activer à chaque combat.
+#PygmyDust||S|EQ,CO
+Actif : rapetisse un héros, pour sauver un allié ou affaiblir un ennemi.
+Actif (120 s) : rapetisse un héros pendant 3,5 s. Un allié gagne 40 % de vitesse de déplacement. Un ennemi est ralenti de 40 % et inflige 30 % de dégâts en moins. / Donne la Solstone, et une balise de plus.
+Aux supports qui protègent un carry.
+Quand un assassin saute toujours sur la même cible dans ton équipe.
+#Reclamation||S|PU,EQ
+Actif : libère toute l'équipe des contrôles.
+Actif (180 s) : retire les effets négatifs, sur toi et tes alliés proches. / Donne la Solstone, et une balise de plus.
+Aux supports soigneurs qui se battent près de leur équipe.
+Quand l'équipe adverse a un gros contrôle de zone.
+#Silentium||S,M|CO
+Actif : réduit un héros au silence.
+Actif (135 s) : empêche un héros de lancer ses compétences pendant 0,75 s et inflige 50 dégâts, plus 20 % de tes puissances physique et magique. / Donne la Solstone, et une balise de plus.
+Aux supports offensifs.
+Quand un ennemi compte sur une seule compétence pour fuir ou tuer.
+#Tranquility||S|EQ,SO
+Actif : un gros soin de groupe.
+Actif (40 s) : rend 150 PV, plus 70 % de ta puissance magique, à toi et aux héros proches, et réduit de 10 % les dégâts subis pendant 2 s. / Donne la Solstone, et une balise de plus.
+Aux supports soigneurs avec beaucoup de puissance magique.
+Quand ton équipe se bat groupée. Sa recharge est courte.
+#Eviscerator||T|IM,SO
+Actif : tu attaques plus vite, plus fort, et tu te soignes.
+Actif (90 s) : pendant 6 s, +20 % de vitesse d'attaque, +8 % d'omnivampirisme, et chaque attaque de base ajoute 10 % de ta puissance physique.
+Aux tireurs qui peuvent tirer longtemps sans être dérangés.
+Quand ton équipe te protège bien et que tu veux seulement faire plus de dégâts.
+#Exodus||T|CO,SU
+Actif : une grenade qui repousse les ennemis.
+Actif (100 s) : la grenade traverse les ennemis et explose au contact du décor. 90 dégâts, plus 80 % de ta puissance physique, les héros sont repoussés et subissent 20 % de dégâts en plus de ta part pendant 1 s.
+Aux tireurs sans compétence de fuite.
+Quand des héros de mêlée te sautent dessus.
+#Liberator||T|PU,SU
+Actif : te libère des contrôles et te donne un bouclier.
+Actif (180 s) : retire tous tes effets négatifs et donne un bouclier de 80, plus 100 % de ta puissance physique, pendant 2,5 s.
+Aux tireurs que les contrôles empêchent de tirer.
+Quand un étourdissement adverse suffit à te faire tuer.
+#Pacifier||T,A|MO,BU
+Actif : une petite ruée et un tir renforcé.
+Actif (135 s) : une courte ruée, puis ton prochain coup dans les 3 s inflige 30 dégâts, plus 25 % de ta puissance physique, et 2,5 fois plus sous 20 % de PV. Tuer un héros dans les 3 s permet de le relancer pendant 6 s.
+Aux tireurs peu mobiles, ou qui aiment finir leurs cibles.
+Quand il te manque un déplacement pour esquiver ou achever.
+#Florescence||S,K|MO,EQ
+Actif : pose un champignon qui fait rebondir les héros.
+Actif (65 s) : pose un champignon pendant 150 s. Un héros qui saute dessus rebondit, une fois toutes les 5 s. Il disparaît 12 s après le premier rebond. / Donne la Solstone, et une balise de plus.
+Aux supports tanks qui veulent franchir des murs ou en faire passer leur équipe.
+Quand ton équipe manque de mobilité pour engager ou s'enfuir.
+#Leafsong||S,K|MO,EQ
+Actif : toute ton équipe court plus vite.
+Actif (100 s) : +30 % de vitesse de déplacement pour les alliés proches pendant 4 s. Ils ignorent les ralentissements et traversent les héros. / Donne la Solstone, et une balise de plus.
+Aux supports tanks qui lancent les combats de groupe.
+Quand ton équipe doit foncer ensemble, ou se replier vite.
+#RiftWalkers|Marche-failles|S,K|CO,MO
+Actif : une ruée qui attire les ennemis vers toi.
+Actif (120 s) : une courte ruée en avant, qui attire vers toi les héros proches. / Donne la Solstone, et une balise de plus.
+Aux supports tanks qui veulent commencer les combats.
+Quand ton équipe a des dégâts de zone et qu'il faut regrouper les ennemis.
+#Sanctification||S,K|EQ,SU
+Actif : un bouclier pour toute l'équipe.
+Actif (120 s) : toi et les héros proches gagnez un bouclier de 150, plus 8 % de tes PV, pendant 3 s. Tant qu'il tient, ils ont 50 % de ténacité. / Donne la Solstone, et une balise de plus.
+Aux supports tanks avec beaucoup de PV.
+Contre des équipes qui font de gros dégâts de zone en une fois.
+#Obelisk||M|EV,IM
+Actif : une attaque renforcée qui récolte des âmes et grandit sans limite.
+Actif (12 s) : ton attaque de base inflige 50 dégâts, plus 15 % de ta puissance magique. Si la cible meurt dans les 3 s, tu gagnes une âme : +6 dégâts sur cet actif et +1 de puissance magique, pour toujours.
+Aux mages qui tuent beaucoup de sbires ou de monstres.
+Tôt, si la partie s'annonce longue.
+#Tempest||M|ZO,SO
+Actif : des éclairs automatiques qui blessent autour de toi et te soignent.
+Actif (90 s) : pendant 7 s, 3 héros proches subissent chaque seconde 15 dégâts, plus 15 % de ta puissance magique. Tu récupères 35 % de ces dégâts.
+Aux mages qui se battent de près.
+Quand tu te retrouves au milieu des ennemis en combat d'équipe.
+#Typhoon||M|IM,MO
+Tes attaques de base t'accélèrent, puis te permettent une ruée.
+Chaque attaque de base augmente ta vitesse d'attaque de 3 %, plus un bonus selon ta puissance magique, pendant 3 s, jusqu'à 4 fois. / À 4 charges, tu peux faire une courte ruée (recharge 45 s).
+Aux mages qui jouent avec leurs attaques de base.
+Quand ton build mélange vitesse d'attaque et puissance magique.
+#WintersFury||M|CO,ZO
+Actif : une sphère de glace qui ralentit et affaiblit les ennemis.
+Actif (105 s) : une sphère grandit pendant 3 s. 100 dégâts, plus 20 % de ta puissance magique, un ralentissement de 50 % qui diminue en 2,5 s, et 10 % de dégâts magiques en plus subis pendant 3 s.
+Aux mages qui se battent près des ennemis, avec d'autres sorts de zone.
+Quand ton équipe a plusieurs héros magiques, ou pour freiner ceux qui te foncent dessus.
+#Epoch||M|SU
+Actif : tu deviens intouchable pendant 2,5 secondes.
+Actif (165 s) : tu entres en stase pendant 2,5 s. Rien ne peut te blesser, mais tu ne peux rien faire.
+Aux mages qui plongent dans la mêlée ou que les assassins visent.
+Quand tu meurs en une seconde, juste après avoir lancé tes sorts.
+#Soulbearer||M|SU,SO
+Actif : un bouclier avec beaucoup de vol de vie magique.
+Actif (120 s) : pendant 8 s, un bouclier de 80, plus un bonus selon ta puissance magique et 5 % de ton mana, 20 % de vol de vie magique et 10 % de vitesse de déplacement.
+Aux mages à dégâts continus avec beaucoup de mana.
+Quand tu dois tenir dans de longs combats.
+#TimeFluxBand|Bracelet temporel|M|RE,MO
+Actif : marque ta position, puis reviens-y avec tes sorts prêts.
+Actif (120 s) : ta position est marquée et tu gagnes 15 % de vitesse de déplacement pendant 4 s. Ensuite tu reviens à la marque, tes compétences de base sont rechargées et tu récupères 20 % de ton mana manquant.
+Aux mages qui veulent lancer deux fois tous leurs sorts.
+Quand tu peux avancer, tout lancer, puis revenir à l'abri automatiquement.
+#Voidgazer||M|PO,BU,CO
+Actif : un projectile qui ralentit et augmente tes dégâts.
+Actif (90 s) : 100 dégâts, plus 35 % de ta puissance magique. La cible est ralentie de 35 % pendant 2 s et subit 15 % de dégâts en plus de ta part pendant 3 s. Traverse tout sauf les héros.
+Aux mages qui tuent en un seul enchaînement.
+Quand tu veux commencer ton enchaînement par un ralentissement sûr.
+#StaminaTonic|Tonique d'endurance|C,K|SU
+Une potion de fin de partie : plus de PV et des recharges plus courtes.
+À boire : +12 % de PV max et 15 d'accélération de compétences pendant 300 s. / Perdue si tu meurs. Achat possible à partir du niveau 13.
+Aux combattants et tanks avec beaucoup de PV.
+En fin de partie, quand tes 6 emplacements sont pleins et qu'il te reste de l'or.
+#IntellectTonic|Tonique d'intellect|M,S|BU
+Une potion de fin de partie : plus de puissance magique et de mana.
+À boire : +60 de puissance magique et +200 % de régénération de mana pendant 300 s. / Perdue si tu meurs. Achat possible à partir du niveau 13.
+Aux mages et supports magiques.
+En fin de partie, quand tes 6 emplacements sont pleins et qu'il te reste de l'or.
+#StrengthTonic|Tonique de force|T,A|SO,BU
+Une potion de fin de partie : plus de puissance physique et de soins.
+À boire : +30 de puissance physique et 10 % d'omnivampirisme pendant 300 s. / Perdue si tu meurs. Achat possible à partir du niveau 13.
+Aux tireurs, assassins et combattants physiques.
+En fin de partie, quand tes 6 emplacements sont pleins et qu'il te reste de l'or.
+#ProtectionTonic|Tonique de protection|K,S|SU,RP,RM
+Une potion de fin de partie : plus d'armures et de ténacité.
+À boire : +25 d'armure physique, +25 d'armure magique et 50 % de ténacité pendant 300 s. / Perdue si tu meurs. Achat possible à partir du niveau 13.
+Aux tanks et supports de première ligne.
+En fin de partie, quand tes 6 emplacements sont pleins et qu'il te reste de l'or.
+#DivinePotion|Potion divine|S,M|SO
+Améliore pour toujours ta potion : elle rend aussi du mana.
+Remplace définitivement ta potion rechargeable. / À boire : 150 à 260 PV et 70 à 120 de mana en 15 s, selon ton niveau. 2 charges, rendues à la base.
+Aux héros qui manquent de mana sur leur voie.
+En début de partie, si ta voie est difficile et que tu dois rester en place.
+#RefillablePotion|Potion rechargeable|C,M|SO
+La potion de base, gratuite et rechargée à chaque retour.
+À boire : 120 à 230 PV en 15 s, selon ton niveau. / 2 charges, rendues quand tu passes à la base.
+À tous les héros, sans exception.
+Dès le début : elle est gratuite. Bois-la avant d'être en danger, car elle soigne lentement.
+#Sentry|Sentinelle|S,A|EQ
+Révèle les balises ennemies autour de toi.
+Actif (94 s) : révèle les balises proches pendant 12 s. / 2 charges. La recharge baisse de 3 par niveau.
+Aux supports et junglers qui préparent une embuscade ou un objectif.
+Avant un combat pour un grand monstre, pour enlever la vision adverse.
+#Solstone|Solstone|S|EQ
+Une balise de support qui montre tout ce qui passe.
+Actif (120 s) : pose une balise invisible pendant 120 s, qui révèle les ennemis non camouflés autour. / 3 charges, rendues à la base.
+Aux supports : elle est donnée par leur blason légendaire.
+Tout le temps : pose-la aux entrées de jungle et près des objectifs.
+#StealthWard|Balise furtive|S,A|EQ
+La balise de base, pour voir les ennemis arriver.
+Actif (171 s) : pose une balise invisible pendant 86 s, qui révèle les ennemis non camouflés autour. / 2 charges.
+À tous les héros : la vision évite les embuscades.
+Dès que tu avances loin sur ta voie ou que tu ne vois plus le jungler adverse.
+// Composants avec un effet
+#AlchemicalRod||M|EV
+Un composant de mana qui grandit à chaque unité tuée.
+Chaque unité tuée donne 4 de mana max, un chef de camp 15, jusqu'à 400. Au maximum, tu gagnes de la puissance magique égale à 3 % de ton mana.
+#BarbaricCleaver||C,A|ZO
+Tes attaques touchent aussi autour de la cible.
+Chaque attaque de base inflige 25 % de ta puissance physique autour de la cible, moins à mesure qu'on s'éloigne.
+#BarbedPauldron||K|RP
+Ralentit la vitesse d'attaque de ceux qui te frappent.
+Une attaque de base reçue réduit la vitesse d'attaque de l'ennemi de 2,5 % pendant 2,5 s, jusqu'à 5 fois.
+#Brimstone||K|ZO,DP
+Brûle un peu les ennemis autour de toi.
+Les ennemis proches subissent 10 dégâts par seconde.
+#CompositeBow||T|IM
+Chaque attaque de base ajoute 15 dégâts.
+Chaque attaque de base réussie ajoute 15 dégâts à l'impact.
+#HornedPlate||K|AS,RP
+Un premier anti-soin contre ceux qui te frappent.
+Une attaque de base reçue réduit de 35 % les soins de l'attaquant pendant 3 s.
+#LochShawl||K|AS,RM
+Un premier anti-soin contre les mages.
+Subir des dégâts magiques réduit de 35 % les soins de l'attaquant pendant 3 s.
+#NetherShard||M|FA
+Aide les héros magiques à nettoyer la jungle.
+Tes compétences infligent 12 % de dégâts en plus aux monstres.
+#PolarTreads||S,M|MO
+Un petit bonus de vitesse pour se déplacer sur la carte.
+Hors combat, tu te déplaces 5 % plus vite.
+#RapidRapier||A,T|IM
+Bouger et frapper charge une attaque plus forte.
+Te déplacer et attaquer remplit une jauge. À 100, ta prochaine attaque de base ajoute 30 dégâts.
+#RuthlessBroadsword||C,T|AT
+Chaque coup ronge un peu l'armure de l'ennemi.
+Blesser un héros réduit son armure physique de 4,5 % pendant 3 s, jusqu'à 6 fois.
+#ScaldingSceptre||M|AT
+Ignore une partie de l'armure magique.
+Tu ignores 18 % de l'armure magique des ennemis.
+#SerratedBlade||A,C|AS
+Un premier anti-soin physique, pas cher.
+Tes dégâts physiques réduisent de 35 % les soins de la cible pendant 3 s.
+#SoulChalice||T,A|EV
+Un composant de mana qui grandit à chaque unité tuée.
+Tuer donne du mana max : 4 par unité, 15 par chef de camp, jusqu'à 400. Au maximum, tu gagnes de la puissance physique égale à 2,5 % de ton mana.
+#SpellSlasher||C,M|IM
+Après une compétence, ton attaque de base fait plus mal.
+Lancer une compétence renforce ta prochaine attaque de base dans les 4 s : +45 dégâts (recharge 1,5 s).
+#SpikedBirch||M|AS
+Un premier anti-soin magique, pas cher.
+Tes dégâts magiques réduisent de 35 % les soins de la cible pendant 3 s.
+#SpiritLocket||M,S|RE
+Te rend plus de mana quand tu en manques.
+Tu gagnes 0,5 à 2,5 de régénération de mana, selon le mana qui te manque.
+#Stigmata|Stigmates|M|DP
+Tes sorts laissent une petite brûlure.
+Une compétence qui blesse brûle la cible : 5 dégâts toutes les 0,75 s pendant 3 s, et 65 % de plus aux monstres.
+#VoidCrystal||M|DP
+Tes dégâts magiques montent pendant le combat.
+Blesser un héros avec des dégâts magiques augmente tes dégâts magiques de 2 % pendant 4,5 s, jusqu'à 4 fois.
+#ZealousTomahawk||T,A|AT
+Ignore une partie de l'armure physique.
+Tu ignores 18 % de l'armure physique des ennemis.
+#InfusedBracers|Brassards imprégnés|T,M|AT
+Un petit composant de pénétration, physique et magique.
+-
+#RejuvinationRobe|Robe de jouvence|K|RM
+Un composant d'armure magique et de régénération.
+-

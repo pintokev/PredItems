@@ -1,0 +1,220 @@
+#Crescelia||S,M|FA,IM
+Harceler l'ennemi te rapporte de l'or.
+Après une compétence, ta prochaine attaque de base dans les 4 s ajoute 50 dégâts, plus 20 % de ta puissance magique (recharge 1,5 s). Si elle touche un héros, tu gagnes 12 pièces d'or.
+Aux supports magiques agressifs sur leur voie.
+En premier item de support, si tu peux toucher souvent les ennemis sans danger.
+#CrystalTear||S|EQ,RE
+Tes soins et boucliers renforcent aussi l'allié.
+Soigner ou protéger un héros vous donne à tous les deux 30 de puissance magique et 15 d'accélération de compétences pendant 5 s.
+Aux supports soigneurs, avec un allié magique à renforcer.
+Quand ton équipe a un mage ou un héros qui vit de ses compétences.
+#Dawnstar||S,K|EQ,RP
+Tes attaques de base réduisent les dégâts de l'ennemi.
+Chaque attaque de base sur un héros réduit ses dégâts de 2,5 % pendant 3 s, jusqu'à 5 fois (2 charges par coup au corps à corps). / Immobiliser un héros pose une charge et te donne 30 % de vitesse d'attaque pendant 3 s.
+Aux supports tanks de mêlée qui collent la menace principale.
+Quand un seul ennemi fait presque tous les dégâts de son équipe.
+#Devotion||S|EQ,RM
+Des soins plus forts sur les alliés en danger, et une protection contre les mages.
+Tes soins et boucliers sont 10 % plus forts sur les héros sous 40 % de PV. / Un coup magique de plus de 150 dégâts est réduit de 15 %.
+Aux supports soigneurs visés par des mages.
+Quand l'équipe adverse a de gros dégâts magiques en un seul coup.
+#Dynamo||S,K|EQ,CO
+Les ennemis que tu immobilises prennent plus de dégâts.
+Un ennemi que tu immobilises subit 8 % de dégâts en plus pendant 2,5 s, de la part de toute l'équipe. / Tu gagnes 20 de puissance physique, ou 30 de puissance magique si c'est ta plus haute.
+Aux supports et tanks qui ont un étourdissement ou une saisie.
+Quand ton équipe a de gros dégâts et que ton rôle est d'attraper une cible.
+#Elysia|Élysia|S|UL,RE
+Ton ultime revient plus vite et accélère tes autres compétences.
+Lancer ton ultime fait se recharger tes compétences de base 50 % plus vite pendant 6 s (recharge 30 s). / Tu gagnes 25 d'accélération d'ultime.
+Aux supports soigneurs dont l'ultime sauve l'équipe.
+Quand ton ultime change l'issue des combats de groupe.
+#EnmasBlessing|Bénédiction d'Enra|S|EQ,PU
+Protège automatiquement un allié qui se fait immobiliser.
+Quand un héros allié à moins de 1000 unités est immobilisé, il reçoit un bouclier de 50, plus 30 % de ta puissance magique et 8 % de tes PV, pendant 3,5 s (recharge 15 s par allié).
+Aux supports qui accompagnent un carry fragile.
+Quand l'ennemi compte sur ses étourdissements pour tuer ton carry.
+#Everbloom||S|EQ,SU
+Les alliés que tu soignes encaissent mieux.
+Soigner ou protéger un allié réduit de 5 % les dégâts qu'il subit et lui donne 20 de ténacité pendant 2 s.
+Aux supports qui soignent ou protègent très souvent.
+Quand tes soins sont petits mais fréquents, et que l'ennemi a des contrôles.
+#FrostedLure||S,K|CO,ZO,SU
+Rester près des ennemis déclenche une onde de givre.
+Après 4 s près de héros ennemis : 80 dégâts, plus 4 % de tes PV, un ralentissement de 40 % pendant 1,5 s, et un bouclier de 150 % des dégâts infligés pendant 4 s (recharge 45 s).
+Aux supports tanks qui engagent le combat au corps à corps.
+Quand ton rôle est d'aller au contact et d'y rester.
+#GalaxyGreaves||S,K|MO
+Te déplace plus vite sur toute la carte.
+Te déplacer remplit une jauge ; à 100, ton prochain saut est plus haut. / Hors combat, tu te déplaces 7 % plus vite.
+Aux supports et tanks qui aident toutes les voies et posent la vision.
+En premier item, si tu veux aider souvent ailleurs que sur ta voie.
+#HexboundBracers||S,K|SU,RP
+Encaisser des coups te rend du mana, et les attaques de base te font moins mal.
+Tu récupères en mana 15 % des dégâts subis (5 % hors héros), plus 1 à 3 de régénération selon le mana manquant. / Les attaques de base des héros te font 8 dégâts de moins, plus 1 par niveau.
+Aux supports de première ligne qui manquent de mana.
+Contre un carry qui tire vite de nombreuses petites attaques.
+#Lunaria||S,M|EQ,SO
+Blesser les ennemis charge un soin bonus pour tes alliés.
+Tu gagnes des charges égales à 25 % des dégâts infligés aux héros, jusqu'à 100 à 250 selon ton niveau. / Ton prochain soin ou bouclier sur un allié les dépense pour le soigner d'autant.
+Aux supports soigneurs qui attaquent aussi l'ennemi.
+Quand tu alternes dégâts et soins, plutôt que de rester derrière.
+#LuxforgeLantern||S,C|EV,MO
+Un item bon marché pour les supports physiques, qui grandit avec les éliminations.
+Une élimination ou une balise détruite donne 2 charges ; chaque charge ajoute 1 de puissance physique, jusqu'à 30. / Hors combat, tu te déplaces 7 % plus vite.
+Aux supports qui font des dégâts physiques.
+Tôt, si tu joues un support physique qui se promène et détruit les balises.
+#Marshal||S,M|EQ,IM
+Ton équipe attaque plus vite et plus fort autour de toi.
+Toi et les héros alliés proches gagnez 15 % de vitesse d'attaque et 10 dégâts à l'impact, plus 1 par niveau.
+Aux supports qui restent près d'un carry à attaques rapides.
+Quand ton carry vit de ses attaques de base.
+#QuantumCore||S,K|MO,UL
+Ton Blink revient plus vite, pour surprendre l'ennemi plus souvent.
+Ton Blink (la petite téléportation de base) est remplacé par une version à la recharge plus courte (120 s), inutilisable pendant 2 s après avoir subi des dégâts. / Tu gagnes 25 d'accélération d'ultime.
+Aux tanks et supports qui engagent le combat par surprise.
+Quand ton équipe a besoin que tu lances les combats, avec un ultime de contrôle.
+#TaintedCharm||S,K|AS,CO
+Une aura qui réduit les soins des ennemis proches.
+Les héros ennemis proches reçoivent 45 % de soins en moins et sont ralentis de 12 %.
+Aux supports tanks qui restent au milieu des ennemis.
+Quand l'équipe adverse se soigne beaucoup et que tu es en première ligne.
+#TaintedTotem|Totem souillé|S,M|AS,EQ
+Donne l'anti-soin à toi et aux alliés que tu aides.
+Tes dégâts réduisent de 45 % les soins de la cible pendant 3 s. / Soigner ou protéger un allié lui donne le même effet pendant 4 s.
+Aux supports soigneurs qui restent en retrait.
+Quand l'ennemi se soigne beaucoup et que ton carry n'a pas la place pour un item anti-soin.
+#TruesilverBracelet||S|UL,PU,SU
+Lancer ton ultime te protège des contrôles.
+Lancer ton ultime donne un bouclier de 100, plus 18 % de tes PV, pendant 4 s (recharge 40 s). Tant qu'il tient, tu es insensible aux contrôles. / En disparaissant, il explose et inflige 40 % de sa valeur de départ.
+Aux supports dont l'ultime se fait souvent interrompre.
+Quand ton ultime dure longtemps et que les ennemis l'annulent.
+#Vanguardian||S,K|EQ,RP,RM
+Rend tous les alliés proches plus résistants.
+Les héros alliés proches gagnent 15 d'armure physique et 15 d'armure magique.
+Aux supports tanks qui se battent collés à leur équipe.
+Quand ton équipe se bat groupée, face à des dégâts des deux types.
+#VoidConduit||S,K|EQ,SO,RM
+Toi et ton allié proche vous soignez en faisant des dégâts.
+Près d'un héros allié, vous gagnez tous les deux 6 % d'omnivampirisme et récupérez 1,25 % de votre mana manquant par seconde.
+Aux supports qui suivent un seul allié de près.
+Quand ton carry fait beaucoup de dégâts et manque de soins ou de mana.
+#VortexStone|Pierre du vortex|S,K|RE,CO,SU
+Immobiliser un héros te protège et recharge tes compétences.
+Immobiliser un héros réduit de 20 % la recharge en cours de tes compétences de base et donne un bouclier de 10 % de tes PV pendant 4 s (recharge 12 s, bouclier réduit de moitié à distance).
+Aux supports et tanks qui ont plusieurs contrôles.
+Quand tu veux enchaîner deux contrôles dans le même combat.
+#Windcaller||S|EQ,MO
+Tes soins et boucliers font courir plus vite.
+Soigner ou protéger un allié vous donne à tous les deux 8 % de vitesse de déplacement pendant 1,5 s (recharge 8 s par allié).
+Aux supports soigneurs avec une équipe qui bouge beaucoup.
+Quand ton carry doit fuir des assassins ou poursuivre ses cibles.
+#Xenia||S,K|EQ,SU
+Donne un bouclier aux alliés dont tu t'approches.
+Passer à moins de 200 unités d'un héros allié lui donne un bouclier de 50, plus 10 % de tes PV et 5 par niveau, pendant 4 s (recharge 10 s par allié, moitié moins fort si répété).
+Aux supports tanks sans soin ni bouclier dans leurs compétences.
+Quand ton carry se fait sauter dessus et que tu restes à côté de lui.
+#CatalyticDrive||K,C|FA,EV,RM
+Exécute un sbire et te soigne, puis évolue.
+Toutes les 15 s, ton attaque de base exécute un sbire ou petit monstre, inflige autour 60 dégâts plus 5 % de tes PV, te rend 30 PV plus 3 % de tes PV, et donne 8 pièces d'or. / Après 20 exécutions, retourne à la base : l'item devient [[CyberneticDrive]].
+Aux tanks et combattants d'offlane qui doivent tenir leur voie.
+En premier item contre un mage ou une voie difficile, pour récupérer vie et or.
+#CrystallineCuirass||K|RM
+Plus on te touche avec de la magie, plus tu y résistes.
+Subir des dégâts magiques donne 5 d'armure magique pendant 5 s, jusqu'à 5 fois. À 5 charges, tu te déplaces 12 % plus vite.
+Aux tanks qui affrontent plusieurs mages.
+Contre des dégâts magiques répétés : rayons, zones, brûlures.
+#CursedScroll||K,C|IM,SO
+Tes attaques te blessent aussi, mais tu deviens plus rapide et tu régénères.
+Chaque attaque de base inflige 20 dégâts, plus 2 % de tes PV, à la cible et à toi (jamais sous 35 % de PV). / Par tranche de 100 PV manquants : +1,5 % de vitesse d'attaque et +20 % de régénération de base. / Un seul item maudit à la fois.
+Aux tanks et combattants avec beaucoup de PV qui attaquent à la main.
+Quand tu as déjà beaucoup de PV et un moyen de te soigner. Risqué sinon.
+#CyberneticDrive||K,C|SU,FA,RM
+La version évoluée, qui augmente toutes tes armures.
+Tes armures physique et magique augmentent de 12 %. / Toutes les 15 s, ton attaque de base exécute un sbire ou petit monstre, inflige autour 80 dégâts plus 5 % de tes PV et te rend 30 PV plus 3 % de tes PV.
+Aux tanks et combattants qui empilent les armures.
+C'est la version évoluée de l'item [[CatalyticDrive]], après 20 exécutions.
+#Elafrost||K,S|CO,ZO,RP
+Après une compétence, ton attaque frappe et ralentit toute une zone.
+Après une compétence, ta prochaine attaque de base dans les 4 s inflige 50 dégâts, plus 2 % de tes PV, autour de la cible et ralentit de 35 % pendant 1,5 s (recharge 1,5 s). 60 % de dégâts en plus aux monstres.
+Aux tanks qui doivent garder les ennemis près d'eux.
+Quand tes cibles t'échappent, face à des dégâts physiques. Bon aussi en jungle.
+#FireBlossom||K,C|ZO,DP,RP
+Brûle en permanence les ennemis autour de toi.
+Les ennemis proches subissent 15 dégâts, plus 1 % de tes PV, chaque seconde. / L'effet monte de 5 % par seconde, jusqu'à 40 %, et retombe après 2,5 s sans toucher.
+Aux tanks et combattants qui restent collés aux ennemis.
+Tôt, pour nettoyer sbires et camps, et gagner les longs combats au corps à corps.
+#FistOfJazuul|Poing de Razuul|K,C|SO,IM
+En plein combat, un coup chargé qui fait mal et te soigne.
+Donner ou recevoir des dégâts génère une charge par seconde. À 4, ta prochaine attaque de base ajoute 2,5 % de tes PV (1,5 fois plus sur héros et monstres) et te rend la moitié de ce bonus. / Tu infliges 25 % de dégâts en plus aux sbires.
+Aux tanks et combattants d'offlane avec beaucoup de PV.
+En duel sur une voie, quand tu veux des PV sans armure particulière.
+#FluxMatrix||K,S|EQ,RM
+Les ennemis proches prennent plus de dégâts magiques et résistent moins aux contrôles.
+Les héros ennemis proches subissent 10 % de dégâts magiques en plus et perdent 50 % de leur ténacité.
+Aux tanks qui jouent avec un ou deux mages, ou avec beaucoup de contrôles.
+Quand ton équipe fait surtout des dégâts magiques.
+#Forticus|Forticus|K|SU,PU
+Tu deviens plus gros et plus solide à mesure que le combat dure.
+Subir des dégâts de héros donne un bouclier de 6 % de tes PV pendant 3 s (recharge 16 à 10 s). / Pendant un combat contre des héros, tu gagnes chaque seconde 0,5 % de PV de base, 3,5 de vitesse de déplacement et 0,5 % de taille. Tout est perdu après 3 s sans combat.
+Aux tanks qui restent longtemps en première ligne.
+Quand les combats durent, face à des dégâts physiques et des contrôles.
+#Frostguard||K,S|RP,RM
+Ralentit la vitesse d'attaque des ennemis proches.
+Chaque seconde près d'un héros ennemi, et chaque attaque de base reçue, réduit sa vitesse d'attaque de 3,5 % pendant 2,5 s, jusqu'à 5 fois.
+Aux tanks qui protègent leur équipe contre un tireur ou un combattant rapide.
+Quand l'ennemi principal vit de sa vitesse d'attaque.
+#GiantsRing|Anneau du géant|K,C|RE,UL,RP
+Se faire frapper recharge tes compétences.
+Chaque attaque de base reçue retire 0,25 s à la recharge de tes compétences hors ultime (toutes les 0,5 s). / Lancer ton ultime te fait grandir de 20 %, réduit de 8 % les dégâts subis et double cet effet pendant 6 s (recharge 30 s).
+Aux tanks et combattants qui encaissent beaucoup d'attaques de base.
+Quand tu tiens tête à un tireur ou à un combattant qui te frappe sans arrêt.
+#Inquisition||K,C|ZO,RM
+Chaque compétence envoie une onde de dégâts autour de toi.
+Lancer une compétence inflige 45 dégâts, plus 1,5 % de tes PV, autour de toi (recharge 1,5 s). 45 % de dégâts en plus aux monstres.
+Aux tanks qui lancent souvent leurs compétences au milieu des ennemis.
+Contre des mages, si tu veux nettoyer sbires et camps en restant solide.
+#Leviathan|Bastion souillé|K|AS,RM
+Les mages qui te touchent se soignent moins.
+Subir des dégâts magiques réduit de 45 % les soins de l'attaquant pendant 3 s. / Tu subis 3,5 % de dégâts en moins, et le double contre un ennemi affecté.
+Aux tanks face à un mage qui se soigne.
+Quand un ennemi magique se soigne en faisant des dégâts.
+#RaimentOfRenewal|Habit du renouveau|K|SU,SO
+Énormément de PV, et une récupération rapide hors combat.
+Hors combat, tu récupères 3 % de tes PV manquants par seconde. / Chaque niveau augmente ta régénération de base de 5 %.
+Aux tanks et combattants dont les effets dépendent des PV.
+Quand tu retournes trop souvent à la base pour te soigner.
+#Stonewall||K|RP
+Réduit fortement les dégâts physiques.
+Tu réduis les dégâts physiques de 5 %, plus un bonus selon ton armure physique.
+Aux tanks contre une équipe surtout physique.
+Quand la majorité des dégâts adverses sont physiques, en plus d'autres items d'armure.
+#TaintedGuard||K,C|AS,RP
+Les ennemis qui te frappent se soignent moins et saignent.
+Une attaque de base reçue réduit de 45 % les soins de l'attaquant pendant 3 s et le fait saigner : 30 dégâts, plus 30 % de ton armure physique, en 3 s.
+Aux tanks que les tireurs et combattants frappent en premier.
+Contre un tireur ou un combattant qui se soigne grâce à son vol de vie.
+#Transference||K,S|SU,MO
+Tes boucliers te soignent quand ils disparaissent.
+Quand un bouclier disparaît, 50 % de ce qu'il en reste devient des PV en 3 s (25 % pour les boucliers des alliés). / Avec un bouclier, tu gagnes 8 % de vitesse de déplacement et 10 % d'armures.
+Aux tanks et supports qui ont un bouclier dans leurs compétences.
+Quand ton héros a déjà des boucliers. Sinon, l'effet ne sert presque à rien.
+#UnbrokenWill||K,C|PU,RM
+Plus on te contrôle, plus tu es solide.
+Être immobilisé augmente tes armures physique et magique de 25 % pendant 2,5 s. / L'item donne aussi beaucoup de ténacité, donc des contrôles plus courts.
+Aux tanks qui prennent tous les contrôles à la place de leur équipe.
+Quand l'équipe adverse a beaucoup d'étourdissements et de ralentissements.
+#Vainglory||K,C|SU,RP,RM
+Tes armures augmentent tant que tu te bats.
+Donner ou recevoir des dégâts de héros augmente tes armures de 0,5 % pendant 4 s, jusqu'à 10 fois. Au maximum, tu gagnes 12 % d'armures de plus.
+Aux tanks et combattants qui restent au cœur du combat.
+En fin de build, quand tu as déjà beaucoup d'armure des deux types.
+#VoidHelm||K,C|SO,RM
+Augmente tous les soins que tu reçois.
+Tu reçois 20 % de soins en plus, de toutes les sources.
+Aux tanks et combattants qui se soignent, ou qui ont un soigneur avec eux.
+Quand ton héros se soigne beaucoup et que l'ennemi a des mages.
+#WardensFaith|Foi du gardien|K|RP
+L'item anti-tireur : moins de dégâts des coups critiques.
+Tu subis 20 % de dégâts en moins des coups critiques. / La puissance physique des héros ennemis proches baisse de 8 %.
+Aux tanks face à un tireur bien équipé.
+Quand le carry adverse fait mal avec ses coups critiques.

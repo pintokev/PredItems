@@ -1,0 +1,186 @@
+// Moteur du créateur de build : totaux, suggestions, alertes, ordre d'achat, héros compatibles. Sans dépendance au navigateur.
+import { STATS, enumerer, partitif, statsTriees, ROLES } from './termes.js';
+
+export const NIVEAU_MAX = 18;
+const PHYS = ['PHYSICAL_POWER', 'PHYSICAL_PENETRATION'], MAG = ['MAGICAL_POWER', 'MAGICAL_PENETRATION', 'MAGICAL_LIFESTEAL'];
+
+// ---------- Totaux ----------
+export function sommeItems(items) {
+  const t = {};
+  for (const i of items) for (const [s, v] of Object.entries(i.stats)) t[s] = +((t[s] || 0) + v).toFixed(4);
+  return t;
+}
+
+export function totaux(heros, niveau, items) {
+  const n = Math.min(NIVEAU_MAX, Math.max(1, niveau)) - 1, b = heros.base, s = sommeItems(items);
+  const v = (l) => l?.[n] ?? 0, x = (k) => s[k] || 0;
+  const vitesse = v(b.VA) + x('ATTACK_SPEED');
+  const plafond = items.some((i) => i.id === 'CursedRing') ? 4 : 3;
+  const parSeconde = b.TEMPS_ATTAQUE ? vitesse / 100 / b.TEMPS_ATTAQUE : 0;
+  const acc = x('ABILITY_HASTE');
+  return {
+    PV: v(b.PV) + x('HEALTH'), MANA: b.MANA?.[0] ? v(b.MANA) + x('MANA') : 0,
+    ARMURE_P: v(b.ARMURE_P) + x('PHYSICAL_ARMOR'), ARMURE_M: v(b.ARMURE_M) + x('MAGICAL_ARMOR'),
+    ATTAQUE: v(b.DEGATS), PHYSIQUE: x('PHYSICAL_POWER'), MAGIQUE: x('MAGICAL_POWER'),
+    VITESSE_ATT: vitesse, PAR_SECONDE: Math.min(plafond, parSeconde), PLAFOND: plafond, DEPASSE: parSeconde > plafond + 0.005,
+    CRITIQUE: Math.min(100, x('CRITICAL_CHANCE')), CRITIQUE_BRUT: x('CRITICAL_CHANCE'),
+    PEN_P: x('PHYSICAL_PENETRATION') + x('HYBRID_PENETRATION'), PEN_M: x('MAGICAL_PENETRATION') + x('HYBRID_PENETRATION'),
+    ACCELERATION: acc, REDUCTION: (100 * acc) / (100 + acc),
+    VOL: x('LIFESTEAL'), VOL_M: x('MAGICAL_LIFESTEAL'), OMNI: x('OMNIVAMP'), TENACITE: x('TENACITY'), SOINS: x('HEAL_AND_SHIELD_POWER'),
+    REGEN_PV: v(b.REGEN_PV) * (1 + x('BASE_HEALTH_REGENERATION') / 100), REGEN_MANA: b.MANA?.[0] ? v(b.REGEN_MANA) * (1 + x('BASE_MANA_REGENERATION') / 100) : 0,
+    DEPLACEMENT: b.VITESSE * (1 + x('MOVEMENT_SPEED') / 100), OR: x('GOLD_PER_SECOND'),
+    PRIX: items.reduce((a, i) => a + i.total, 0),
+  };
+}
+
+// ---------- Profil du héros ----------
+// Les stats de ses items conseillés, pondérées par leur note, disent ce qui compte pour lui.
+const profils = new WeakMap();
+export function profilStats(D, h) {
+  if (profils.has(h)) return profils.get(h);
+  const w = {}; let tot = 0;
+  for (const x of h.items) { tot += x.note; for (const s of Object.keys(D.items.get(x.id).stats)) w[s] = (w[s] || 0) + x.note; }
+  for (const s of Object.keys(w)) w[s] /= tot || 1;
+  profils.set(h, w);
+  return w;
+}
+
+const typiques = new WeakMap();
+function typique(D) {
+  if (typiques.has(D)) return typiques.get(D);
+  const v = {}; for (const i of D.items.values()) if (i.genre === 'fini') for (const [s, x] of Object.entries(i.stats)) (v[s] ??= []).push(x);
+  const m = {}; for (const s of Object.keys(v)) m[s] = v[s].sort((a, b) => a - b)[Math.floor(v[s].length / 2)];
+  typiques.set(D, m); return m;
+}
+
+// Une stat est inutile si rien chez le héros ne s'en sert.
+export function statInutile(D, h, s) {
+  const p = h.profil, w = profilStats(D, h);
+  if (w[s] >= 0.15) return null;
+  if ((s === 'MANA' || s === 'BASE_MANA_REGENERATION') && !p.mana) return `${h.nom} n'utilise pas de mana`;
+  if (MAG.includes(s) && !p.mag) return `aucune compétence de ${h.nom} ne profite de la puissance magique`;
+  if (PHYS.includes(s) && !p.phys && !h.classes.includes('SHARPSHOOTER')) return `aucune compétence de ${h.nom} ne profite de la puissance physique`;
+  if (s === 'HEAL_AND_SHIELD_POWER' && !p.soin) return `${h.nom} n'a ni soin ni bouclier dans ses compétences`;
+  return null;
+}
+
+export function compatibilite(D, h, item) {
+  const c = h.items.find((x) => x.id === item.id);
+  if (c) return { score: 58 + c.note * 14, conseille: c };
+  const w = profilStats(D, h), typ = typique(D);
+  let gain = 0, perte = 0, total = 0;
+  for (const [s, v] of Object.entries(item.stats)) {
+    const poids = Math.min(1.5, v / (typ[s] || v)); total += poids;
+    if (statInutile(D, h, s)) perte += poids; else gain += poids * (w[s] || 0);
+  }
+  const base = total ? gain / total : 0;
+  return { score: Math.max(0, Math.min(56, 78 * base - 40 * (total ? perte / total : 0))), conseille: null };
+}
+
+// ---------- Suggestions ----------
+export const incompatibles = (a, b) => a.id === b.id || a.bloque.includes(b.id) || b.bloque.includes(a.id);
+
+function raisonAuto(D, h, item) {
+  const w = profilStats(D, h);
+  const cles = statsTriees(item.stats).map(([s]) => s).filter((s) => (w[s] || 0) >= 0.3).sort((a, b) => w[b] - w[a]).slice(0, 2);
+  const debut = cles.length ? `Donne ${enumerer(cles.map(partitif))}, ce que cherchent aussi les meilleurs items de ${h.nom}.` : '';
+  return `${debut} ${item.resume}`.trim();
+}
+
+export function suggerer(D, h, choisis, n = 6) {
+  const tags = new Set(choisis.flatMap((i) => i.tags)), effets = new Set(choisis.flatMap((i) => i.effets.map((e) => e.nom)).filter(Boolean));
+  const liste = [];
+  for (const i of D.items.values()) {
+    if (i.genre !== 'fini' || i.evolue || choisis.some((c) => incompatibles(c, i))) continue;
+    const c = compatibilite(D, h, i);
+    let score = c.score; const avec = [];
+    for (const x of choisis) {
+      const cx = h.items.find((k) => k.id === x.id);
+      if (cx?.avec.includes(i.id) || c.conseille?.avec.includes(x.id)) avec.push(x);
+    }
+    score += Math.min(2, avec.length) * 9;
+    if (i.tags.includes('AS') && tags.has('AS')) score -= 45;
+    if (i.effets.some((e) => e.nom && effets.has(e.nom))) score -= 30;
+    // Les items qui multiplient (critique, puissance totale) attendent d'avoir quelque chose à multiplier.
+    if (tardif(i) && choisis.length < 2) score -= 22;
+    if (i.tags.includes('EV') && choisis.length > 2) score -= 12;
+    if (i.id === 'CursedRing' && choisis.filter((x) => x.tags.includes('IM')).length < 2) score -= 25;
+    if (score < 30) continue;
+    liste.push({ item: i, score, note: c.conseille?.note || 0, comp: c.conseille?.comp, avec, raison: c.conseille ? c.conseille.pourquoi : raisonAuto(D, h, i), auto: !c.conseille });
+  }
+  return liste.sort((a, b) => b.score - a.score || a.item.total - b.item.total).slice(0, n);
+}
+
+// ---------- Alertes ----------
+export function alertes(D, h, blason, items) {
+  const l = [], tous = [...(blason ? [blason] : []), ...items];
+  const dire = (genre, texte, ids = []) => l.push({ genre, texte, ids });
+  for (let a = 0; a < items.length; a++) for (let b = a + 1; b < items.length; b++) if (incompatibles(items[a], items[b])) {
+    dire('erreur', items[a].id === items[b].id ? `${items[a].fr} est présent deux fois : un item fini ne s'achète qu'une fois.` : `${items[a].fr} et ${items[b].fr} ne peuvent pas être achetés ensemble.`, [items[a].id, items[b].id]);
+  }
+  for (const i of tous) {
+    const inutiles = Object.keys(i.stats).map((s) => [s, statInutile(D, h, s)]).filter((x) => x[1]);
+    if (inutiles.length) dire('stat', `${i.fr} : ${enumerer(inutiles.map(([s]) => STATS[s].nom.toLowerCase().replace(/^pv/, 'PV')))} en grande partie perdue, car ${[...new Set(inutiles.map((x) => x[1]))].join(', et ')}.`, [i.id]);
+  }
+  const soin = items.filter((i) => i.tags.includes('AS'));
+  if (soin.length > 1) dire('doublon', `${enumerer(soin.map((i) => i.fr))} réduisent tous les soins : cet effet ne s'additionne pas, un seul suffit.`, soin.map((i) => i.id));
+  const parEffet = {};
+  for (const i of items) for (const e of new Set(i.effets.map((x) => x.nom).filter((n) => n && !/^restriction/i.test(n)))) (parEffet[e] ??= []).push(i);
+  for (const [e, x] of Object.entries(parEffet)) if (x.length > 1 && !x.every((i) => i.tags.includes('AS')) && !x.some((i, k) => x.slice(k + 1).some((j) => incompatibles(i, j)))) {
+    dire('doublon', `${enumerer(x.map((i) => i.fr))} partagent le même effet (${e}) : il ne compte qu'une fois.`, x.map((i) => i.id));
+  }
+  const s = sommeItems(tous), t = totaux(h, NIVEAU_MAX, tous);
+  if (t.CRITIQUE_BRUT > 100) dire('trop', `${t.CRITIQUE_BRUT} % de chance de coup critique : tout ce qui dépasse 100 % est perdu.`);
+  if (t.DEPASSE) dire('trop', `Au niveau 18, ta vitesse d'attaque dépasse la limite de ${t.PLAFOND} attaques par seconde : le surplus est perdu.`);
+  if (items.some((i) => i.id === 'Imperator') && (s.CRITICAL_CHANCE || 0) < 40) dire('conseil', `${D.items.get('Imperator').fr} renforce les coups critiques, mais ce build en fait peu : il en faut au moins 40 %.`, ['Imperator']);
+  if (items.some((i) => i.id === 'Transference') && !h.profil.soin && !tous.some((i) => i.id !== 'Transference' && /bouclier/i.test(i.effet.join(' ')))) dire('conseil', `${D.items.get('Transference').fr} a besoin de boucliers, et rien dans ce build n'en donne.`, ['Transference']);
+  if (items.length >= 4) {
+    if (h.classes.some((c) => c === 'TANK' || c === 'WARDEN') && !(s.PHYSICAL_ARMOR || 0) && !(s.MAGICAL_ARMOR || 0)) dire('conseil', `${h.nom} est là pour encaisser, mais ce build n'a aucune armure.`);
+    const phys = s.PHYSICAL_POWER || 0, mag = s.MAGICAL_POWER || 0;
+    if (phys >= 80 && mag >= 80 && !(h.profil.phys && h.profil.mag)) dire('conseil', 'Ce build mélange puissance physique et magique : en choisir une seule est presque toujours plus fort.');
+  }
+  for (const i of items) if (i.evolue) { const o = D.items.get(i.depuis[0]); if (o) dire('info', `${i.fr} ne s'achète pas directement : achète ${o.fr}, puis fais-le évoluer.`, [i.id]); }
+  return l;
+}
+
+// ---------- Ordre d'achat ----------
+export const tardif = (i) => /troisième item|fin de (partie|build)|milieu ou fin/.test(i.quand || '') && !/version évoluée/.test(i.quand || '');
+export function ordreConseille(h, items) {
+  const note = (i) => h.items.find((x) => x.id === i.id)?.note || 0;
+  const rang = (i) => (i.tags.includes('EV') && !tardif(i) ? 0 : tardif(i) ? 2 : 1);
+  return [...items].sort((a, b) => rang(a) - rang(b) || note(b) - note(a) || a.total - b.total);
+}
+
+// ---------- Héros compatibles ----------
+export function autresHeros(D, h, items, n = 5) {
+  if (items.length < 2) return [];
+  const l = [];
+  for (const x of D.heros.values()) {
+    if (x.id === h.id || !x.items.length) continue;
+    const c = items.map((i) => ({ i, ...compatibilite(D, x, i) }));
+    const conseilles = c.filter((k) => k.conseille).sort((a, b) => b.conseille.note - a.conseille.note);
+    const perdus = items.filter((i) => Object.keys(i.stats).some((s) => ['PHYSICAL_POWER', 'MAGICAL_POWER'].includes(s) && statInutile(D, x, s)));
+    const score = c.reduce((a, k) => a + k.score, 0) / c.length - 12 * perdus.length;
+    if (score < 38) continue;
+    const w = profilStats(D, x);
+    const communes = statsTriees(sommeItems(items)).map(([s]) => s).filter((s) => (w[s] || 0) >= 0.35).sort((a, b) => w[b] - w[a]).slice(0, 3);
+    const raison = conseilles.length
+      ? { texte: `${conseilles.length} de ces ${items.length} items ${conseilles.length > 1 ? 'font' : 'fait'} partie de ses meilleurs choix`.replace('1 de ces', 'Un de ces'), exemple: conseilles[0] }
+      : { texte: `Cherche les mêmes stats : ${enumerer(communes.map((s) => STATS[s].nom.toLowerCase().replace(/^pv/, 'PV')))}`, exemple: null };
+    l.push({ heros: x, score: Math.round(Math.min(100, score)), conseilles: conseilles.map((k) => k.i), raison, perdus, roles: x.roles.map((r) => ROLES[r]).filter(Boolean) });
+  }
+  return l.sort((a, b) => b.score - a.score).slice(0, n);
+}
+
+// ---------- Partage ----------
+export const EMPLACEMENTS = 6;
+export function versLien(b) { return `#/build/${b.heros}/${b.blason || '-'}/${b.items.join(',') || '-'}${b.nom ? `/${encodeURIComponent(b.nom)}` : ''}`; }
+export function depuisLien(D, p) {
+  const [heros, blason, items, nom] = p;
+  if (!D.heros.has(heros)) return null;
+  const l = [];
+  for (const id of (items || '').split(',')) { const i = D.items.get(id); if (i && i.genre !== 'blason' && l.length < EMPLACEMENTS && !l.includes(id)) l.push(id); }
+  const c = D.items.get(blason);
+  let titre = ''; try { titre = decodeURIComponent(nom || '').slice(0, 60); } catch { /* lien abîmé : on ignore le nom */ }
+  return { heros, blason: c?.genre === 'blason' ? blason : null, items: l, nom: titre };
+}

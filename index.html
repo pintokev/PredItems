@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#15222b">
+<meta name="description" content="Apprendre les items de Predecessor : quiz, encyclopédie en français, héros et builds. Projet de fan non officiel.">
+<title>PredItems</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="preload" href="polices/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="saut" href="#vue">Aller au contenu</a>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="marque" href="#/quiz" aria-label="PredItems, accueil"><img src="icones/icone.svg" width="34" height="34" alt=""><span>PredItems</span></a>
+  <a class="onglet" href="#/quiz" data-onglet="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.4v.1"/></svg><span>Quiz</span></a>
+  <a class="onglet" href="#/items" data-onglet="items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10l4 5.5-9 11.5L3 9z"/><path d="M3 9h18M9 9l3 11.5L15 9l-3-5.5z"/></svg><span>Items</span></a>
+  <a class="onglet" href="#/heros" data-onglet="heros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10a7 7 0 0 1 14 0v10l-4-2v-5h-1.5l-1.5 3-1.5-3H9v5z"/></svg><span>Héros</span></a>
+  <a class="onglet" href="#/builds" data-onglet="builds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.5 13.5v6M13.5 16.5h6"/></svg><span>Builds</span></a>
+  <a class="onglet" href="#/plus" data-onglet="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Plus</span></a>
+</nav>
+<main id="vue" tabindex="-1"><p class="attente">Chargement des items…</p></main>
+<div id="annonces" class="annonces" role="status" aria-live="polite"></div>
+<noscript><p class="attente">PredItems a besoin de JavaScript pour fonctionner.</p></noscript>
+</body>
+</html>

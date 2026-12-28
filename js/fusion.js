@@ -1,0 +1,75 @@
+// Assemble les chiffres du jeu, les textes rédigés et les corrections de l'admin. Aucune dépendance au navigateur.
+import { statsTriees, partitif, enumerer, genre, sansAccent, PROFILS } from './termes.js';
+
+export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, nouveautes = null, lexique = [] }) {
+  const items = new Map(), heros = new Map();
+  const nomsAdmin = corrections.noms || {}, synAdmin = corrections.synergies || {};
+
+  for (const b of jeu.items) {
+    const t = textes[b.id] || {};
+    items.set(b.id, {
+      ...b, genre: genre(b), fr: nomsAdmin[b.id] || t.fr || b.en, nomOfficiel: !!t.duJeu, nomCorrige: !!nomsAdmin[b.id], traduit: !!(nomsAdmin[b.id] || t.fr),
+      resume: t.resume, effet: t.effet || [], pour: t.pour || [], tags: t.tags || [], qui: t.qui, quand: t.quand,
+      aRevoir: !!(t.resume && t.emp && t.emp !== b.empEffet), aTraduire: !t.resume && b.effets.some((e) => e.texte), heros: [],
+    });
+  }
+
+  // Les composants simples n'ont pas de texte rédigé : on le déduit de leurs stats et de ce qu'ils deviennent.
+  for (const i of items.values()) {
+    const suites = i.vers.map((v) => items.get(v)).filter((x) => x && x.id !== i.id);
+    if (!i.resume) {
+      const s = statsTriees(i.stats).map(([k]) => partitif(k));
+      if (i.aTraduire) { i.resume = `Texte français pas encore rédigé.${s.length ? ` Donne ${enumerer(s)}.` : ''}`; }
+      else i.resume = s.length ? `Composant simple : donne ${enumerer(s)}.` : 'Item sans statistique ni effet.';
+    }
+    if (!i.effet.length && !i.effets.some((e) => e.texte)) i.effet = ["Aucun effet particulier : cet item n'apporte que ses statistiques."];
+    if (i.effet[0] === '-') i.effet = [];
+    if (!i.pour.length && suites.length) {
+      const n = {}; for (const s of suites) for (const p of s.pour) n[p] = (n[p] || 0) + 1;
+      i.pour = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([p]) => p);
+    }
+    if (!i.qui) i.qui = i.pour.length ? `Surtout aux profils ${enumerer(i.pour.map((p) => PROFILS[p].toLowerCase()))}, selon l'item fini que tu vises.` : 'À tous les héros.';
+    if (!i.quand) i.quand = suites.length ? `Quand tu construis ${enumerer(suites.slice(0, 3).map((x) => `[[${x.id}]]`)).replace(/ et (?=\[\[[^\]]*\]\]$)/, ' ou ')}.` : 'Selon tes besoins du moment.';
+    i.cherche = sansAccent(`${i.fr} ${i.en} ${textes[i.id]?.fr || ''}`);
+  }
+
+  for (const h of jeu.heros) {
+    const s = synergies[h.id] || {}, c = synAdmin[h.id] || {};
+    let liste = (s.items || []).map((x) => ({ ...x }));
+    for (const [id, m] of Object.entries(c)) {
+      const k = liste.findIndex((x) => x.id === id);
+      if (m === null) { if (k >= 0) liste.splice(k, 1); }
+      else if (k >= 0) liste[k] = { ...liste[k], ...m, corrige: true };
+      else liste.push({ avec: [], ...m, id, corrige: true });
+    }
+    liste = liste.filter((x) => items.has(x.id)).map((x) => ({
+      ...x, note: Math.min(3, Math.max(1, Number(x.note) || 1)), avec: (x.avec || []).filter((a) => items.has(a)),
+      aRevoir: !x.corrige && ((x.emp && x.emp !== items.get(x.id).empItem) || (s.emp && s.emp !== h.emp)),
+    })).sort((a, b) => b.note - a.note);
+    const H = { ...h, resume: s.resume || '', texteComp: s.competences || {}, items: liste, aRevoir: !!(s.emp && s.emp !== h.emp), cherche: sansAccent(`${h.nom} ${h.id}`) };
+    heros.set(h.id, H);
+    for (const x of liste) items.get(x.id).heros.push({ heros: H, ...x });
+  }
+  for (const i of items.values()) i.heros.sort((a, b) => b.note - a.note || a.heros.nom.localeCompare(b.heros.nom, 'fr'));
+  return { version: jeu.version, sortie: jeu.sortie, notes: jeu.notes, items, heros, nouveautes, lexique, corrections };
+}
+
+export const FILTRES_VIDES = { q: '', stats: [], profils: [], heros: '', tags: [], prix: '', raretes: [], genres: [] };
+export const PRIX = { a: ['Moins de 1 000', 0, 999], b: ['1 000 à 2 000', 1000, 2000], c: ['2 001 à 2 900', 2001, 2900], d: ['Plus de 2 900', 2901, Infinity] };
+
+// Les filtres se cumulent : un item doit respecter tous les groupes choisis.
+// Dans un groupe, les stats et les utilités s'additionnent (il faut tout avoir), les autres sont au choix.
+export function filtrer(D, f) {
+  const mots = sansAccent(f.q).split(/\s+/).filter(Boolean);
+  const h = f.heros && D.heros.get(f.heros);
+  const duHeros = h && new Set(h.items.map((x) => x.id));
+  return [...D.items.values()].filter((i) =>
+    mots.every((m) => i.cherche.includes(m))
+    && f.stats.every((s) => i.stats[s])
+    && (!f.profils.length || f.profils.some((p) => i.pour.includes(p)))
+    && (!duHeros || duHeros.has(i.id))
+    && f.tags.every((t) => i.tags.includes(t))
+    && (!f.prix || (i.total >= PRIX[f.prix][1] && i.total <= PRIX[f.prix][2]))
+    && (!f.raretes.length || f.raretes.includes(i.rarete))
+    && (!f.genres.length || f.genres.includes(i.genre)));
+}

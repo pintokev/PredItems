@@ -1,0 +1,6 @@
+node_modules/
+site/
+*.tmp
+tests/captures/
+PLAN.md
+RAPPORT.md
