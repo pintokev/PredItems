@@ -35,7 +35,7 @@ export function compiler({ refaireEmpreintes = [] } = {}) {
     }
     fini();
   }
-  for (const [id, fr] of Object.entries(noms)) { textes[id] ??= {}; if (!textes[id].fr) { textes[id].fr = fr; textes[id].duJeu = true; } }
+  for (const [id, fr] of Object.entries(noms)) { textes[id] ??= {}; if (!textes[id].fr) { textes[id].fr = fr; textes[id].duJeu = true; } else if (textes[id].fr.normalize('NFD').replace(/[\u0300-\u036f]/g, '') === fr) textes[id].duJeu = true; }
 
   // Lexique
   const lex = lignes('lexique.txt'), lexique = [];

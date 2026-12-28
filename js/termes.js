@@ -50,7 +50,8 @@ const bas = (s) => STATS[s].nom.replace(/^(?!PV)./, (c) => c.toLowerCase());
 export const ligneStats = (stats) => statsTriees(stats).map(([s, v]) => `+${valeurStat(s, v)} ${bas(s)}`).join(', ');
 // « de la puissance physique », « des PV », « de l'armure »
 export const partitif = (s) => {
-  if (['HEALTH', 'HEAL_AND_SHIELD_POWER'].includes(s)) return `des ${bas(s)}`;
+  if (s === 'HEALTH') return 'des PV';
+  if (s === 'HEAL_AND_SHIELD_POWER') return 'des soins et boucliers plus forts';
   if (['GOLD_PER_SECOND'].includes(s)) return "de l'or par seconde";
   if (/^[aeiouéo]/i.test(bas(s))) return `de l'${bas(s)}`;
   return `${['MANA', 'LIFESTEAL', 'MAGICAL_LIFESTEAL'].includes(s) ? 'du' : 'de la'} ${bas(s)}`;

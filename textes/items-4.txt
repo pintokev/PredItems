@@ -19,12 +19,12 @@ Le blason de départ des combattants : puissance, PV et soins réguliers.
 Blesser un héros ou un monstre, ou tuer une unité, rend 8 % de ta puissance physique en PV en 10 s. / Après 200 PV rendus, il devient [[ChampionCrest]].
 Aux combattants physiques qui se battent longtemps au corps à corps.
 Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[Brutallax]], [[Gravitum]], [[IceskornTalons]] ou [[Judgement]].
-#MagicianCrest||M|EV,RE
+#MagicianCrest||M|EV
 Le blason de départ des mages qui consomment beaucoup de mana.
 Toucher un héros ou un monstre avec une compétence rend 4 de mana, tuer une unité 5. / Après 300 de mana rendus, il devient [[WizardCrest]].
 Aux mages qui lancent beaucoup de sorts.
 Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[Epoch]], [[Soulbearer]], [[TimeFluxBand]] ou [[Voidgazer]].
-#WizardCrest||M|EV,RE
+#WizardCrest||M|EV
 Le blason de magicien amélioré, à une étape de sa forme légendaire.
 Toucher un héros ou un monstre avec une compétence rend 4 de mana, tuer une unité 5. / Après 300 de mana rendus, retourne à la base pour choisir un blason légendaire.
 Aux mages qui lancent beaucoup de sorts.
@@ -61,7 +61,7 @@ Aux supports soigneurs ou magiques, qui ont besoin de mana.
 C'est l'évolution de [[ConsortCrest]]. Il devient [[PygmyDust]], [[Reclamation]], [[Silentium]] ou [[Tranquility]].
 #GuardianCrest||S,K|EV,FA,SU
 Le blason de départ des supports résistants.
-Près d'un héros allié, blesser un ennemi te rend 20 PV et rapporte 15 pièces d'or. Une charge toutes les 30 s, 3 au maximum. / Après 150 pièces d'or gagnées, il évolue. / Tuer des sbires rapporte de moins en moins d'or.
+Près d'un héros allié, blesser un ennemi te rend 20 PV et rapporte 15 pièces d'or. Une charge toutes les 30 s, 3 au maximum. / Après 150 pièces d'or gagnées, il devient [[WardenCrest]]. / Tuer des sbires rapporte de moins en moins d'or.
 Aux supports tanks qui vont au contact.
 Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[Florescence]], [[Leafsong]], [[RiftWalkers]] ou [[Sanctification]].
 #WardenCrest||S,K|EV,FA,SU
@@ -69,12 +69,12 @@ Le blason de gardien amélioré, à une étape de sa forme légendaire.
 Près d'un héros allié, blesser un ennemi te rend 30 PV et rapporte 15 pièces d'or. Une charge toutes les 30 s, 3 au maximum. / Après 150 pièces, retourne à la base pour choisir un blason légendaire. / Tuer des sbires rapporte de moins en moins d'or.
 Aux supports tanks qui vont au contact.
 C'est l'évolution de [[GuardianCrest]]. Il devient [[Florescence]], [[Leafsong]], [[RiftWalkers]] ou [[Sanctification]].
-#TitanCrest||K|EV,SU
+#TitanCrest||K|EV,SU,SO
 Le blason de départ des tanks : PV et armures.
 Subir des dégâts ou tuer une unité te rend 1 % de tes PV en 10 s. / Après 340 PV rendus, il devient [[GoliathCrest]].
 Aux tanks d'offlane et de jungle.
 Au tout début de la partie, il est gratuit. Choisis-le si tu vises [[GoblinGlue]], [[NyrWarboots]], [[Razorback]] ou [[SaphirsMantle]].
-#GoliathCrest||K|EV,SU
+#GoliathCrest||K|EV,SU,SO
 Le blason de Titan amélioré, à une étape de sa forme légendaire.
 Subir des dégâts ou tuer une unité te rend 1 % de tes PV en 10 s. / Après 340 PV rendus, retourne à la base pour choisir un blason légendaire.
 Aux tanks d'offlane et de jungle.
@@ -124,7 +124,7 @@ Actif : cloue au sol et ralentit les ennemis autour de toi.
 Actif (120 s) : 80 dégâts, plus 3 % de tes PV, à 550 unités à la ronde. Les ennemis touchés ne peuvent plus sauter ni faire de ruée pendant 1,5 s, et une flaque les ralentit de 30 % pendant 5 s. / Activé en l'air, il te fait d'abord bondir.
 Aux tanks qui engagent le combat.
 Contre des équipes mobiles qui s'échappent facilement.
-#NyrWarboots|Bottes de Nyr|K|MO,SU
+#NyrWarboots|Bottes de Nyr|K|MO,SU,SO
 Actif : tu cours vite et tu récupères des PV.
 Actif (75 s) : +50 % de vitesse de déplacement qui diminue en 5 s, et 3 % de tes PV max rendus chaque seconde pendant 5 s.
 Aux tanks sans moyen d'approcher, ou qui veulent pouvoir fuir.
@@ -141,11 +141,11 @@ Aux tanks qui se battent souvent, dès le début.
 Quand la partie s'annonce longue et que tu peux l'activer à chaque combat.
 #PygmyDust||S|EQ,CO
 Actif : rapetisse un héros, pour sauver un allié ou affaiblir un ennemi.
-Actif (120 s) : rapetisse un héros pendant 3,5 s. Un allié gagne 40 % de vitesse de déplacement. Un ennemi est ralenti de 40 % et inflige 30 % de dégâts en moins. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
+Actif (120 s) : rapetisse un héros, ou toi-même, pendant 3,5 s. Un allié gagne 40 % de vitesse de déplacement, qui diminue peu à peu. Un ennemi est ralenti de 40 % et inflige 30 % de dégâts en moins. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports qui protègent un carry.
 Quand un assassin saute toujours sur la même cible dans ton équipe.
 #Reclamation||S|PU,EQ
-Actif : libère toute l'équipe des contrôles.
+Actif : te libère des contrôles, toi et tes alliés proches.
 Actif (180 s) : retire les effets négatifs, sur toi et tes alliés proches. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports soigneurs qui se battent près de leur équipe.
 Quand l'équipe adverse a un gros contrôle de zone.
@@ -185,7 +185,7 @@ Actif (65 s) : pose un champignon pendant 150 s. Un héros qui saute dessus rebo
 Aux supports tanks qui veulent franchir des murs ou en faire passer leur équipe.
 Quand ton équipe manque de mobilité pour engager ou s'enfuir.
 #Leafsong||S,K|MO,EQ
-Actif : toute ton équipe court plus vite.
+Actif : tes alliés proches courent plus vite.
 Actif (100 s) : +30 % de vitesse de déplacement pour les alliés proches pendant 4 s. Ils ignorent les ralentissements et traversent les héros. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports tanks qui lancent les combats de groupe.
 Quand ton équipe doit foncer ensemble, ou se replier vite.
@@ -195,7 +195,7 @@ Actif (120 s) : une courte ruée en avant, qui attire vers toi les héros proche
 Aux supports tanks qui veulent commencer les combats.
 Quand ton équipe a des dégâts de zone et qu'il faut regrouper les ennemis.
 #Sanctification||S,K|EQ,SU
-Actif : un bouclier pour toute l'équipe.
+Actif : un bouclier pour toi et les héros alliés proches.
 Actif (120 s) : toi et les héros proches gagnez un bouclier de 150, plus 8 % de tes PV, pendant 3 s. Tant qu'il tient, ils ont 50 % de ténacité. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports tanks avec beaucoup de PV.
 Contre des équipes qui font de gros dégâts de zone en une fois.
@@ -232,7 +232,7 @@ Quand tu dois tenir dans de longs combats.
 #TimeFluxBand|Bracelet temporel|M|RE,MO
 Actif : marque ta position, puis reviens-y avec tes sorts prêts.
 Actif (120 s) : ta position est marquée et tu gagnes 15 % de vitesse de déplacement pendant 4 s. Ensuite tu reviens à la marque, tes compétences de base sont rechargées et tu récupères 20 % de ton mana manquant.
-Aux mages qui veulent lancer deux fois tous leurs sorts.
+Aux mages qui veulent lancer deux fois leurs compétences de base.
 Quand tu peux avancer, tout lancer, puis revenir à l'abri automatiquement.
 #Voidgazer||M|PO,BU,CO
 Actif : un projectile qui ralentit et augmente tes dégâts.
@@ -264,22 +264,22 @@ Améliore pour toujours ta potion : elle rend aussi du mana.
 Remplace définitivement ta potion rechargeable. / À boire : 150 à 260 PV et 70 à 120 de mana en 15 s, selon ton niveau. 2 charges, rendues à la base.
 Aux héros qui manquent de mana sur leur voie.
 En début de partie, si ta voie est difficile et que tu dois rester en place.
-#RefillablePotion|Potion rechargeable|C,M|SO
+#RefillablePotion|Potion rechargeable|A,C,M,T,S,K|SO
 La potion de base, gratuite et rechargée à chaque retour.
 À boire : 120 à 230 PV en 15 s, selon ton niveau. / 2 charges, rendues quand tu passes à la base.
 À tous les héros, sans exception.
 Dès le début : elle est gratuite. Bois-la avant d'être en danger, car elle soigne lentement.
 #Sentry|Sentinelle|S,A|EQ
 Révèle les balises ennemies autour de toi.
-Actif (94 s) : révèle les balises proches pendant 12 s. / 2 charges. La recharge baisse de 3 par niveau.
+Actif (94 s) : révèle les balises proches pendant 12 s. / 2 charges. La recharge baisse de 3 s par niveau.
 Aux supports et junglers qui préparent une embuscade ou un objectif.
 Avant un combat pour un grand monstre, pour enlever la vision adverse.
 #Solstone|Solstone|S|EQ
-Une balise de support qui montre tout ce qui passe.
+Une balise de support qui révèle les ennemis non camouflés autour d'elle.
 Actif (120 s) : pose une balise invisible pendant 120 s, qui révèle les ennemis non camouflés autour. / 3 charges, rendues à la base.
 Aux supports : elle est donnée par leur blason légendaire.
 Tout le temps : pose-la aux entrées de jungle et près des objectifs.
-#StealthWard|Balise furtive|S,A|EQ
+#StealthWard|Balise furtive|A,C,M,T,S,K|EQ
 La balise de base, pour voir les ennemis arriver.
 Actif (171 s) : pose une balise invisible pendant 86 s, qui révèle les ennemis non camouflés autour. / 2 charges.
 À tous les héros : la vision évite les embuscades.
@@ -333,19 +333,19 @@ Lancer une compétence renforce ta prochaine attaque de base dans les 4 s : +45 
 #SpikedBirch||M|AS
 Un premier anti-soin magique, pas cher.
 Tes dégâts magiques réduisent de 35 % les soins de la cible pendant 3 s.
-#SpiritLocket||M,S|RE
+#SpiritLocket||M,S|
 Te rend plus de mana quand tu en manques.
 Tu gagnes 0,5 à 2,5 de régénération de mana, selon le mana qui te manque.
 #Stigmata|Stigmates|M|DP
 Tes sorts laissent une petite brûlure.
 Une compétence qui blesse brûle la cible : 5 dégâts toutes les 0,75 s pendant 3 s, et 65 % de plus aux monstres.
-#VoidCrystal||M|DP
+#VoidCrystal||M|
 Tes dégâts magiques montent pendant le combat.
-Blesser un héros avec des dégâts magiques augmente tes dégâts magiques de 2 % pendant 4,5 s, jusqu'à 4 fois.
+Blesser un héros avec des dégâts magiques augmente tes dégâts magiques de 2 % pendant 4,5 s, jusqu'à 4 fois, mais une seule fois par seconde.
 #ZealousTomahawk||T,A|AT
 Ignore une partie de l'armure physique.
 Tu ignores 18 % de l'armure physique des ennemis.
-#InfusedBracers|Brassards imprégnés|T,M|AT
+#InfusedBracers|Brassards imprégnés|T,C|AT
 Un petit composant de pénétration, physique et magique.
 -
 #RejuvinationRobe|Robe de jouvence|K|RM

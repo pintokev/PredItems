@@ -25,7 +25,7 @@ Un assassin plus solide face aux mages : bloque une partie de leurs dégâts.
 Quand un héros te touche avec des dégâts magiques, 25 % des dégâts magiques sont bloqués pendant 3 s. / L'effet revient après 15 s sans dégâts de héros.
 Aux assassins et combattants physiques qui plongent sur un mage.
 Quand l'ennemi le plus dangereux pour toi est un mage qui te tue en un seul enchaînement.
-#EchelonCloak||A,T|MO,SU
+#EchelonCloak||A,T|SU
 Te rend camouflé quand tu restes immobile, puis renforce ta sortie de l'ombre.
 Reste immobile et sans prendre de dégâts pendant 2 s pour te camoufler (recharge 10 s). S'éloigner de 800 unités, lancer une compétence ou être blessé y met fin. / Camouflé, tu regagnes 1 % de tes PV et de ton mana manquants par seconde et infliges 8 % de dégâts en plus. Le bonus dure encore 3 s après.
 Aux assassins et tireurs patients, qui tendent des embuscades au lieu de foncer.
@@ -60,7 +60,7 @@ Un bouclier anti-sort qui annule la prochaine compétence ennemie.
 Tu portes un bouclier qui bloque la prochaine compétence adverse, puis se recharge en 60 s.
 Aux assassins qui se font arrêter net dès qu'ils approchent.
 Quand un seul contrôle adverse (étourdissement, saisie) suffit à te faire tuer.
-#Mindrazor||A,C|ZO,EV
+#Mindrazor||A,C|ZO
 Tes attaques de base touchent aussi les ennemis autour de ta cible.
 Chaque attaque de base inflige 40 % de ta puissance physique autour de la cible, moins à mesure qu'on s'éloigne. / Tu gagnes de la puissance physique égale à 2 % de ton mana.
 Aux héros physiques au corps à corps qui ont du mana et veulent nettoyer des groupes.
@@ -145,7 +145,7 @@ Plus le combat dure, plus tu te soignes.
 Blesser des héros ou des monstres augmente tes soins de 2 % pendant 5 s, jusqu'à 10 fois. / Participer à une élimination te rend des PV : 120 % de ta puissance physique, plus 6 % de tes PV.
 Aux combattants qui se soignent déjà avec leurs compétences ou leur vol de vie.
 Quand tu affrontes surtout des héros physiques dans de longs combats.
-#Earthshaker||C|DP
+#Earthshaker||C|SU
 Tes compétences font de plus en plus mal pendant le combat.
 Blesser des héros ou des monstres augmente les dégâts de tes compétences de 1,25 % pendant 3 s, jusqu'à 10 fois. / Au corps à corps, les charges montent deux fois plus vite.
 Aux combattants qui utilisent leurs compétences en boucle.
@@ -172,7 +172,7 @@ Aux combattants qui affrontent un mage sur leur voie.
 Quand un mage te harcèle à distance et te vide de tes PV peu à peu.
 #Mutilator||C|AT,SO
 Tes coups retirent une part des PV max, donc les tanks fondent.
-Chaque attaque de base ajoute 1 % des PV max de la cible. / Une compétence qui touche un héros applique cet effet 3,5 fois.
+Chaque attaque de base ajoute 1 % des PV max de la cible. / Une compétence qui touche un héros applique cet effet 3,5 fois, une seule fois par compétence.
 Aux combattants qui touchent souvent avec leurs compétences et leurs attaques.
 Quand les ennemis ont énormément de PV et peu d'armure.
 #Overlord||C,K|ZO,EV
@@ -186,13 +186,13 @@ Au contact, chaque attaque de base ajoute des dégâts selon tes PV.
 Aux combattants et tanks qui frappent vite et collent leur cible.
 Quand tu veux être solide et faire mal avec tes attaques de base, sans acheter d'items fragiles.
 #Rebirth||C,A|SU
-Te ressuscite une fois quand tu meurs.
-Après ta mort, tu reviens au bout de 3 s avec 50 % de tes PV de base et tout ton mana (recharge 300 s).
+Te ressuscite quand tu meurs, au plus une fois toutes les 5 minutes.
+Après ta mort, tu reviens au bout de 3 s avec 50 % de tes PV de base et de ton mana max (recharge 300 s).
 Aux combattants et assassins qui plongent dans l'équipe adverse.
 En fin de partie, quand une seule mort peut faire perdre un objectif ou la partie.
 #ReinforcedCarapace|Carapace de Vyzar|C|SU,BU
 Trois coups sur un héros donnent des dégâts bonus et un bouclier.
-Attaques de base et compétences posent une charge sur le héros touché. À 3 charges : 60 à 170 dégâts selon ton niveau, et un bouclier de 50 plus 10 % de tes PV pendant 3 s (recharge 15 s).
+Attaques de base et compétences posent une charge sur le héros touché (une seule par compétence). À 3 charges : 60 à 170 dégâts selon ton niveau, et un bouclier de 50 plus 10 % de tes PV pendant 3 s (recharge 15 s).
 Aux combattants qui gagnent leur voie par de courts échanges de coups.
 En début de partie, quand tu échanges souvent des coups en un contre un.
 #Salvation||C,T|SU,SO

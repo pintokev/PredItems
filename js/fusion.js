@@ -28,7 +28,7 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
       const n = {}; for (const s of suites) for (const p of s.pour) n[p] = (n[p] || 0) + 1;
       i.pour = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([p]) => p);
     }
-    if (!i.qui) i.qui = i.pour.length ? `Surtout aux profils ${enumerer(i.pour.map((p) => PROFILS[p].toLowerCase()))}, selon l'item fini que tu vises.` : 'À tous les héros.';
+    if (!i.qui) i.qui = i.pour.length ? `${i.pour.length > 1 ? 'Surtout aux profils' : 'Surtout au profil'} ${enumerer(i.pour.map((p) => PROFILS[p].toLowerCase()))}, selon l'item fini que tu vises.` : 'À tous les héros.';
     if (!i.quand) i.quand = suites.length ? `Quand tu construis ${enumerer(suites.slice(0, 3).map((x) => `[[${x.id}]]`)).replace(/ et (?=\[\[[^\]]*\]\]$)/, ' ou ')}.` : 'Selon tes besoins du moment.';
     i.cherche = sansAccent(`${i.fr} ${i.en} ${textes[i.id]?.fr || ''}`);
   }
