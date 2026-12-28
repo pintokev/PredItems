@@ -20,10 +20,14 @@ after(async () => { await nav?.close(); await local?.fermer(); });
 const TAILLES = { telephone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, pc: { viewport: { width: 1366, height: 860 } } };
 async function ouvrir(taille, options = {}) {
   const c = await nav.newContext({ ...TAILLES[taille], locale: 'fr-FR', serviceWorkers: options.sw ? 'allow' : 'block', permissions: ['clipboard-read', 'clipboard-write'] });
-  const p = await c.newPage(); p.erreurs = [];
-  p.on('console', (m) => { if (m.type() === 'error') p.erreurs.push(m.text()); }); p.on('pageerror', (e) => p.erreurs.push(`exception : ${e.message}`)); p.on('requestfailed', (r) => { if (!options.panne) p.erreurs.push(`échec : ${r.url()}`); });
+  const p = await c.newPage(); p.erreurs = []; const annulees = new Set();
+  p.on('console', (m) => { if (m.type() === 'error') p.erreurs.push(m.text()); }); p.on('pageerror', (e) => p.erreurs.push(`exception : ${e.message}`)); p.on('requestfailed', (r) => {
+    if (options.panne) return;
+    // Changer de page pendant un chargement annule la demande (ERR_ABORTED) : ce n'est pas une panne, mais le fichier doit exister (vérifié à la fin). Tout autre échec compte.
+    if (r.failure()?.errorText === 'net::ERR_ABORTED') annulees.add(r.url()); else p.erreurs.push(`échec : ${r.url()} ${r.failure()?.errorText}`);
+  });
   p.aller = async (route) => { if (p.url().startsWith(URL_SITE)) await p.evaluate((r) => { location.hash = r; }, `#/${route}`); else await p.goto(`${URL_SITE}#/${route}`); await p.waitForSelector('html[data-pret]'); await p.waitForTimeout(60); };
-  p.finir = async () => { assert.deepEqual(p.erreurs, [], 'erreurs de console'); await c.close(); };
+  p.finir = async () => { for (const u of annulees) { const r = await c.request.get(u); if (!r.ok() || (await r.body()).length < 200) p.erreurs.push(`fichier absent : ${u} ${r.status()}`); } assert.deepEqual(p.erreurs, [], 'erreurs de console'); await c.close(); };
   p.sansDebord = async (ou) => { const [a, b] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]); assert.ok(a <= b, `${ou} déborde : ${a} > ${b}`); };
   return p;
 }
