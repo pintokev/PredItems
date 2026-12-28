@@ -12,6 +12,9 @@ import { chemin, lire } from '../scripts/commun.mjs';
 
 const EN_LIGNE = process.env.SITE;
 const jeu = lire(chemin('data/jeu.json')), textes = lire(chemin('data/textes.json')), syn = lire(chemin('data/synergies.json'));
+// Ce que l'app doit afficher pour un item ou une compétence, tiré des données et non de l'app.
+const net = (t) => t.replace(/[\u00a0\u202f]/g, ' '), brut = (t) => net(t).replace(/\[\[(\w+)\]\]/g, (_, id) => textes[id].fr);
+const effetItem = (id) => (parId.get(id).effets.some((e) => e.texte) ? (textes[id].effet || []) : []).map(brut), effetComp = (h, c) => syn[h].effets[c].t.map(brut);
 const fr = (id) => textes[id].fr, parId = new Map(jeu.items.map((i) => [i.id, i]));
 let nav, local, URL_SITE;
 before(async () => { nav = await chromium.launch({ channel: 'chrome' }); if (!EN_LIGNE) local = await servir(chemin('site')); URL_SITE = EN_LIGNE || local.url; console.log('Site testé :', URL_SITE); });
@@ -70,7 +73,8 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
         const { icone } = await reponseJuste(p); if (await p.locator('.revient').count()) { revenus++; assert.ok(rates.has(icone)); }
         await p.locator('#choix button').first().click(); if ((await p.locator('#mot').textContent()) === 'Raté') rates.add(icone); await p.click('#suivant');
       }
-      assert.match(await p.locator('#score').textContent(), new RegExp(`sur ${l}$`)); if (rates.size > 2) assert.ok(revenus > 0, 'aucun item raté revenu'); await p.getByRole('button', { name: 'Réglages' }).click();
+      assert.match(await p.locator('#score').textContent(), new RegExp(`sur ${l}$`)); if (rates.size > 2) assert.ok(revenus > 0, 'aucun item raté revenu');
+      for (const [id, t] of await p.locator('[data-rate]').evaluateAll((x) => x.map((e) => [e.dataset.rate, e.textContent]))) for (const e of effetItem(id)) assert.ok(net(t).includes(e), `bilan : effet de ${id} absent`); assert.ok(await p.locator('[data-rate]').count() >= rates.size); await p.getByRole('button', { name: 'Réglages' }).click();
     }
     await p.getByRole('radio', { name: 'Sans fin' }).click(); await p.click('#commencer');
     for (let k = 1; k <= 26; k++) { assert.equal(await p.locator('#compteur').textContent(), `Question ${k}`); await p.locator('#choix button').nth(k % 4).click(); await p.click('#suivant'); }
@@ -90,7 +94,7 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
   });
 
   test('quiz : fiche complète affichée dès la réponse, et retour d’une autre page sans perdre ni compter deux fois la question', async () => {
-    const p = await ouvrir(taille), net = (t) => t.replace(/[\u00a0\u202f]/g, ' ');
+    const p = await ouvrir(taille);
     const attendu = (ids, vu) => ids.some((id) => (textes[id].effet || []).map((e) => net(e).replace(/\[\[(\w+)\]\]/g, (_, x) => fr(x))).join('') === net(vu));
     for (const mode of ['Cartes à retourner', 'Choix multiples']) {
       await p.aller('quiz'); await p.getByRole('radio', { name: mode }).click(); await p.getByRole('radio', { name: 'Finis seulement' }).click(); await p.click('#commencer');
@@ -101,10 +105,10 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
         assert.equal(await p.locator('#fiche-quiz').count(), 0, 'la fiche ne doit pas dévoiler la réponse');
         if (mode === 'Choix multiples') await p.locator('#choix button').first().click(); else await p.click('#retourner');
         // Sans aucun autre geste, tout le contenu de la fiche de l'onglet Items doit être là.
-        const f = p.locator('#fiche-quiz'), txt = net(await f.textContent()), brut = (x) => net(x).replace(/\[\[(\w+)\]\]/g, (_, y) => fr(y));
+        const f = p.locator('#fiche-quiz'), txt = net(await f.textContent());
         assert.ok(await f.isVisible()); for (const t of ['Statistiques', 'Effet complet', 'À qui il sert', "Quand l'acheter", 'Comparer avec un autre item']) assert.equal(txt.split(t).length, 2, `${t} : une fois`);
         assert.ok(ids.some((id) => [textes[id].resume, textes[id].qui, textes[id].quand].every((x) => txt.includes(brut(x)))), `textes absents pour ${ids}`);
-        if (await f.locator('.effet').count() && ids.some((id) => parId.get(id).effets.some((e) => e.texte))) assert.ok(attendu(ids, await f.locator('.effet').textContent()), `effet inattendu pour ${ids}`);
+        if (await f.locator('[data-effet]').count() && ids.some((id) => parId.get(id).effets.some((e) => e.texte))) assert.ok(attendu(ids, await f.locator('[data-effet]').textContent()), `effet inattendu pour ${ids}`);
         const nb = await f.locator('.synergie').count(); assert.ok(ids.some((id) => Object.values(syn).filter((x) => x.items.some((s) => s.id === id)).length === nb), `nombre de héros faux pour ${ids}`); await p.sansDebord('fiche du quiz'); ouverts++;
         if (mode === 'Choix multiples') { const [bas, haut] = await p.evaluate(() => [document.querySelector('.verdict-tete').getBoundingClientRect().bottom, document.querySelector('.colle .bouton').getBoundingClientRect().top]); assert.ok(bas <= haut + 1, `verdict caché sous le bouton : ${bas} > ${haut}`); }
         if (k === 3) {
@@ -137,8 +141,20 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
 
   test('toutes les fiches et tous les héros s’affichent, images comprises', async () => {
     const p = await ouvrir(taille);
-    for (const i of jeu.items) { await p.aller(`items/${i.id}`); assert.equal((await p.locator('.fiche h1').textContent()).replace(/\u00a0/g, ' '), fr(i.id)); assert.equal(await p.locator('.fiche .nom-en').first().textContent().then((t) => t.replace(/\u00a0/g, ' ')), i.en); }
-    for (const h of jeu.heros) { await p.aller(`heros/${h.id}`); assert.equal(await p.locator('h1').textContent(), h.nom); assert.equal(await p.locator('[data-synergie]').count(), 10); assert.equal(await p.locator('.competences li').count(), h.competences.length); await p.sansDebord(h.nom); }
+    for (const i of jeu.items) { await p.aller(`items/${i.id}`); assert.equal((await p.locator('.fiche h1').textContent()).replace(/\u00a0/g, ' '), fr(i.id)); assert.equal(await p.locator('.fiche .nom-en').first().textContent().then((t) => t.replace(/\u00a0/g, ' ')), i.en);
+      // Chaque héros qui en profite est cité avec l'effet complet de la compétence concernée.
+      const vus = (await p.locator('#heros-item .synergie').allTextContents()).map(net), voulus = Object.entries(syn).flatMap(([h, s]) => s.items.filter((x) => x.id === i.id).map((x) => [h, x.comp]));
+      assert.equal(vus.length, voulus.length, i.id); for (const [h, c] of voulus) assert.ok(vus.some((t) => effetComp(h, c).every((e) => t.includes(e))), `${i.id} : détail de ${h}/${c} absent`); }
+    for (const h of jeu.heros) { await p.aller(`heros/${h.id}`); assert.equal(await p.locator('h1').textContent(), h.nom); assert.equal(await p.locator('[data-synergie]').count(), 10); await p.sansDebord(h.nom);
+      const vues = await p.locator('[data-competence]').evaluateAll((l) => l.map((e) => [e.dataset.competence, e.textContent])); assert.deepEqual(vues.map((v) => v[0]), h.competences.map((c) => c.id));
+      for (const [k, brutVu] of vues) {
+        const vu = net(brutVu), c = h.competences.find((x) => x.id === k); for (const e of [syn[h.id].competences[k], ...effetComp(h.id, k)]) assert.ok(vu.includes(brut(e)), `${h.id}/${k} : « ${e} » absent`);
+        // Recharge et coût : première et dernière valeur du jeu.
+        if (c.touche !== 'PASSIVE') for (const l of [c.delai, c.cout]) if (l.some((v) => v > 0)) for (const v of [l[0], l.at(-1)]) assert.ok(vu.includes(String(v).replace('.', ',')), `${h.id}/${k} : ${v} absent`);
+      }
+      for (const s of syn[h.id].items) { const vu = net(await p.locator(`[data-synergie="${s.id}"]`).textContent()); for (const e of effetItem(s.id)) assert.ok(vu.includes(e), `${h.id} : effet de ${s.id} absent`); }
+      // 6 lignes pour tous, 2 de plus avec du mana, 1 de plus si la cadence de tir varie (Eden et Legion la convertissent).
+      const fixe = h.competences.some((c) => /converts? 1% (bonus )?attack speed/i.test(c.texte)); assert.equal(await p.locator('#stats-heros tbody tr').count(), 6 + (h.base.MANA?.[0] ? 2 : 0) + (fixe ? 0 : 1), h.nom); }
     const ko = await p.evaluate(async (l) => { const r = []; await Promise.all(l.map((u) => new Promise((ok) => { const m = new Image(); m.onload = () => { if (!m.naturalWidth) r.push(u); ok(); }; m.onerror = () => { r.push(u); ok(); }; m.src = u; }))); return r; }, [...new Set([...jeu.items.map((i) => `img/items/${i.icone}.webp`), ...jeu.heros.flatMap((h) => [`img/heros/${h.icone}.webp`, ...h.competences.map((c) => `img/competences/${c.icone}.webp`)])])]);
     assert.deepEqual(ko, []); await p.finir();
   });
@@ -147,7 +163,7 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     const p = await ouvrir(taille); await p.aller('items/Mutilator'); await p.getByRole('link', { name: 'Comparer avec un autre item' }).click(); await p.getByRole('button', { name: 'Choisir un item' }).click();
     await p.locator('dialog input').fill('infernum'); await p.locator('dialog [data-item=Infernum]').click(); await p.waitForSelector('#comparaison');
     const t = (await p.locator('#comparaison').textContent()).replace(/[\u00a0\u202f]/g, ' '); assert.ok(t.includes('3 150') && t.includes('3 000') && t.includes('Omnivampirisme')); assert.match(p.url(), /comparer\/Mutilator\/Infernum$/);
-    await p.aller('nouveautes'); const n = lire(chemin('data/nouveautes.json')); assert.equal(await p.locator('#ajoutes a').count(), n.ajoutes.length); assert.equal(await p.locator('#modifies .synergie').count(), n.modifies.length); await p.sansDebord('nouveautés');
+    await p.aller('nouveautes'); const n = lire(chemin('data/nouveautes.json')); assert.equal(await p.locator('#ajoutes .synergie').count(), n.ajoutes.length); const nouv = net(await p.locator('#ajoutes').textContent()); for (const id of n.ajoutes) for (const e of effetItem(id)) assert.ok(nouv.includes(e), `nouveauté ${id}`); assert.equal(await p.locator('#modifies .synergie').count(), n.modifies.length); const modif = net(await p.locator('#modifies').textContent()); for (const m of n.modifies) for (const e of effetItem(m.id)) assert.ok(modif.includes(e), `modifié ${m.id}`); await p.sansDebord('nouveautés');
     await p.aller('lexique'); assert.ok(await p.locator('.lexique dt').count() >= 50); await p.locator('input[type=search]').fill('haste'); assert.match(await p.locator('.lexique').textContent(), /Accélération/);
     for (const r of ['plus', 'a-propos', 'admin', 'builds', 'heros']) { await p.aller(r); await p.sansDebord(r); } await p.finir();
   });
@@ -156,8 +172,10 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     const p = await ouvrir(taille); await p.aller('heros'); await p.getByRole('button', { name: 'Jungle', exact: true }).click(); assert.equal(await p.locator('[data-heros]').count(), jeu.heros.filter((h) => h.roles.includes('JUNGLE')).length);
     await p.getByRole('button', { name: 'Tous', exact: true }).click(); await p.locator('input[type=search]').fill('grux'); await p.locator('[data-heros=Grux]').click(); await p.getByRole('link', { name: /Créer un build/ }).click(); await p.waitForSelector('#suggestions');
     // Suggestions expliquées, qui changent avec ce qui est déjà choisi.
-    const s1 = await p.locator('[data-suggestion]').evaluateAll((l) => l.map((e) => e.dataset.suggestion)); assert.equal(s1.length, 5); for (const x of await p.locator('[data-suggestion] p:not(.haut):not(.comp)').allTextContents()) assert.ok(x.length > 20);
+    const s1 = await p.locator('[data-suggestion]').evaluateAll((l) => l.map((e) => e.dataset.suggestion)); assert.equal(s1.length, 5); for (const x of await p.locator('[data-suggestion] p:not(.haut):not(.comp):not(.chiffres)').allTextContents()) assert.ok(x.length > 20);
+    for (const id of s1) { const t = net(await p.locator(`[data-suggestion=${id}]`).textContent()); for (const e of effetItem(id)) assert.ok(t.includes(e), `suggestion ${id} sans son effet`); } assert.equal(await p.locator('#competences-build [data-competence]').count(), 6);
     await p.locator(`[data-suggestion=${s1[0]}] button`).click(); const s2 = await p.locator('[data-suggestion]').evaluateAll((l) => l.map((e) => e.dataset.suggestion)); assert.ok(!s2.includes(s1[0]));
+    await p.locator('.emplacement[data-place="0"]').click(); const menu = net(await p.locator('dialog').textContent()); for (const e of [...effetItem(s1[0]), brut(textes[s1[0]].quand)]) assert.ok(menu.includes(e), 'fiche absente du menu'); await p.locator('dialog').getByRole('button', { name: 'Fermer' }).click(); await p.waitForFunction(() => !document.querySelector('dialog'));
     // Ajout manuel, dont un item sans intérêt pour Grux et deux anti-soins : alertes.
     const ajouter = async (q, id) => { await p.locator('.emplacement:not(.blason)', { hasText: '+' }).first().click(); await p.locator('dialog input').fill(q); await p.locator(`dialog [data-item=${id}]`).last().click(); await p.waitForTimeout(80); };
     await ajouter('lame souillée', 'TaintedBlade'); await ajouter('garde souillée', 'TaintedGuard'); assert.ok(await p.locator('#alertes [data-genre=doublon]').count() >= 1);

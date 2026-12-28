@@ -4,6 +4,7 @@ import { existsSync, statSync } from 'node:fs';
 import { chemin, lire } from './commun.mjs';
 import { fusionner } from '../js/fusion.js';
 import { STATS, UTILITES, PROFILS } from '../js/termes.js';
+import { comparerNombres } from './nombres.mjs';
 
 const robot = process.argv.includes('--robot'), erreurs = [], avertis = [];
 const erreur = (t) => erreurs.push(t), manque = (t) => (robot ? avertis : erreurs).push(t);
@@ -32,7 +33,10 @@ const phrases = new Map(); let total = 0;
 for (const h of D.heros.values()) {
   image('heros', h.icone, h.nom);
   if (vide(h.resume)) manque(`${h.nom} : résumé absent`);
-  for (const c of h.competences) { image('competences', c.icone, `${h.nom}, ${c.en}`); if (vide(h.texteComp[c.id])) manque(`${h.nom}, ${c.en} : description française absente`); }
+  for (const c of h.competences) { image('competences', c.icone, `${h.nom}, ${c.en}`); if (vide(h.texteComp[c.id])) manque(`${h.nom}, ${c.en} : description française absente`);
+    if (!c.effet.length || c.effet.some(vide)) manque(`${h.nom}, ${c.en} : effet complet absent`);
+    // Tant que la compétence n'a pas changé, chaque chiffre du texte français doit être celui du jeu, et aucun ne doit manquer.
+    else if (!c.aRevoir) for (const p of comparerNombres(c.texte, c.effet.join(' '))) erreur(`${h.nom}, ${c.en} : chiffre ${p}`); }
   // Les synergies sont contrôlées avant fusion : une synergie retirée par l'admin ne doit pas faire échouer le site.
   const l = synergies[h.id]?.items || [];
   if (l.length !== 10) manque(`${h.nom} : ${l.length} synergies au lieu de 10`);
@@ -51,8 +55,8 @@ for (const h of D.heros.values()) {
     for (const p of s.pourquoi.split(/(?<=[.!?])\s+/)) { const k = p.toLowerCase().replaceAll(h.nom.toLowerCase(), '').replace(/\[\[\w+\]\]/g, '').replace(/[^\p{L}\d]+/gu, ' ').trim(); if (k.split(' ').length < 6) continue; if (phrases.has(k)) erreur(`${qui} : phrase déjà utilisée pour ${phrases.get(k)} : « ${p} »`); else phrases.set(k, qui); }
   }
 }
-const revoir = [...D.items.values()].filter((i) => i.aRevoir).length;
-console.log(`Version ${D.version} : ${D.items.size} items, ${D.heros.size} héros, ${total} synergies, ${D.lexique.length} mots de lexique, ${revoir} textes à revoir.`);
+const revoir = [...D.items.values(), ...[...D.heros.values()].flatMap((h) => h.competences)].filter((i) => i.aRevoir).length;
+console.log(`Version ${D.version} : ${D.items.size} items, ${D.heros.size} héros, ${[...D.heros.values()].reduce((a, h) => a + h.competences.length, 0)} compétences, ${total} synergies, ${D.lexique.length} mots de lexique, ${revoir} textes à revoir.`);
 if (avertis.length) console.log(`${avertis.length} avertissements, dont :\n  ${avertis.slice(0, 12).join('\n  ')}`);
 if (erreurs.length) { console.log(`${erreurs.length} ERREURS :\n  ${erreurs.slice(0, 40).join('\n  ')}`); process.exit(1); }
 console.log('CONTRÔLE RÉUSSI : aucune erreur.');

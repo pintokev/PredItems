@@ -1,6 +1,7 @@
 // Assemble les textes rédigés (dossier textes/) en fichiers lus par l'app.
 import { readFileSync, readdirSync } from 'node:fs';
-import { chemin, lire, ecrire, empreinte } from './commun.mjs';
+import { chemin, lire, ecrire } from './commun.mjs';
+import { lireCompetences } from './nombres.mjs';
 
 const lignes = (f) => readFileSync(chemin('textes', f), 'utf8').split('\n').map((l) => l.trimEnd()).filter((l) => l && !l.startsWith('//'));
 const PROFILS = { A: 'ASSASSIN', C: 'COMBATTANT', M: 'MAGE', T: 'TIREUR', S: 'SUPPORT', K: 'TANK' };
@@ -60,6 +61,20 @@ export function compiler({ refaireEmpreintes = [] } = {}) {
         const it = parId.get(id); if (!it) erreurs.push(`${h.id} : item inconnu ${id}`);
         h.items.push({ id, note: Number(note), comp, avec: liste(avec), pourquoi: p.join('|'), emp: it?.empItem });
       } else erreurs.push(`${f} : ligne inattendue ${l}`);
+    }
+  }
+  // Effets complets des compétences : chacun garde l'empreinte du texte officiel qu'il traduit.
+  for (const f of readdirSync(chemin('textes')).filter((f) => /^competences-\d+\.txt$/.test(f)).sort()) {
+    const { H, erreurs: e } = lireCompetences(readFileSync(chemin('textes', f), 'utf8')); erreurs.push(...e.map((x) => `${f} : ${x}`));
+    for (const [id, l] of Object.entries(H)) {
+      if (!synergies[id]) { erreurs.push(`${f} : héros inconnu ${id}`); continue; }
+      if (synergies[id].effets) erreurs.push(`${f} : ${id} en double`);
+      const ef = synergies[id].effets = {}, relu = tout || refaireEmpreintes.includes(id);
+      for (const [k, t] of Object.entries(l)) {
+        const c = herosParId.get(id)?.competences.find((x) => x.id === k), v = anciennesSyn[id]?.effets?.[k];
+        if (!c) erreurs.push(`${id} : compétence inconnue ${k}`);
+        ef[k] = { t, emp: !relu && v && JSON.stringify(v.t) === JSON.stringify(t) ? v.emp : c?.emp };
+      }
     }
   }
   for (const [id, s] of Object.entries(synergies)) {

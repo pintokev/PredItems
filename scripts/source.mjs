@@ -93,6 +93,7 @@ export function formerHeros(h) {
     id: a.name, en: a.displayName, touche: a.key, type: a.type, icone: a.icon, delai: a.cooldown || [], cout: a.cost || [],
     texte: nettoyer(a.menuDescription), detail: nettoyer(a.gameDescription),
   }));
+  for (const c of comp) c.emp = empreinte([c.texte, c.detail]);
   return {
     id: d.name, slug: h.slug, nom: d.displayName, icone: d.icon, classes: d.classes, roles: d.roles,
     base: {

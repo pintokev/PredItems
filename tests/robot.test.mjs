@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { chemin, lire } from '../scripts/commun.mjs';
 import { telecharger, telechargerVersion } from '../scripts/source.mjs';
 import { mettreAJour } from '../scripts/maj.mjs';
+import { comparerNombres } from '../scripts/nombres.mjs';
 import { fusionner } from '../js/fusion.js';
 
 const FICHIERS = ['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes'];
@@ -51,6 +52,7 @@ test('patch simulé : chiffres à jour, textes « à revoir », corrections de l
   p.versions.push({ id: '99999', name: '1.20', releaseDate: '2027-01-20T00:00:00.000Z', patchType: 'MAJOR', patchNotesUrl: null });
   it('SkySplitter').totalPrice = 3333; it('SkySplitter').stats.find((s) => s.stat === 'PHYSICAL_POWER').value = 41; // chiffres seulement
   it('Rebirth').effects[0].text = 'You come back as a chicken.'; // effet réécrit
+  hero('Serath').abilities[1].cooldown = [77, 66, 55, 44, 33]; // recharge seulement
   hero('Kwang').abilities[1].gameDescription += ' Now also heals.'; hero('Kwang').abilities[1].menuDescription += ' Now also heals.';
   p.items.push({ slug: 'nouvel-item', data: { ...structuredClone(it('SkySplitter')), name: 'NouvelItem', displayName: 'Brand New Item', buildsInto: [], blocks: [], blockedBy: [] } });
   p.items = p.items.filter((i) => i.data?.name !== 'WorldBreaker');
@@ -67,6 +69,9 @@ test('patch simulé : chiffres à jour, textes « à revoir », corrections de l
   const syn = (D, h, i) => D.heros.get(h).items.find((s) => s.id === i);
   assert.equal(syn(B, 'Serath', 'SkySplitter').aRevoir, true); assert.equal(syn(B, 'Serath', 'Spectra').aRevoir, false);
   assert.ok(B.heros.get('Kwang').items.every((s) => s.aRevoir)); assert.ok(!A.heros.get('Kwang').items.some((s) => s.aRevoir));
+  // Compétences : seule celle qui a changé est « à revoir » ; une recharge se met à jour toute seule.
+  assert.deepEqual(B.heros.get('Kwang').competences.map((c) => c.aRevoir), hero('Kwang').abilities.map((_, k) => k === 1)); assert.ok([...A.heros.values()].every((h) => h.competences.every((c) => !c.aRevoir && c.effet.length)));
+  const chute = B.heros.get('Serath').competences[1]; assert.deepEqual(chute.delai, [77, 66, 55, 44, 33]); assert.equal(chute.aRevoir, false);
   // Admin : nom et synergie corrigés toujours en place, et jamais « à revoir ».
   assert.equal(B.items.get('SkySplitter').fr, 'Fendeur de cieux');
   assert.equal(syn(B, 'Grux', 'SkySplitter').pourquoi, 'Correction écrite par l’admin.'); assert.equal(syn(B, 'Grux', 'SkySplitter').aRevoir, false);
@@ -77,6 +82,13 @@ test('patch simulé : chiffres à jour, textes « à revoir », corrections de l
   assert.deepEqual([B.nouveautes.de, B.nouveautes.a], [vrai.versions.filter((v) => v.name && v.releaseDate).sort((a, b) => a.releaseDate.localeCompare(b.releaseDate)).at(-1).name, '1.20']);
   assert.deepEqual(B.nouveautes.ajoutes, ['NouvelItem']); assert.deepEqual(B.nouveautes.retires.map((r) => r.id), ['WorldBreaker']);
   const m = B.nouveautes.modifies.find((x) => x.id === 'SkySplitter'); assert.deepEqual([m.avant.prix, m.apres.prix], [A.items.get('SkySplitter').total, 3333]);
+});
+
+test('contrôle des chiffres : un chiffre faux, oublié ou inventé dans une compétence est repéré', () => {
+  const en = 'Deals 60/85/110 (+7.5% puissance physique) damage over 1.5s. Level: 10/20/30/40/50/60/70/80.';
+  assert.deepEqual(comparerNombres(en, 'Inflige 60/85/110 (+7,5 %) en 1,5 s, de 10 à 80 selon ton niveau.'), []);
+  assert.deepEqual(comparerNombres(en, 'Inflige 60/85/100 (+7,5 %) en 1,5 s, de 10 à 80.'), ['manque 60/85/110', 'en trop 60/85/100']);
+  assert.deepEqual(comparerNombres(en, 'Inflige 60/85/110 en 1,5 s, de 10 à 80, 3 fois.'), ['manque 7.5', 'en trop 3']);
 });
 
 test('le contrôle en mode robot accepte les données actuelles', () => {

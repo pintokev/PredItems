@@ -1,9 +1,10 @@
 import { app, rangement } from '../etat.js';
-import { h, imgItem, imgHeros, imgComp, riche, feuille, puces, remplir } from '../dom.js';
+import { h, imgItem, imgHeros, riche, feuille, puces, remplir } from '../dom.js';
 import { filtrer, FILTRES_VIDES, PRIX } from '../fusion.js';
 import { STATS, ORDRE_STATS, PROFILS, RARETES, GENRES, UTILITES, NOTES, nombre, valeurStat, statsTriees, enumerer, ligneStats } from '../termes.js';
 import { statsListe } from './quiz.js';
 import { boutonNom } from './admin.js';
+import { detailItem, effetComp, nomComp } from './detail.js';
 
 let F = { ...FILTRES_VIDES };
 export const large = matchMedia('(min-width: 62rem)');
@@ -96,7 +97,7 @@ export function corpsFiche(i, { nom, premier } = {}) {
     i.aRevoir && h('p.revoir', `À revoir : cet item a changé au patch ${D.version}. Les chiffres sont à jour, mais le texte français décrit encore l'ancien effet. Le texte original du jeu est plus bas.`),
     nom,
     h('div.section', h('h2', 'Statistiques'), Object.keys(i.stats).length ? statsListe(i) : h('p.discret', 'Aucune.')),
-    i.effet.length > 0 && h('div.section', h('h2', 'Effet complet'), h('ul.effet', i.effet.map((e) => h('li', riche(e, { chiffres: true }))))),
+    i.effet.length > 0 && h('div.section', h('h2', 'Effet complet'), h('ul.effet', { 'data-effet': i.id }, i.effet.map((e) => h('li', riche(e, { chiffres: true }))))),
     h('div.duo', Object.keys(avis).filter((k) => k !== premier).map(bloc)),
     i.bloque.filter((b) => D.items.has(b)).length > 0 && i.genre !== 'blason' && h('p.section.discret', 'Impossible à avoir en même temps que ', enumererLiens(i.bloque.filter((b) => D.items.has(b)))),
     i.heros.length > 0 && h('div.section', h('h2', 'Héros qui en profitent'), h('div', { id: 'heros-item' }, i.heros.map((x) => ligneHeros(x)))),
@@ -109,7 +110,7 @@ const enumererLiens = (ids) => ids.map((b, k) => [k ? (k === ids.length - 1 ? ' 
 function ligneHeros(x) {
   const c = x.heros.competences.find((k) => k.id === x.comp);
   return h('div.synergie', h('a', { href: `#/heros/${x.heros.id}`, tabindex: '-1', 'aria-hidden': 'true' }, (() => { const m = imgHeros(x.heros, 54); m.classList.add('portrait'); return m; })()),
-    h('div', h('p.haut', h('a.nom', { href: `#/heros/${x.heros.id}` }, x.heros.nom), h(`span.note.note-${x.note}`, NOTES[x.note])), c && h('p.comp', imgComp(c), c.en), h('p', riche(x.pourquoi))));
+    h('div', h('p.haut', h('a.nom', { href: `#/heros/${x.heros.id}` }, x.heros.nom), h(`span.note.note-${x.note}`, NOTES[x.note])), c && nomComp(c), h('p', riche(x.pourquoi)), c && h('div.detail', effetComp(x.heros, c))));
 }
 
 // Fenêtre de choix d'un item, partagée par la comparaison et les builds.
@@ -139,7 +140,8 @@ export function vueComparer(vue, [a, b]) {
     A && B && [h('table.tableau', { id: 'comparaison' }, h('tbody', h('tr', h('td', h('span.prix', A.total ? nombre(A.total) : 'gratuit')), h('th', { scope: 'row' }, 'Prix en or'), h('td', h('span.prix', B.total ? nombre(B.total) : 'gratuit'))),
       lignes.map((s) => h('tr', cell(s, A, B), h('th', { scope: 'row' }, STATS[s].nom), cell(s, B, A))))),
     [["Ce qu'il fait", 'resume'], ["Quand l'acheter", 'quand'], ['À qui il sert', 'qui']].map(([t, k]) => h('div.section', h('h2', t), h('div.versus', h('p', riche(A[k])), h('p', riche(B[k]))))),
-    h('div.section', h('h2', 'Effet complet'), h('div.versus', [A, B].map((i) => h('ul.effet', { vars: { '--teinte': i.teinte } }, i.effet.map((e) => h('li', riche(e, { chiffres: true })))))))]));
+    h('div.section', h('h2', 'Effet complet'), h('div.versus', [A, B].map((i) => h('ul.effet', { vars: { '--teinte': i.teinte } }, i.effet.map((e) => h('li', riche(e, { chiffres: true }))))))),
+    h('div.section', h('h2', 'Héros qui en profitent'), h('div.versus', [A, B].map((i) => h('div', i.heros.length ? i.heros.map((x) => h('p', h('a', { href: `#/heros/${x.heros.id}` }, x.heros.nom), ' ', h(`span.note.note-${x.note}`, NOTES[x.note]))) : h('p.discret', 'Aucun héros en particulier.')))))]));
 }
 
 // ---------- Nouveautés ----------
@@ -157,9 +159,10 @@ export function vueNouveautes(vue) {
     .sort((a, b) => ('fini blason composant conso'.indexOf(a.i.genre) - 'fini blason composant conso'.indexOf(b.i.genre)) || a.i.fr.localeCompare(b.i.fr, 'fr'));
   vue.replaceChildren(h('div', h('h1', 'Nouveautés du patch'), h('p.discret', `Version ${N.a}, comparée à la ${N.de}. ${N.ajoutes.length} item${N.ajoutes.length > 1 ? 's' : ''} ajouté${N.ajoutes.length > 1 ? 's' : ''}, ${modif.length} modifiés.`),
     D.notes && h('p', h('a', { href: D.notes, target: '_blank', rel: 'noopener noreferrer' }, 'Notes de patch officielles, en anglais')),
-    N.ajoutes.length > 0 && h('div.section', h('h2', 'Nouveaux items'), h('div', { id: 'ajoutes' }, N.ajoutes.filter((x) => D.items.has(x)).map((x) => { const i = D.items.get(x); return h('a.ligne-item', { href: `#/items/${x}` }, imgItem(i, 52), h('span', h('span.nom', i.fr), h('br'), h('span.sous', riche(i.resume, { termes: false, liens: false })))); }))),
+    N.ajoutes.length > 0 && h('div.section', h('h2', 'Nouveaux items'), h('div', { id: 'ajoutes' }, N.ajoutes.filter((x) => D.items.has(x)).map((x) => { const i = D.items.get(x); return h('div.synergie', h('a', { href: `#/items/${x}`, tabindex: '-1', 'aria-hidden': 'true' }, imgItem(i, 54)), h('div', h('a.nom', { href: `#/items/${x}` }, i.fr), h('p', riche(i.resume, { termes: false })), detailItem(i))); }))),
     N.retires.length > 0 && h('div.section', h('h2', 'Items retirés'), h('p', enumerer(N.retires.map((r) => r.en)))),
     h('div.section', h('h2', 'Items modifiés'), h('div', { id: 'modifies' }, modif.map(({ m, i, d, e }) => h('div.synergie', h('a', { href: `#/items/${i.id}`, tabindex: '-1', 'aria-hidden': 'true' }, imgItem(i, 54)),
       h('div', h('a.nom', { href: `#/items/${i.id}` }, i.fr), h('ul.change', d.map(([n, x, y, mieux]) => h('li', `${n} : ${x}, devient `, h(`b.${mieux ? 'plus' : 'moins'}`, y))), e && h('li', h('b', 'Effet modifié. '), riche(i.resume, { termes: false }))),
+        detailItem(i),
         e && h('details', h('summary', 'Avant et après, en anglais'), h('div', h('p', h('b', 'Avant : '), enTexte(m.avant.effets)), h('p', h('b', 'Après : '), enTexte(m.apres.effets)))))))))));
 }

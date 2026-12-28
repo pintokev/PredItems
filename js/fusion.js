@@ -46,7 +46,8 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
       ...x, note: Math.min(3, Math.max(1, Number(x.note) || 1)), avec: (x.avec || []).filter((a) => items.has(a)),
       aRevoir: !x.corrige && ((x.emp && x.emp !== items.get(x.id).empItem) || (s.emp && s.emp !== h.emp)),
     })).sort((a, b) => b.note - a.note);
-    const H = { ...h, resume: s.resume || '', texteComp: s.competences || {}, items: liste, aRevoir: !!(s.emp && s.emp !== h.emp), cherche: sansAccent(`${h.nom} ${h.id}`) };
+    const competences = h.competences.map((k) => { const e = s.effets?.[k.id]; return { ...k, effet: e?.t || [], aRevoir: !!(e && e.emp !== k.emp) }; });
+    const H = { ...h, competences, resume: s.resume || '', texteComp: s.competences || {}, items: liste, aRevoir: !!(s.emp && s.emp !== h.emp), cherche: sansAccent(`${h.nom} ${h.id}`) };
     heros.set(h.id, H);
     for (const x of liste) items.get(x.id).heros.push({ heros: H, ...x });
   }

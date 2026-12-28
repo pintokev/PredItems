@@ -1,8 +1,9 @@
 import { app, rangement } from '../etat.js';
-import { h, imgItem, imgHeros, imgComp, riche, feuille, annoncer } from '../dom.js';
+import { h, imgItem, imgHeros, riche, feuille, annoncer } from '../dom.js';
 import { totaux, suggerer, alertes, autresHeros, ordreConseille, incompatibles, versLien, depuisLien, compatibilite, EMPLACEMENTS, NIVEAU_MAX } from '../conseils.js';
 import { nombre, NOTES, enumerer, sansAccent } from '../termes.js';
-import { choisirItem } from './items.js';
+import { badges, choisirItem, corpsFiche } from './items.js';
+import { detailItem, listeCompetences, nomComp } from './detail.js';
 import { tuileHeros } from './heros.js';
 
 const lireBuilds = () => rangement.lire('builds', []);
@@ -57,8 +58,10 @@ export function vueBuild(vue, p) {
   };
   const choixBlason = () => { const l = classerBlasons(D, x()); choisirItem('Choisir un blason', { liste: l, suggestions: l.slice(0, 4), choisir: (i) => { B.blason = i.id; tout(); } }); };
   const menuSlot = (i, place) => {
-    const d = feuille(i.fr, [h('div.scene', { vars: { '--teinte': i.teinte } }, h('p', riche(i.resume)), h('p.discret', { style: null }, x().items.find((s) => s.id === i.id)?.pourquoi ? riche(x().items.find((s) => s.id === i.id).pourquoi) : '')),
-      h('div.section.rang', h('button.bouton', { type: 'button', onclick: () => { d.close(); place === null ? choixBlason() : choix(place); } }, 'Remplacer'), h('button.bouton.nu', { type: 'button', onclick: () => { d.close(); if (place === null) { B.blason = null; tout(); } else enlever(i.id); } }, 'Retirer'), h('a.bouton.nu', { href: `#/items/${i.id}` }, 'Voir la fiche'))]);
+    const s = x().items.find((k) => k.id === i.id);
+    const d = feuille(i.fr, [h('div.fiche-tete', imgItem(i, 122, '', false), h('div', h('p.nom-en', i.en), badges(i))),
+      h('div.rang', h('button.bouton', { type: 'button', onclick: () => { d.close(); place === null ? choixBlason() : choix(place); } }, 'Remplacer'), h('button.bouton.nu', { type: 'button', onclick: () => { d.close(); if (place === null) { B.blason = null; tout(); } else enlever(i.id); } }, 'Retirer'), ),
+      s && h('div.section', h('h3', `Pourquoi sur ${x().nom}`), h('p', riche(s.pourquoi))), h('div.section.fiche', { vars: { '--teinte': i.teinte } }, corpsFiche(i))]);
   };
 
   function tout() {
@@ -71,7 +74,7 @@ export function vueBuild(vue, p) {
     const pleins = L.length >= EMPLACEMENTS, s = pleins ? [] : suggerer(D, x(), L, 5);
     zones.sugg.replaceChildren(h('h2', pleins ? 'Build complet' : L.length ? 'Et ensuite ?' : 'Par quoi commencer'),
       ...(pleins ? [h('p.discret', 'Touche un item pour le remplacer.')] : [h('div', { id: 'suggestions' }, s.map((k) => { const comp = x().competences.find((z) => z.id === k.comp); return h('div.suggestion', { 'data-suggestion': k.item.id }, h('a', { href: `#/items/${k.item.id}`, tabindex: '-1', 'aria-hidden': 'true' }, imgItem(k.item, 54)),
-        h('div', h('p.haut', h('b', k.item.fr), ' ', k.note ? h(`span.note.note-${k.note}`, NOTES[k.note]) : h('span.note.note-1', 'Compatible')), comp && h('p.comp', imgComp(comp), comp.en), h('p', riche(k.raison)), k.avec.length > 0 && h('p.discret', `Va bien avec ${enumerer(k.avec.map((a) => a.fr))}, déjà dans ton build.`)),
+        h('div', h('p.haut', h('b', k.item.fr), ' ', k.note ? h(`span.note.note-${k.note}`, NOTES[k.note]) : h('span.note.note-1', 'Compatible')), comp && nomComp(comp), h('p', riche(k.raison)), detailItem(k.item), k.avec.length > 0 && h('p.discret', `Va bien avec ${enumerer(k.avec.map((a) => a.fr))}, déjà dans ton build.`)),
         h('button.bouton', { type: 'button', 'aria-label': `Ajouter ${k.item.fr}`, onclick: () => mettre(k.item) }, 'Ajouter')); })),
       h('div.rang.section', h('button.bouton.nu', { type: 'button', id: 'remplir', onclick: () => { while (B.items.length < EMPLACEMENTS) { const n = suggerer(D, x(), items(), 1)[0]; if (!n) break; B.items.push(n.item.id); } if (!B.blason) B.blason = classerBlasons(D, x())[0]?.id || null; B.items = ordreConseille(x(), items()).map((i) => i.id); tout(); scrollTo(0, 0); } }, 'Compléter automatiquement'))]));
 
@@ -114,6 +117,6 @@ export function vueBuild(vue, p) {
   vue.replaceChildren(h('div', h('a.retour', { href: '#/builds' }, 'Mes builds'),
     h('div.build-tete', h('button', { type: 'button', 'aria-label': `Changer de héros, actuellement ${x().nom}`, onclick: () => choisirHeros((k) => { location.hash = versLien({ ...B, heros: k.id }); }) }, imgHeros(x(), 72, '', false)), h('div', h('h1', x().nom), nom)),
     zones.slots, zones.alertes, h('div.rang', h('button.bouton.or', { type: 'button', id: 'enregistrer', onclick: sauver }, 'Enregistrer'), h('button.bouton', { type: 'button', id: 'partager', onclick: partager }, 'Partager')),
-    h('div.deux.build', zones.gauche, zones.stats, zones.autres)));
+    h('div.deux.build', zones.gauche, zones.stats, zones.autres), h('section.section', { id: 'competences-build' }, h('h2', `Compétences de ${x().nom}`), listeCompetences(x()))));
   tout();
 }

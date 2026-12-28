@@ -1,8 +1,9 @@
 import { app, rangement } from '../etat.js';
-import { h, imgItem, riche, brut, segments, puces } from '../dom.js';
+import { h, imgItem, riche, segments, puces } from '../dom.js';
 import { creerSeance, progresVide, TYPES } from '../quiz-moteur.js';
 import { valeurStat, STATS, statsTriees } from '../termes.js';
 import { badges, corpsFiche } from './items.js';
+import { detailItem } from './detail.js';
 
 const DEFAUT = { mode: 'choix', types: Object.keys(TYPES), longueur: 10, contenu: 'tout' };
 const CONTENUS = { tout: ['fini', 'blason', 'composant', 'conso'], fini: ['fini', 'blason'], composant: ['composant', 'conso'] };
@@ -100,7 +101,7 @@ function bilan(vue) {
   const s = seance, rates = [...new Set(s.bilan.filter((b) => !b.juste).map((b) => b.id))];
   const refaire = () => { const r = s.reglages; seance = null; demarrer(vue, r, rates); };
   vue.replaceChildren(h('div.quiz', h('h1', 'Bilan'), h('p.score', { id: 'score' }, `${s.justes} sur ${s.posees}`),
-    rates.length ? h('div.section', h('h2', 'À retravailler'), h('ul', rates.map((id) => { const i = app.D.items.get(id); return h('li', h('a.ligne-item', { href: `#/items/${id}` }, imgItem(i, 52), h('span', h('span.nom', i.fr), h('br'), h('span.sous', brut(i.resume))))); })))
+    rates.length ? h('div.section', h('h2', 'À retravailler'), h('ul', rates.map((id) => { const i = app.D.items.get(id); return h('li.synergie', { 'data-rate': id }, h('a', { href: `#/items/${id}`, tabindex: '-1', 'aria-hidden': 'true' }, imgItem(i, 54)), h('div', h('a.nom', { href: `#/items/${id}` }, i.fr), h('p', riche(i.resume)), detailItem(i))); })))
       : h('p.section', 'Aucune erreur. Ces items reviendront plus tard, pour vérifier que tu les retiens.'),
     h('div.section.rang', rates.length > 0 && h('button.bouton', { type: 'button', id: 'refaire', onclick: refaire }, 'Refaire les ratés'), h('button.bouton.or', { type: 'button', id: 'encore', onclick: () => { const r = s.reglages; seance = null; demarrer(vue, r); } }, 'Nouvelle séance'), h('button.bouton.nu', { type: 'button', onclick: () => quitter(vue) }, 'Réglages'))));
   scrollTo(0, 0);
