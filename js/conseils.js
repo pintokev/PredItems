@@ -16,13 +16,15 @@ export function totaux(heros, niveau, items) {
   const v = (l) => l?.[n] ?? 0, x = (k) => s[k] || 0;
   const vitesse = v(b.VA) + x('ATTACK_SPEED');
   const plafond = items.some((i) => i.id === 'CursedRing') ? 4 : 3;
-  const parSeconde = b.TEMPS_ATTAQUE ? vitesse / 100 / b.TEMPS_ATTAQUE : 0;
+  // Eden et Legion tirent en rafale : leur passif change la vitesse d'attaque en une autre stat, sans tirer plus vite.
+  const convertie = heros.competences.some((c) => /converts? 1% (bonus )?attack speed/i.test(c.texte));
+  const parSeconde = b.TEMPS_ATTAQUE && !convertie ? vitesse / 100 / b.TEMPS_ATTAQUE : 0;
   const acc = x('ABILITY_HASTE');
   return {
     PV: v(b.PV) + x('HEALTH'), MANA: b.MANA?.[0] ? v(b.MANA) + x('MANA') : 0,
     ARMURE_P: v(b.ARMURE_P) + x('PHYSICAL_ARMOR'), ARMURE_M: v(b.ARMURE_M) + x('MAGICAL_ARMOR'),
     ATTAQUE: v(b.DEGATS), PHYSIQUE: x('PHYSICAL_POWER'), MAGIQUE: x('MAGICAL_POWER'),
-    VITESSE_ATT: vitesse, PAR_SECONDE: Math.min(plafond, parSeconde), PLAFOND: plafond, DEPASSE: parSeconde > plafond + 0.005,
+    VITESSE_ATT: vitesse, PAR_SECONDE: Math.min(plafond, parSeconde), PLAFOND: plafond, DEPASSE: parSeconde > plafond + 0.005, CONVERTIE: convertie,
     CRITIQUE: Math.min(100, x('CRITICAL_CHANCE')), CRITIQUE_BRUT: x('CRITICAL_CHANCE'),
     PEN_P: x('PHYSICAL_PENETRATION') + x('HYBRID_PENETRATION'), PEN_M: x('MAGICAL_PENETRATION') + x('HYBRID_PENETRATION'),
     ACCELERATION: acc, REDUCTION: (100 * acc) / (100 + acc),
@@ -89,6 +91,7 @@ function raisonAuto(D, h, item) {
 
 export function suggerer(D, h, choisis, n = 6) {
   const tags = new Set(choisis.flatMap((i) => i.tags)), effets = new Set(choisis.flatMap((i) => i.effets.map((e) => e.nom)).filter(Boolean));
+  const critique = sommeItems(choisis).CRITICAL_CHANCE || 0;
   const liste = [];
   for (const i of D.items.values()) {
     if (i.genre !== 'fini' || i.evolue || choisis.some((c) => incompatibles(c, i))) continue;
@@ -104,6 +107,9 @@ export function suggerer(D, h, choisis, n = 6) {
     // Les items qui multiplient (critique, puissance totale) attendent d'avoir quelque chose à multiplier.
     if (tardif(i) && choisis.length < 2) score -= 22;
     if (i.tags.includes('EV') && choisis.length > 2) score -= 12;
+    // Au-delà de 100 % de chance, le coup critique ne sert plus à rien.
+    if (i.stats.CRITICAL_CHANCE && critique + i.stats.CRITICAL_CHANCE > 100) score -= 60;
+    if (i.stats.ATTACK_SPEED && totaux(h, NIVEAU_MAX, [...choisis, i]).DEPASSE) score -= 60;
     if (i.id === 'CursedRing' && choisis.filter((x) => x.tags.includes('IM')).length < 2) score -= 25;
     if (score < 30) continue;
     liste.push({ item: i, score, note: c.conseille?.note || 0, comp: c.conseille?.comp, avec, raison: c.conseille ? c.conseille.pourquoi : raisonAuto(D, h, i), auto: !c.conseille });
@@ -120,7 +126,16 @@ export function alertes(D, h, blason, items) {
   }
   for (const i of tous) {
     const inutiles = Object.keys(i.stats).map((s) => [s, statInutile(D, h, s)]).filter((x) => x[1]);
-    if (inutiles.length) dire('stat', `${i.fr} : ${enumerer(inutiles.map(([s]) => STATS[s].nom.toLowerCase().replace(/^pv/, 'PV')))} en grande partie perdue, car ${[...new Set(inutiles.map((x) => x[1]))].join(', et ')}.`, [i.id]);
+    const nom = (s) => STATS[s].nom.toLowerCase().replace(/^pv/, 'PV'), conseille = h.items.some((x) => x.id === i.id);
+    if (inutiles.length) {
+      const perdu = `${enumerer(inutiles.map(([s]) => nom(s)))} ne ${inutiles.length > 1 ? 'servent' : 'sert'} à rien ici, car ${[...new Set(inutiles.map((x) => x[1]))].join(', et ')}`;
+      if (conseille) dire('info', `${i.fr} : ${perdu}. Son effet reste un bon choix.`, [i.id]);
+      else dire('stat', `${i.fr} : ${perdu}.`, [i.id]);
+    } else if (!conseille) {
+      // Le héros peut s'en servir un peu, mais aucun de ses bons items ne va dans cette direction.
+      const w = profilStats(D, h), [a, b] = ['PHYSICAL_POWER', 'MAGICAL_POWER'], peu = [[a, b], [b, a]].find(([x, y]) => i.stats[x] && !i.stats[y] && (w[x] || 0) < 0.12 && (w[y] || 0) >= 0.4);
+      if (peu) dire('conseil', `${i.fr} : ${h.nom} profite peu de la ${nom(peu[0])}. Ses meilleurs items donnent plutôt de la ${nom(peu[1])}.`, [i.id]);
+    }
   }
   const soin = items.filter((i) => i.tags.includes('AS'));
   if (soin.length > 1) dire('doublon', `${enumerer(soin.map((i) => i.fr))} réduisent tous les soins : cet effet ne s'additionne pas, un seul suffit.`, soin.map((i) => i.id));

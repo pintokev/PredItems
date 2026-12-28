@@ -1,0 +1,209 @@
+// Tests dans un vrai Chrome, en taille téléphone puis PC.
+//   npm run test:navigateur                    sur le dossier site/
+//   SITE=https://… npm run test:navigateur     sur le site en ligne
+import test, { before, after, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { writeFileSync, mkdirSync, rmSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { chromium } from 'playwright';
+import { servir } from './serveur.mjs';
+import { chemin, lire } from '../scripts/commun.mjs';
+
+const EN_LIGNE = process.env.SITE;
+const jeu = lire(chemin('data/jeu.json')), textes = lire(chemin('data/textes.json')), syn = lire(chemin('data/synergies.json'));
+const fr = (id) => textes[id].fr, parId = new Map(jeu.items.map((i) => [i.id, i]));
+let nav, local, URL_SITE;
+before(async () => { nav = await chromium.launch({ channel: 'chrome' }); if (!EN_LIGNE) local = await servir(chemin('site')); URL_SITE = EN_LIGNE || local.url; console.log('Site testé :', URL_SITE); });
+after(async () => { await nav?.close(); await local?.fermer(); });
+
+const TAILLES = { telephone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, pc: { viewport: { width: 1366, height: 860 } } };
+async function ouvrir(taille, options = {}) {
+  const c = await nav.newContext({ ...TAILLES[taille], locale: 'fr-FR', serviceWorkers: options.sw ? 'allow' : 'block', permissions: ['clipboard-read', 'clipboard-write'] });
+  const p = await c.newPage(); p.erreurs = [];
+  p.on('console', (m) => { if (m.type() === 'error') p.erreurs.push(m.text()); }); p.on('pageerror', (e) => p.erreurs.push(`exception : ${e.message}`)); p.on('requestfailed', (r) => { if (!options.panne) p.erreurs.push(`échec : ${r.url()}`); });
+  p.aller = async (route) => { if (p.url().startsWith(URL_SITE)) await p.evaluate((r) => { location.hash = r; }, `#/${route}`); else await p.goto(`${URL_SITE}#/${route}`); await p.waitForSelector('html[data-pret]'); await p.waitForTimeout(60); };
+  p.finir = async () => { assert.deepEqual(p.erreurs, [], 'erreurs de console'); await c.close(); };
+  p.sansDebord = async (ou) => { const [a, b] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]); assert.ok(a <= b, `${ou} déborde : ${a} > ${b}`); };
+  return p;
+}
+const reponseJuste = async (p) => {
+  // Le test connaît la bonne réponse par les données, pas par l'app : il identifie l'item à son image.
+  const icone = (await p.locator('.devine').getAttribute('src')).match(/items\/(.+)\.webp/)[1], enonce = await p.locator('.enonce').textContent(), choix = (await p.locator('#choix button').allTextContents());
+  return { icone, enonce, choix, candidats: jeu.items.filter((i) => i.icone === icone) };
+};
+
+for (const taille of Object.keys(TAILLES)) describe(taille, () => {
+  test('quiz : 4 types de questions en choix multiples, réponses exactes', async () => {
+    const p = await ouvrir(taille); await p.aller('quiz');
+    const noms = { "Son effet": /Que fait cet item/, "À qui il sert": /Quel profil/, "Quand l'acheter": /Dans quelle situation/, 'Son nom et ses stats': /Comment s'appelle|Quelles statistiques/ };
+    for (const [type, motif] of Object.entries(noms)) {
+      await p.aller('plus'); await p.aller('quiz');
+      for (const autre of Object.keys(noms)) { const b = p.getByRole('button', { name: autre, exact: true }); const actif = await b.getAttribute('aria-pressed') === 'true'; if (actif !== (autre === type) && autre === type) await b.click(); }
+      for (const autre of Object.keys(noms)) { const b = p.getByRole('button', { name: autre, exact: true }); if (autre !== type && await b.getAttribute('aria-pressed') === 'true') await b.click(); }
+      await p.getByRole('radio', { name: 'Choix multiples' }).click(); await p.click('#commencer');
+      for (let k = 0; k < 3; k++) {
+        const { enonce, choix, candidats } = await reponseJuste(p); assert.match(enonce, motif); assert.equal(choix.length, 4);
+        await p.locator('#choix button').nth(k).click();
+        const juste = (await p.locator('#choix .juste').textContent()).replace(/\u00a0/g, ' ');
+        const attendus = candidats.flatMap((i) => { const t = textes[i.id]; return [t.resume, t.quand, t.fr, i.en].filter(Boolean).map((x) => x.replace(/\[\[(\w+)\]\]/g, (_, id) => fr(id))); });
+        if (type === 'Son effet' || type === "Quand l'acheter" || /appelle/.test(enonce)) assert.ok(attendus.includes(juste), `${juste} attendu dans ${attendus}`);
+        assert.match(await p.locator('#mot').textContent(), /Bonne réponse|Raté/); assert.ok((await p.locator('.verdict p').count()) >= 3);
+        await p.click('#suivant');
+      }
+      await p.getByRole('button', { name: 'Arrêter' }).click(); await p.getByRole('button', { name: 'Réglages' }).click();
+    }
+    await p.finir();
+  });
+
+  test('quiz : longueurs 10, 20, sans fin ; un item raté revient ; bilan', async () => {
+    const p = await ouvrir(taille); await p.aller('quiz');
+    for (const [nom, l] of [['10', 10], ['20', 20]]) {
+      await p.getByRole('radio', { name: nom, exact: true }).click(); await p.click('#commencer');
+      let revenus = 0; const rates = new Set();
+      for (let k = 1; k <= l; k++) {
+        assert.match(await p.locator('#compteur').textContent(), new RegExp(`Question ${k} sur ${l}`));
+        const { icone } = await reponseJuste(p); if (await p.locator('.revient').count()) { revenus++; assert.ok(rates.has(icone)); }
+        await p.locator('#choix button').first().click(); if ((await p.locator('#mot').textContent()) === 'Raté') rates.add(icone); await p.click('#suivant');
+      }
+      assert.match(await p.locator('#score').textContent(), new RegExp(`sur ${l}$`)); if (rates.size > 2) assert.ok(revenus > 0, 'aucun item raté revenu'); await p.getByRole('button', { name: 'Réglages' }).click();
+    }
+    await p.getByRole('radio', { name: 'Sans fin' }).click(); await p.click('#commencer');
+    for (let k = 1; k <= 26; k++) { assert.equal(await p.locator('#compteur').textContent(), `Question ${k}`); await p.locator('#choix button').nth(k % 4).click(); await p.click('#suivant'); }
+    await p.getByRole('button', { name: 'Arrêter' }).click(); assert.match(await p.locator('#score').textContent(), /sur 26$/);
+    await p.reload(); await p.waitForSelector('#commencer'); assert.match(await p.locator('.quiz-accueil > p').textContent(), /à revoir aujourd'hui/); // progression gardée
+    await p.finir();
+  });
+
+  test('quiz : cartes à retourner', async () => {
+    const p = await ouvrir(taille); await p.aller('quiz'); await p.getByRole('radio', { name: 'Cartes à retourner' }).click(); await p.click('#commencer');
+    for (let k = 0; k < 10; k++) {
+      const icone = (await p.locator('.devine').getAttribute('src')).match(/items\/(.+)\.webp/)[1]; assert.equal(await p.locator('#reponse').count(), 0);
+      await p.click('#retourner'); const nom = await p.locator('#reponse').textContent(); assert.ok(jeu.items.filter((i) => i.icone === icone).map((i) => fr(i.id)).includes(nom.replace(/\u00a0/g, ' ')), nom);
+      await p.click(k % 3 ? '#su' : '#rate');
+    }
+    assert.match(await p.locator('#score').textContent(), /^6 sur 10$/); await p.finir();
+  });
+
+  test('encyclopédie : recherche, filtres cumulés, fiche, retour', async () => {
+    const p = await ouvrir(taille); await p.aller('items'); const ids = () => p.locator('#resultats [data-item]').evaluateAll((l) => l.map((e) => e.dataset.item));
+    assert.equal((await ids()).length, jeu.items.length);
+    for (const [q, id] of [['renaissance', 'Rebirth'], ['rebirth', 'Rebirth'], ['egide', 'AegisOfAgawar'], ['Sky Splitter', 'SkySplitter']]) { await p.fill('#recherche', q); assert.ok((await ids()).includes(id), q); }
+    await p.fill('#recherche', 'zzz'); assert.match(await p.locator('#resultats').textContent(), /Aucun item/); await p.fill('#recherche', '');
+    await p.click('#filtres'); await p.locator('dialog').getByRole('button', { name: 'PV', exact: true }).click(); await p.locator('dialog').getByRole('button', { name: 'Armure physique', exact: true }).click(); await p.locator('dialog').getByRole('button', { name: 'Tank', exact: true }).click(); await p.locator('dialog').getByRole('button', { name: 'Épique', exact: true }).click(); await p.selectOption('#f-heros', 'Steel'); await p.click('#voir'); await p.waitForFunction(() => !document.querySelector('dialog'));
+    const attendu = syn.Steel.items.map((s) => s.id).filter((id) => { const i = parId.get(id); return i.stats.HEALTH && i.stats.PHYSICAL_ARMOR && i.rarete === 'EPIC' && textes[id].pour.includes('TANK'); }).sort();
+    assert.ok(attendu.length); assert.deepEqual((await ids()).sort(), attendu); assert.equal(await p.locator('.actifs button').count(), 5);
+    for (let k = 0; k < 5; k++) await p.locator('.actifs button').first().click(); assert.equal((await ids()).length, jeu.items.length);
+    await p.fill('#recherche', 'brise-ciel'); await p.locator('[data-item=SkySplitter]').click(); await p.waitForTimeout(150);
+    const f = await p.locator('.fiche').textContent(); for (const t of ['Brise-ciel', 'Sky Splitter', '3 100', 'À qui il sert', "Quand l'acheter", 'Effet complet', 'Grux', 'Texte original']) assert.ok(f.replace(/[\u00a0\u202f]/g, ' ').includes(t), t);
+    await p.locator('.fiche .terme').first().click(); assert.ok(await p.locator('dialog .terme-def').isVisible()); await p.keyboard.press('Escape');
+    await p.sansDebord('fiche'); await p.finir();
+  });
+
+  test('toutes les fiches et tous les héros s’affichent, images comprises', async () => {
+    const p = await ouvrir(taille);
+    for (const i of jeu.items) { await p.aller(`items/${i.id}`); assert.equal((await p.locator('.fiche h1').textContent()).replace(/\u00a0/g, ' '), fr(i.id)); assert.equal(await p.locator('.fiche .nom-en').first().textContent().then((t) => t.replace(/\u00a0/g, ' ')), i.en); }
+    for (const h of jeu.heros) { await p.aller(`heros/${h.id}`); assert.equal(await p.locator('h1').textContent(), h.nom); assert.equal(await p.locator('[data-synergie]').count(), 10); assert.equal(await p.locator('.competences li').count(), h.competences.length); await p.sansDebord(h.nom); }
+    const ko = await p.evaluate(async (l) => { const r = []; await Promise.all(l.map((u) => new Promise((ok) => { const m = new Image(); m.onload = () => { if (!m.naturalWidth) r.push(u); ok(); }; m.onerror = () => { r.push(u); ok(); }; m.src = u; }))); return r; }, [...new Set([...jeu.items.map((i) => `img/items/${i.icone}.webp`), ...jeu.heros.flatMap((h) => [`img/heros/${h.icone}.webp`, ...h.competences.map((c) => `img/competences/${c.icone}.webp`)])])]);
+    assert.deepEqual(ko, []); await p.finir();
+  });
+
+  test('comparaison, nouveautés du patch, lexique, menu', async () => {
+    const p = await ouvrir(taille); await p.aller('items/Mutilator'); await p.getByRole('link', { name: 'Comparer avec un autre item' }).click(); await p.getByRole('button', { name: 'Choisir un item' }).click();
+    await p.locator('dialog input').fill('infernum'); await p.locator('dialog [data-item=Infernum]').click(); await p.waitForSelector('#comparaison');
+    const t = (await p.locator('#comparaison').textContent()).replace(/[\u00a0\u202f]/g, ' '); assert.ok(t.includes('3 150') && t.includes('3 000') && t.includes('Omnivampirisme')); assert.match(p.url(), /comparer\/Mutilator\/Infernum$/);
+    await p.aller('nouveautes'); const n = lire(chemin('data/nouveautes.json')); assert.equal(await p.locator('#ajoutes a').count(), n.ajoutes.length); assert.equal(await p.locator('#modifies .synergie').count(), n.modifies.length); await p.sansDebord('nouveautés');
+    await p.aller('lexique'); assert.ok(await p.locator('.lexique dt').count() >= 50); await p.locator('input[type=search]').fill('haste'); assert.match(await p.locator('.lexique').textContent(), /Accélération/);
+    for (const r of ['plus', 'a-propos', 'admin', 'builds', 'heros']) { await p.aller(r); await p.sansDebord(r); } await p.finir();
+  });
+
+  test('héros : recherche, rôle, page ; créateur de build complet', async () => {
+    const p = await ouvrir(taille); await p.aller('heros'); await p.getByRole('button', { name: 'Jungle', exact: true }).click(); assert.equal(await p.locator('[data-heros]').count(), jeu.heros.filter((h) => h.roles.includes('JUNGLE')).length);
+    await p.getByRole('button', { name: 'Tous', exact: true }).click(); await p.locator('input[type=search]').fill('grux'); await p.locator('[data-heros=Grux]').click(); await p.getByRole('link', { name: /Créer un build/ }).click(); await p.waitForSelector('#suggestions');
+    // Suggestions expliquées, qui changent avec ce qui est déjà choisi.
+    const s1 = await p.locator('[data-suggestion]').evaluateAll((l) => l.map((e) => e.dataset.suggestion)); assert.equal(s1.length, 5); for (const x of await p.locator('[data-suggestion] p:not(.haut):not(.comp)').allTextContents()) assert.ok(x.length > 20);
+    await p.locator(`[data-suggestion=${s1[0]}] button`).click(); const s2 = await p.locator('[data-suggestion]').evaluateAll((l) => l.map((e) => e.dataset.suggestion)); assert.ok(!s2.includes(s1[0]));
+    // Ajout manuel, dont un item sans intérêt pour Grux et deux anti-soins : alertes.
+    const ajouter = async (q, id) => { await p.locator('.emplacement:not(.blason)', { hasText: '+' }).first().click(); await p.locator('dialog input').fill(q); await p.locator(`dialog [data-item=${id}]`).last().click(); await p.waitForTimeout(80); };
+    await ajouter('lame souillée', 'TaintedBlade'); await ajouter('garde souillée', 'TaintedGuard'); assert.ok(await p.locator('#alertes [data-genre=doublon]').count() >= 1);
+    await ajouter('élysia', 'Elysia'); assert.match(await p.locator('#alertes').textContent(), /Élysia/);
+    // Un item incompatible ne peut pas être choisi.
+    await ajouter('perforateur', 'ThePerforator'); await p.locator('.emplacement:not(.blason)', { hasText: '+' }).first().click(); await p.locator('dialog input').fill('démolisseur'); assert.equal(await p.locator('dialog [data-item=Demolisher]').last().getAttribute('aria-disabled'), 'true'); await p.locator('dialog').getByRole('button', { name: 'Fermer' }).click(); await p.waitForFunction(() => !document.querySelector('dialog'));
+    // Ordre d'achat, retrait, blason, complétion.
+    const ordre = () => p.locator('#achats b').allTextContents(); const o1 = await ordre(); await p.locator('#achats li').nth(1).getByRole('button', { name: /plus tôt/ }).click(); const o2 = await ordre(); assert.equal(o2[0], o1[1]);
+    for (let k = 0; k < 5; k++) { await p.locator('.emplacement[data-place="0"]').click(); await p.locator('dialog').getByRole('button', { name: 'Retirer' }).click(); await p.waitForTimeout(60); } assert.equal(await p.locator('#achats').count(), 0);
+    await p.locator('.emplacement.blason').click(); await p.locator('dialog [data-item]').first().click(); await p.click('#remplir'); assert.equal(await p.locator('#achats li').count(), 6); assert.equal(await p.locator('#alertes [data-genre=erreur], #alertes [data-genre=doublon], #alertes [data-genre=stat]').count(), 0);
+    // Autres héros, avec le pourquoi.
+    assert.ok(await p.locator('[data-autre]').count() >= 3); assert.match(await p.locator('[data-autre]').first().textContent(), /items/);
+    // Totaux : changent avec le niveau.
+    const pv = () => p.locator('[data-total=PV]').textContent(); const a = await pv(); await p.locator('#niveau').fill('1'); assert.notEqual(await pv(), a);
+    // Sauvegarde, puis partage par lien ouvert sur un autre appareil.
+    await p.fill('#nom-build', 'Mon Grux été'); await p.click('#enregistrer'); const lien = await p.evaluate(() => location.href); await p.aller('builds'); assert.match(await p.locator('[data-build]').textContent(), /Mon Grux été/);
+    await p.reload(); await p.waitForSelector('[data-build]'); assert.equal(await p.locator('[data-build]').count(), 1);
+    if (taille === 'pc') { await p.locator('[data-build] a.nom').click(); await p.click('#partager'); await p.waitForTimeout(100); assert.equal(await p.evaluate(() => navigator.clipboard.readText()), lien); }
+    const q = await ouvrir(taille); await q.goto(lien); await q.waitForSelector('#achats'); assert.equal(await q.locator('#achats li').count(), 6); assert.equal(await q.locator('#nom-build').inputValue(), 'Mon Grux été'); await q.sansDebord('build'); await q.finir();
+    await p.aller('builds'); await p.getByRole('button', { name: 'Supprimer' }).click(); assert.equal(await p.locator('[data-build]').count(), 0); await p.getByRole('button', { name: 'Annuler' }).click(); assert.equal(await p.locator('[data-build]').count(), 1);
+    await p.finir();
+  });
+
+  test('hors connexion : tout fonctionne réseau coupé', async () => {
+    const p = await ouvrir(taille, { sw: true, panne: true }); await p.goto(`${URL_SITE}#/quiz`); await p.waitForSelector('html[data-hors-connexion]', { timeout: 90000 });
+    const recues = []; p.context().on('response', (r) => { if (!r.fromServiceWorker()) recues.push(r.url()); });
+    if (!EN_LIGNE) { local.s.closeAllConnections(); local.s.dossier = '/nulle/part'; } await p.context().setOffline(true);
+    try {
+      await p.reload(); await p.waitForSelector('#commencer'); await p.click('#commencer'); await p.locator('#choix button').first().click(); await p.waitForSelector('#suivant');
+      for (const r of ['items/Rebirth', 'heros/Kwang', 'build/Grux/-/SkySplitter,Rapture', 'comparer/Rebirth/Infernum', 'nouveautes', 'lexique', 'a-propos']) { await p.aller(r); assert.ok((await p.locator('#vue').textContent()).length > 200, r); }
+      await p.goto(URL_SITE); await p.waitForSelector('#commencer');
+      const ko = await p.evaluate(async (l) => (await Promise.all(l.map((u) => fetch(u).then((r) => r.ok && r.blob()).then((b) => (b?.size > 200 ? null : u), () => u)))).filter(Boolean), [...jeu.items.map((i) => `img/items/${i.icone}.webp`), ...jeu.heros.map((h) => `img/heros/${h.icone}.webp`), ...jeu.heros.flatMap((h) => h.competences.map((c) => `img/competences/${c.icone}.webp`)), 'polices/sofia-sans.woff2', 'polices/sofia-sans-etroite.woff2']);
+      assert.deepEqual(ko, []); assert.deepEqual(recues, []); assert.deepEqual(p.erreurs, []);
+    } finally { if (!EN_LIGNE) local.s.dossier = chemin('site'); }
+    await p.context().close();
+  });
+
+  test('admin : rien sans clé, refus d’une fausse clé, enregistrement avec une API GitHub simulée', async () => {
+    const p = await ouvrir(taille, { panne: true }); const appels = []; let sha = 'sha-1', conflit = true, contenu = { noms: { Rapture: 'Déjà là' }, synergies: {} };
+    const BONNE = `github_pat_${'A1b2'.repeat(12)}`, b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64');
+    await p.route('https://api.github.com/**', async (r) => {
+      const q = r.request(), cle = q.headers().authorization, corps = q.postDataJSON?.(); appels.push([q.method(), q.url(), cle, corps]);
+      const rep = (status, json) => r.fulfill({ status, json, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } });
+      if (q.method() === 'OPTIONS') return rep(204, {}); if (cle !== `Bearer ${BONNE}`) return rep(401, { message: 'Bad credentials' });
+      if (q.url().endsWith('/PredItems')) return rep(200, { permissions: { push: true } });
+      if (q.method() === 'GET') return rep(200, { sha, content: b64(contenu).replace(/(.{60})/g, '$1\n') });
+      if (corps.sha !== sha || conflit) { conflit = false; sha = 'sha-2'; contenu.noms.Citadel = 'Ajout simultané'; return rep(409, { message: 'conflict' }); }
+      contenu = JSON.parse(Buffer.from(corps.content, 'base64').toString()); sha = 'sha-3'; return rep(200, {});
+    });
+    // Sans clé : aucun bouton de modification nulle part.
+    for (const r of ['items/Rebirth', 'heros/Grux', 'admin']) { await p.aller(r); assert.equal(await p.locator('#modifier-nom, [data-modifier], #ajouter-synergie').count(), 0, r); }
+    await p.fill('#cle', 'bonjour'); await p.click('#verifier-cle'); assert.match(await p.locator('#erreur-cle').textContent(), /ne ressemble pas/); assert.equal(appels.length, 0);
+    await p.fill('#cle', `github_pat_${'Z9'.repeat(20)}`); await p.click('#verifier-cle'); await p.waitForFunction(() => /refuse cette clé/.test(document.querySelector('#erreur-cle')?.textContent)); await p.aller('items/Rebirth'); assert.equal(await p.locator('#modifier-nom').count(), 0); assert.equal(await p.evaluate(() => localStorage.getItem('preditems.v1.cle')), null);
+    // Même en trichant avec une fausse clé dans le stockage, GitHub refuse et rien ne change.
+    await p.evaluate(() => localStorage.setItem('preditems.v1.cle', '"github_pat_fausse"')); await p.reload(); await p.waitForSelector('#modifier-nom'); await p.click('#modifier-nom'); await p.fill('#nouveau-nom', 'Piraté'); await p.locator('dialog').getByRole('button', { name: 'Enregistrer' }).click(); await p.waitForFunction(() => /refuse cette clé/.test(document.querySelector('dialog')?.textContent)); assert.ok(!appels.some((a) => a[0] === 'PUT')); await p.keyboard.press('Escape'); assert.equal(await p.locator('.fiche h1').textContent(), 'Renaissance');
+    await p.evaluate(() => localStorage.removeItem('preditems.v1.cle')); await p.reload(); await p.waitForSelector('html[data-pret]');
+    // Bonne clé : nom, avec un conflit d'écriture rattrapé sans perdre l'autre changement.
+    await p.aller('admin'); await p.fill('#cle', BONNE); await p.click('#verifier-cle'); await p.waitForSelector('#oublier-cle'); await p.aller('items/Rebirth'); await p.click('#modifier-nom'); await p.fill('#nouveau-nom', 'Résurrection'); await p.locator('dialog').getByRole('button', { name: 'Enregistrer' }).click(); await p.waitForFunction(() => document.querySelector('.fiche h1')?.textContent === 'Résurrection');
+    assert.deepEqual(contenu.noms, { Rapture: 'Déjà là', Citadel: 'Ajout simultané', Rebirth: 'Résurrection' }); assert.ok(contenu.maj);
+    // Synergie modifiée, ajoutée, retirée.
+    await p.aller('heros/Grux'); await p.locator('[data-modifier=SkySplitter]').click(); await p.fill('#syn-pourquoi', 'Mon explication, écrite à la main.'); await p.getByRole('radio', { name: 'Selon la partie' }).click(); await p.locator('dialog').getByRole('button', { name: 'Enregistrer' }).click(); await p.waitForFunction(() => /Mon explication, écrite à la main/.test(document.querySelector('[data-synergie=SkySplitter]')?.textContent)); assert.equal(contenu.synergies.Grux.SkySplitter.note, 1); assert.deepEqual(contenu.synergies.Grux.SkySplitter.avec, syn.Grux.items.find((s) => s.id === 'SkySplitter').avec);
+    await p.click('#ajouter-synergie'); await p.locator('dialog input').fill('carquois'); await p.locator('dialog [data-item=OnixianQuiver]').click(); await p.fill('#syn-pourquoi', 'Un essai que je veux garder ici.'); await p.locator('dialog').getByRole('button', { name: 'Enregistrer' }).click(); await p.waitForSelector('[data-synergie=OnixianQuiver]');
+    await p.locator('[data-modifier=Citadel]').click(); await p.getByRole('button', { name: 'Retirer cette synergie' }).click(); await p.waitForFunction(() => !document.querySelector('[data-synergie=Citadel]')); assert.equal(contenu.synergies.Grux.Citadel, null);
+    // La correction reste visible après rechargement, en attendant la remise en ligne, puis peut être annulée.
+    await p.reload(); await p.waitForSelector('[data-synergie=OnixianQuiver]'); await p.aller('admin'); assert.ok(await p.locator('#corrections .ligne-item').count() >= 4); await p.locator('#corrections .ligne-item', { hasText: 'Résurrection' }).getByRole('button', { name: 'Annuler' }).click(); await p.waitForFunction(() => !/Résurrection/.test(document.querySelector('#corrections')?.textContent)); assert.equal(contenu.noms.Rebirth, undefined);
+    await p.click('#oublier-cle'); await p.aller('heros/Grux'); assert.equal(await p.locator('[data-modifier]').count(), 0); assert.ok(appels.every((a) => a[1].startsWith('https://api.github.com/repos/pintokev/PredItems')));
+    assert.deepEqual(p.erreurs.filter((e) => !/status of (401|409)/.test(e)), []); await p.context().close();
+  });
+});
+
+test('installable sur Android : aucun reproche de Chrome, manifeste et service worker valides', async () => {
+  const d = mkdtempSync(join(tmpdir(), 'preditems-chrome-')), c = await chromium.launchPersistentContext(d, { channel: 'chrome', ...TAILLES.telephone }), p = await c.newPage();
+  await p.goto(`${URL_SITE}#/quiz`); await p.waitForSelector('html[data-hors-connexion]', { timeout: 90000 }); const cdp = await c.newCDPSession(p);
+  const m = await cdp.send('Page.getAppManifest'), e = await cdp.send('Page.getInstallabilityErrors'); assert.deepEqual(m.errors, []); assert.deepEqual(e.installabilityErrors, []);
+  const j = JSON.parse(m.data); assert.equal(j.display, 'standalone'); assert.ok(j.icons.some((i) => i.sizes === '512x512' && i.purpose === 'maskable'));
+  for (const i of j.icons) assert.equal((await p.request.get(new URL(i.src, URL_SITE).href)).status(), 200); await c.close(); rmSync(d, { recursive: true, force: true });
+});
+
+test('totaux affichés : relevés pour le calcul indépendant', async () => {
+  const B = [['Grux', '-', 'SkySplitter,Rapture,Draconum,HereticsBlade,VoidHelm,Citadel', 18], ['Gideon', '-', 'AzureCore,OblivionCrown,Caustica,Combustion,TaintedScepter,Orion', 18], ['Huntress', '-', 'Imperator,Terminus,Demolisher,Vanquisher,Equinox,Viper', 11], ['Steel', '-', 'Transference,Vainglory,Dynamo,RaimentOfRenewal,Elafrost,FluxMatrix', 18], ['Khaimera', '-', 'Ashbringer,OnixianQuiver,Spectra,CursedRing', 7], ['Muriel', '-', 'Everbloom,Windcaller,Timewarp,Devotion,Elysia,CrystalTear', 14], ['Kwang', '-', 'Magnify,WorldBreaker,Oathkeeper,GolemsGift', 1]].map((b) => b);
+  const p = await ouvrir('pc'), sortie = [];
+  for (const [h, c, i, n] of B) { await p.aller(`build/${h}/${c}/${i}`); await p.locator('#niveau').fill(String(n)); sortie.push({ heros: h, items: i.split(','), niveau: n, totaux: await p.locator('[data-total]').evaluateAll((l) => Object.fromEntries(l.map((e) => [e.dataset.total, e.firstChild.textContent]))), attaques: await p.locator('[data-total=VITESSE_ATT] small').textContent() }); }
+  mkdirSync(chemin('tests/captures'), { recursive: true }); writeFileSync(chemin('tests/captures/totaux.json'), JSON.stringify(sortie, null, 1)); assert.equal(sortie.length, 7); await p.finir();
+});

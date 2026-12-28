@@ -1,0 +1,85 @@
+// Test du robot : part de la vraie réponse de pred.gg, puis simule des pannes et un patch dans un dossier temporaire.
+import test, { before } from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { chemin, lire } from '../scripts/commun.mjs';
+import { telecharger, telechargerVersion } from '../scripts/source.mjs';
+import { mettreAJour } from '../scripts/maj.mjs';
+import { fusionner } from '../js/fusion.js';
+
+const FICHIERS = ['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes'];
+const dossier = () => { const d = mkdtempSync(join(tmpdir(), 'preditems-')); cpSync(chemin('data'), d, { recursive: true }); return d; };
+const trace = (d) => Object.fromEntries(readdirSync(d).sort().map((f) => [f, createHash('sha256').update(readFileSync(join(d, f))).digest('hex')]));
+const charger = (d) => fusionner(Object.fromEntries(FICHIERS.map((f) => [f, lire(join(d, `${f}.json`))])));
+const muet = () => {};
+let vrai; before(async () => { vrai = await telecharger(); });
+const copie = () => structuredClone(vrai);
+
+test('réponse vide, partielle ou en erreur : rien n’est écrit', async () => {
+  const pannes = {
+    'réponse nulle': () => null, 'objet vide': () => ({}), 'listes vides': () => ({ versions: [], items: [], heros: [] }),
+    'items vides': () => ({ ...copie(), items: [] }), 'héros vides': () => ({ ...copie(), heros: [] }), 'moitié des items': () => ({ ...copie(), items: copie().items.slice(0, 140) }),
+    'items sans données': () => ({ ...copie(), items: copie().items.map((i) => ({ ...i, data: null })) }),
+    'stats effacées': () => { const c = copie(); for (const i of c.items) if (i.data) i.data.stats = []; return c; },
+    'compétences effacées': () => { const c = copie(); for (const h of c.heros) if (h.data) h.data.abilities = []; return c; },
+    'site en panne': () => { throw new Error('pred.gg a répondu 503'); },
+  };
+  for (const [nom, source] of Object.entries(pannes)) {
+    const d = dossier(), avant = trace(d);
+    await assert.rejects(mettreAJour({ source: async () => source(), images: false, dossier: d, journal: muet }), Error, nom);
+    assert.deepEqual(trace(d), avant, nom);
+  }
+});
+
+test('même version : aucun fichier ne change', async () => {
+  const d = dossier(), avant = trace(d);
+  const r = await mettreAJour({ source: async () => copie(), images: false, dossier: d, journal: muet });
+  assert.equal(r.change, false); assert.deepEqual(trace(d), avant);
+});
+
+test('patch simulé : chiffres à jour, textes « à revoir », corrections de l’admin gardées', async () => {
+  const d = dossier();
+  const admin = { noms: { SkySplitter: 'Fendeur de cieux' }, synergies: { Grux: { SkySplitter: { note: 2, comp: 'DoublePain', pourquoi: 'Correction écrite par l’admin.', avec: ['Rapture'] } } } };
+  writeFileSync(join(d, 'corrections.json'), JSON.stringify(admin));
+  const fixes = ['corrections.json', 'textes.json', 'synergies.json', 'lexique.json'], avant = trace(d), A = charger(d);
+
+  const p = copie(), it = (n) => p.items.find((i) => i.data?.name === n).data, hero = (n) => p.heros.find((h) => h.data?.name === n).data;
+  p.versions.push({ id: '99999', name: '1.20', releaseDate: '2027-01-20T00:00:00.000Z', patchType: 'MAJOR', patchNotesUrl: null });
+  it('SkySplitter').totalPrice = 3333; it('SkySplitter').stats.find((s) => s.stat === 'PHYSICAL_POWER').value = 41; // chiffres seulement
+  it('Rebirth').effects[0].text = 'You come back as a chicken.'; // effet réécrit
+  hero('Kwang').abilities[1].gameDescription += ' Now also heals.'; hero('Kwang').abilities[1].menuDescription += ' Now also heals.';
+  p.items.push({ slug: 'nouvel-item', data: { ...structuredClone(it('SkySplitter')), name: 'NouvelItem', displayName: 'Brand New Item', buildsInto: [], blocks: [], blockedBy: [] } });
+  p.items = p.items.filter((i) => i.data?.name !== 'WorldBreaker');
+
+  await mettreAJour({ source: async () => p, version: telechargerVersion, images: false, dossier: d, journal: muet });
+  const apres = trace(d), B = charger(d);
+  assert.notEqual(apres['jeu.json'], avant['jeu.json']);
+  for (const f of fixes) assert.equal(apres[f], avant[f], `${f} ne doit pas être touché`);
+
+  assert.equal(B.version, '1.20'); assert.equal(B.items.get('SkySplitter').total, 3333); assert.equal(B.items.get('SkySplitter').stats.PHYSICAL_POWER, 41);
+  assert.equal(B.items.get('SkySplitter').aRevoir, false, 'un simple changement de chiffre ne périme pas la description de l’effet');
+  assert.equal(B.items.get('Rebirth').aRevoir, true); assert.equal(A.items.get('Rebirth').aRevoir, false);
+  // Synergies : l'item changé et le héros changé sont marqués, le reste non.
+  const syn = (D, h, i) => D.heros.get(h).items.find((s) => s.id === i);
+  assert.equal(syn(B, 'Serath', 'SkySplitter').aRevoir, true); assert.equal(syn(B, 'Serath', 'Spectra').aRevoir, false);
+  assert.ok(B.heros.get('Kwang').items.every((s) => s.aRevoir)); assert.ok(!A.heros.get('Kwang').items.some((s) => s.aRevoir));
+  // Admin : nom et synergie corrigés toujours en place, et jamais « à revoir ».
+  assert.equal(B.items.get('SkySplitter').fr, 'Fendeur de cieux');
+  assert.equal(syn(B, 'Grux', 'SkySplitter').pourquoi, 'Correction écrite par l’admin.'); assert.equal(syn(B, 'Grux', 'SkySplitter').aRevoir, false);
+  // Item ajouté : visible en anglais en attendant ; item retiré : disparaît partout sans rien casser.
+  assert.equal(B.items.get('NouvelItem').fr, 'Brand New Item'); assert.equal(B.items.get('NouvelItem').aTraduire, true);
+  assert.ok(!B.items.has('WorldBreaker')); assert.ok([...B.heros.values()].every((h) => h.items.every((s) => s.id !== 'WorldBreaker' && !s.avec.includes('WorldBreaker'))));
+  // Nouveautés comparées à la dernière 1.19.
+  assert.deepEqual([B.nouveautes.de, B.nouveautes.a], [vrai.versions.filter((v) => v.name && v.releaseDate).sort((a, b) => a.releaseDate.localeCompare(b.releaseDate)).at(-1).name, '1.20']);
+  assert.deepEqual(B.nouveautes.ajoutes, ['NouvelItem']); assert.deepEqual(B.nouveautes.retires.map((r) => r.id), ['WorldBreaker']);
+  const m = B.nouveautes.modifies.find((x) => x.id === 'SkySplitter'); assert.deepEqual([m.avant.prix, m.apres.prix], [A.items.get('SkySplitter').total, 3333]);
+});
+
+test('le contrôle en mode robot accepte les données actuelles', () => {
+  const r = spawnSync(process.execPath, [chemin('scripts/controle.mjs'), '--robot'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout);
+});
