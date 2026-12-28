@@ -89,6 +89,36 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     assert.match(await p.locator('#score').textContent(), /^6 sur 10$/); await p.finir();
   });
 
+  test('quiz : bouton « Voir le détail », et retour de la fiche sans perdre ni compter deux fois la question', async () => {
+    const p = await ouvrir(taille), net = (t) => t.replace(/[\u00a0\u202f]/g, ' ');
+    const attendu = (ids, vu) => ids.some((id) => (textes[id].effet || []).map((e) => net(e).replace(/\[\[(\w+)\]\]/g, (_, x) => fr(x))).join('') === net(vu));
+    for (const mode of ['Cartes à retourner', 'Choix multiples']) {
+      await p.aller('quiz'); await p.getByRole('radio', { name: mode }).click(); await p.getByRole('radio', { name: 'Finis seulement' }).click(); await p.click('#commencer');
+      let ouverts = 0;
+      for (let k = 1; k <= 6; k++) {
+        assert.match(await p.locator('#compteur').textContent(), new RegExp(`Question ${k} sur 10`));
+        const icone = (await p.locator('.devine').getAttribute('src')).match(/items\/(.+)\.webp/)[1], ids = jeu.items.filter((i) => i.icone === icone).map((i) => i.id);
+        assert.equal(await p.locator('.voir-detail').count(), 0, 'le détail ne doit pas dévoiler la réponse');
+        if (mode === 'Choix multiples') await p.locator('#choix button').first().click(); else await p.click('#retourner');
+        if (await p.locator('.voir-detail').count()) {
+          assert.equal(await p.locator('#detail').isVisible(), false); await p.click('.voir-detail'); assert.ok(await p.locator('#detail').isVisible());
+          assert.ok(attendu(ids, await p.locator('#detail .effet').textContent()), `effet inattendu pour ${ids}`); await p.sansDebord('détail du quiz'); ouverts++;
+          const [basDetail, hautBoutons] = await p.evaluate(() => [document.querySelector('#detail').getBoundingClientRect().bottom, document.querySelector('.colle .bouton').getBoundingClientRect().top]); assert.ok(basDetail <= hautBoutons + 1, `détail caché sous les boutons : ${basDetail} > ${hautBoutons}`);
+          await p.click('.voir-detail'); assert.equal(await p.locator('#detail').isVisible(), false); await p.click('.voir-detail');
+        } else assert.ok(ids.every((id) => !parId.get(id).effets.some((e) => e.texte)), `détail absent pour ${ids}`);
+        if (k === 3) {
+          await p.getByRole('link', { name: 'Voir la fiche complète' }).click(); await p.waitForSelector('.fiche h1'); await p.goBack(); await p.waitForSelector('#compteur');
+          if (mode === 'Choix multiples') { assert.match(await p.locator('#compteur').textContent(), /Question 4 sur 10/); continue; }
+          assert.match(await p.locator('#compteur').textContent(), /Question 3 sur 10/); assert.ok(await p.locator('#reponse').isVisible());
+        }
+        await p.click(mode === 'Choix multiples' ? '#suivant' : '#su');
+      }
+      assert.ok(ouverts >= 3, `détail ouvert ${ouverts} fois`);
+      await p.getByRole('button', { name: 'Arrêter' }).click(); assert.match(await p.locator('#score').textContent(), /sur 6$/); await p.getByRole('button', { name: 'Réglages' }).click();
+    }
+    await p.finir();
+  });
+
   test('encyclopédie : recherche, filtres cumulés, fiche, retour', async () => {
     const p = await ouvrir(taille); await p.aller('items'); const ids = () => p.locator('#resultats [data-item]').evaluateAll((l) => l.map((e) => e.dataset.item));
     assert.equal((await ids()).length, jeu.items.length);

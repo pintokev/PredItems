@@ -4,7 +4,7 @@ Participer à une élimination réduit de 65 % la recharge en cours de tes comp�
 Aux mages qui tuent d'un seul enchaînement et veulent recommencer aussitôt.
 Quand tu es en avance et que tu enchaînes les éliminations en combat d'équipe.
 #AstralCatalyst||M|UL,AB
-Chaque élimination accélère ton ultime, et tes sorts percent les boucliers.
+Chaque élimination accélère ton ultime, et tu frappes plus fort les cibles protégées par un bouclier.
 Tuer un héros réduit de 25 % la recharge de ton ultime, une assistance de 15 %. / Tu infliges 40 % de dégâts en plus aux cibles avec un bouclier, sans dépasser la taille du bouclier.
 Aux mages dont l'ultime fait basculer les combats.
 Quand l'équipe adverse pose des boucliers et que ton ultime est ta meilleure arme.

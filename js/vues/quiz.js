@@ -9,7 +9,11 @@ let seance = null, question = null, mode = 'choix';
 export const enCours = () => !!seance;
 
 export function vueQuiz(vue) {
-  if (seance) return question ? montrer(vue) : bilan(vue);
+  if (seance) { // retour d'une fiche : une question déjà répondue n'est pas reposée, une carte retournée le reste
+    if (question?.faite) question = seance.suivante();
+    if (!question) return bilan(vue);
+    return question.retournee ? dos(vue, app.D.items.get(question.id)) : montrer(vue);
+  }
   const r = { ...DEFAUT, ...rangement.lire('reglagesQuiz', {}) };
   const p = rangement.lire('quiz', progresVide());
   const items = [...app.D.items.values()], t = Date.now();
@@ -54,7 +58,7 @@ function cadre(vue, contenu, item) {
 const image = (i, revele) => { const im = imgItem(i, 200, revele ? i.fr : 'Item à deviner', false); im.classList.add('devine'); return im; };
 
 function valider(juste) {
-  seance.repondre(question, juste);
+  seance.repondre(question, juste); question.faite = true;
   rangement.ecrire('quiz', seance.progres);
 }
 function avancer(vue) { question = seance.suivante(); if (question) montrer(vue); else bilan(vue); }
@@ -75,7 +79,7 @@ function montrer(vue) {
     valider(juste);
     const suite = h('button.bouton.or.large', { type: 'button', id: 'suivant', onclick: () => avancer(vue) }, seance.finie ? 'Voir le bilan' : 'Question suivante');
     zone.append(h('div.verdict', h(`p.mot.${juste ? 'oui' : 'non'}`, { id: 'mot' }, juste ? 'Bonne réponse' : 'Raté'), h('h2', i.fr), h('p.nom-en', i.en),
-      explication(i, q), h('p', h('a', { href: `#/items/${i.id}` }, 'Voir la fiche complète'))), h('div.colle', suite));
+      explication(i, q), detail(i)), h('div.colle', suite));
     suite.focus({ preventScroll: true });
     zone.querySelector('.verdict').scrollIntoView({ block: 'nearest' });
   }
@@ -89,11 +93,26 @@ function explication(i, q) {
   return [q.variante === 'stats' ? null : h('p.discret', ligneStats(i.stats)), h('p', riche(i.resume))];
 }
 
+// L'effet complet, caché tant qu'on ne le demande pas. Sans effet, seul le lien vers la fiche reste.
+function detail(i) {
+  const fiche = h('p', h('a', { href: `#/items/${i.id}` }, 'Voir la fiche complète'));
+  if (!i.effets.some((e) => e.texte) || !i.effet.length) return fiche;
+  const zone = h('div.detail', { id: 'detail', hidden: true, vars: { '--teinte': i.teinte } },
+    i.aRevoir && h('p.revoir', 'À revoir : cet item a changé, ce texte décrit encore son ancien effet.'),
+    h('ul.effet', i.effet.map((e) => h('li', riche(e, { chiffres: true })))), fiche);
+  const bouton = h('button.bouton.voir-detail', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'detail', onclick: () => {
+    zone.hidden = !zone.hidden; bouton.setAttribute('aria-expanded', String(!zone.hidden)); bouton.textContent = zone.hidden ? 'Voir le détail' : 'Masquer le détail';
+    if (!zone.hidden) zone.scrollIntoView({ block: 'nearest' });
+  } }, 'Voir le détail');
+  return [bouton, zone];
+}
+
 function dos(vue, i) {
+  question.retournee = true;
   const q = question, dire = (ok) => { valider(ok); avancer(vue); };
   const reponse = q.type === 'effet' ? h('p.resume', riche(i.resume)) : q.type === 'qui' ? h('p.resume', `${enumerer(i.pour.map((p) => PROFILS[p]))}. `, riche(i.qui)) : q.type === 'quand' ? h('p.resume', riche(i.quand)) : null;
   cadre(vue, [image(i, true), h('div.carte-dos', h('h2', { id: 'reponse' }, i.fr), h('p.nom-en', i.en), h('div.section', reponse,
-    q.type !== 'effet' && h('p', riche(i.resume)), h('div.section', statsListe(i)))),
+    q.type !== 'effet' && h('p', riche(i.resume)), detail(i), h('div.section', statsListe(i)))),
   h('div.colle', h('button.bouton.large', { type: 'button', id: 'rate', onclick: () => dire(false) }, 'À revoir'), h('button.bouton.or.large', { type: 'button', id: 'su', onclick: () => dire(true) }, 'Je savais'))], i);
 }
 export const statsListe = (i) => h('dl.stats', statsTriees(i.stats).map(([s, v]) => h('div', h('dd', valeurStat(s, v)), h('dt', STATS[s].nom))));
