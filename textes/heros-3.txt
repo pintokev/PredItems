@@ -1,0 +1,397 @@
+// Même format que heros-1.txt : Scarlett, puis les tireurs (carry) et les supports.
+
+@Scarlet|Une danseuse à l'épée et à la lanterne, qui tourne autour de sa proie et la brûle.
+-HeavyCombo: Attaques de base en série de trois. La troisième rend de l'énergie.
+-TwirlFlurry: Pirouette puis trois coups d'estoc. Le dernier fait beaucoup plus mal à une cible blessée.
+-LanternSmash: Coup de lanterne en cercle. Toucher avec le bord ralentit et renforce ta prochaine attaque.
+-SpinStorm: Ruée enflammée qui te donne un bouclier, plus gros pour chaque héros touché.
+-UltimateV3: Ta chaîne retient un héros, tu l'écrases, puis ta lame reste en feu et tes compétences s'améliorent.
+-Passive: Tu utilises de l'énergie. Le mana des items devient de la puissance physique.
++Alternator|3|TwirlFlurry|ThePerforator,Infernum|Minueta est ta compétence alternative et revient en cinq à sept secondes. En plus, les 300 de mana de l'item deviennent 10 de puissance physique grâce à Last Light.
++Infernum|3|TwirlFlurry|Alternator,ThePerforator|Trois coups d'estoc et une attaque : la cible prend feu à chaque Minueta. Son mana, inutile à première vue, te donne aussi de la puissance.
++ThePerforator|3|TwirlFlurry|Alternator,Nightfall|Tes dégâts sont découpés en beaucoup de coups physiques, que l'armure affaiblit un par un. Le petit ralentissement aide à placer le bord de la lanterne.
++Nightfall|2|LanternSmash|ThePerforator,SpearOfDesolation|Minueta, lanterne et ruée te rendent chacune un peu de vie. Après une élimination, son bouclier s'ajoute à celui de First Intent.
++Painweaver|2|TwirlFlurry|ThePerforator,Alternator|Sans mana à surveiller, tu lances des compétences tant qu'il te reste de l'énergie. Quatre d'affilée suffisent pour toute la vitesse et la pénétration.
++Transference|1|SpinStorm|AegisOfAgawar,Citadel|First Intent peut créer un très gros bouclier si tu traverses plusieurs héros. L'item te rend une partie de ce qu'il en reste, et tu danses plus vite.
++Mutilator|2|LanternSmash|Citadel,Infernum|Le coup de lanterne renforcé vise déjà les PV max. Ajoute 3,5 effets par compétence, et les gros tanks de l'offlane se vident.
++Citadel|2|SpinStorm|Mutilator,AegisOfAgawar|First Intent grandit si tu touches plusieurs ennemis, donc tu plonges dans le groupe. L'item réduit alors leur armure à tous et augmente la tienne.
++SpearOfDesolation|2|UltimateV3|Nightfall,ThePerforator|Swan Song améliore tes compétences pendant huit secondes ou plus, et l'item ajoute 10 % de dégâts sur les six premières. Vise les cibles seules.
++AegisOfAgawar|1|SpinStorm|Citadel,Transference|Une version plus résistante, si ton équipe manque de quelqu'un devant : puissance grâce aux PV, et armures en plus quand tu es mal en point.
+
+@Drongo|Un tireur déjanté : boomerang, gaz et balles radioactives qui font saigner.
+-PistolShot: Attaque de base à distance.
+-OldRusty: Boomerang qui ralentit à l'aller, puis au retour.
+-GagGrenade: Grenade de gaz qui réduit au silence et fait saigner ceux qui restent dedans.
+-RadRounds: Tes tirs deviennent radioactifs et plus rapides. La cible explose ensuite selon le nombre de touches.
+-ShrapnelCannon: Coup de bazooka qui réduit l'armure physique et te propulse en arrière.
+-Wastelander: Coups critiques et compétences font saigner selon les PV max.
++Imperator|3|Wastelander|Demolisher,NuclearRounds|Chaque coup critique pose un saignement sur les PV max, et l'Empereur rend ce même critique bien plus violent. Vise 40 % de chance avant de l'acheter.
++Demolisher|3|RadRounds|Imperator,TaintedRounds|Rad Rounds et tes tirs sont physiques. L'item perce l'armure des tanks, et Shrapnel Cannon leur en retire encore 30 %.
++NuclearRounds|3|GagGrenade|Imperator,Ashbringer|Drongo est un tireur qui lance beaucoup de compétences. Celles-ci gagnent jusqu'à 20 % grâce à ta chance de critique, au lieu de rester à la traîne.
++Ashbringer|2|RadRounds|NuclearRounds,Imperator|Pendant Rad Rounds, tu tires vite et chaque balle ramène Old Rusty et le gaz. Tu alternes sans temps mort.
++Vanquisher|2|OldRusty|Imperator,Demolisher|Le boomerang et le saignement continuent de blesser un ennemi qui s'enfuit. Dès qu'il passe sous 5 % de PV, il tombe.
++Viper|2|GagGrenade|Demolisher,SkySplitter|Le gaz fait saigner toutes les 0,3 seconde : les six réductions d'armure physique s'installent presque sans tirer.
++LightningHawk|2|ShrapnelCannon|Imperator,Demolisher|Tu recules et avances sans cesse, ce qui charge le tir. Bien placé après ton bond en arrière, il ralentit celui qui te poursuit.
++TaintedRounds|2|RadRounds|Demolisher,Imperator|Plein de balles en quatre secondes, donc un anti-soin qui ne tombe jamais, et des dégâts en plus quand la cible est presque morte.
++SyonicEcho|1|OldRusty|Ashbringer,NuclearRounds|Lancer Old Rusty accélère tes trois tirs suivants. Agréable avec Rad Rounds actif, mais sans aucune chance de critique.
++AegisOfAgawar|1|ShrapnelCannon|Imperator,Demolisher|Rare sur un tireur : 400 PV et un peu de critique, si deux assassins te sautent dessus à chaque combat.
+
+@Mech|Une pilote en armure qui passe du canon à distance aux griffes laser.
+-Ranged/Melee: À distance : rafale de huit tirs par seconde. Au corps à corps : quatre coups légers et un lourd.
+-DashRanged/LockOnDash: À distance : esquive et tir explosif. Au corps à corps : ruée et uppercut qui ralentit.
+-SniperShot/SweepingSlash: À distance : laser perçant. Au corps à corps : tourbillon de griffes, puis éclair.
+-ZeroShift: Change de posture. À distance, plus de puissance ; au corps à corps, tu te soignes en frappant.
+-UltimateRanged/UltimateMelee: Accessible quand tu as assez de chaleur : pluie de rayons, ou téléportation et rafale de coups.
+-Passive: Blesser des héros génère de la chaleur. Ta vitesse d'attaque devient de la puissance physique.
++NuclearRounds|3|SniperShot/SweepingSlash|Viper,Imperator|Tachyon Lance et Axiom Strike augmentent directement avec ta chance de critique, et l'item les renforce encore. Sa vitesse d'attaque devient de la puissance.
++Viper|3|Ranged/Melee|NuclearRounds,Solaris|Huit tirs par seconde : l'armure est rongée au maximum en un instant. Ton passif change aussi sa vitesse d'attaque en puissance physique.
++Solaris|3|SniperShot/SweepingSlash|NuclearRounds,ThePerforator|Tu peux alterner laser, tir renforcé, changement de posture et griffes. Le soin dépanne une Eden restée au corps à corps trop longtemps.
++Mutilator|2|SniperShot/SweepingSlash|Viper,NuclearRounds|Axiom Strike frappe plusieurs fois, et tes rafales ajoutent leurs miettes de PV max. Les gros tanks deviennent ta source de chaleur.
++OnixianQuiver|2|Ranged/Melee|NuclearRounds,Imperator|C'est l'un des rares items à changer d'effet selon la portée. À distance, des projectiles ; au corps à corps, un quart de chance de critique en plus.
++ThePerforator|2|SniperShot/SweepingSlash|Solaris,Mutilator|Pour une Eden centrée sur ses compétences : toutes tes attaques sont physiques et ignorent 30 % de l'armure, dans les deux postures.
++Imperator|2|Ranged/Melee|NuclearRounds,OnixianQuiver|Une fois 40 % de critique atteints, chaque rafale contient plusieurs coups critiques. Il arrive tard, mais termine les parties.
++Terminus|2|ZeroShift|Imperator,Viper|En griffes, tu te soignes déjà selon tes dégâts. Avec du vol de vie en plus, tu dépasses ton maximum et gagnes un bouclier.
++Vanquisher|1|UltimateRanged/UltimateMelee|Imperator,NuclearRounds|Les rayons de Limit Break laissent souvent des survivants à quelques PV. L'exécution s'en occupe avant qu'ils ne se cachent.
++DustDevil|1|Ranged/Melee|Viper,Imperator|Les charges montent en une demi-seconde avec ta cadence. Plus rapide, tu choisis toi-même la distance du combat.
+
+@GRIMexe|Un robot canonnier dont les tirs sont magiques, avec un mode précision et un mode assaut.
+-PulseCannon: Attaque de base à distance, en dégâts magiques.
+-DeflectorShield: Bouclier qui bloque la prochaine compétence ennemie et te rend du mana.
+-DisplacementBlast: Tir puissant. En mode assaut, il est lancé en cloche et repousse.
+-AssaultMode: Mode sentinelle : rend du mana et accélère tes attaques. Mode assaut : tir plus long, en zone, qui coûte du mana.
+-G.T.F.O: Verrouille un héros et lui envoie une énorme orbe, qu'un autre héros peut bloquer.
+-Pulsefire: Chaque touche marque la cible. La suivante fait éclater la marque en dégâts bruts.
++PlasmaBlade|3|AssaultMode|StormBreaker,Imperator|Tes tirs mélangent puissance physique et magique, comme cet item. Et comme il ajoute de la chance de critique à chaque touche, ton mode assaut s'emballe.
++StormBreaker|3|AssaultMode|PlasmaBlade,Imperator|Il donne les deux puissances, et Pulsefire utilise l'une et l'autre. L'éclair touche jusqu'à sept cibles et applique tes effets à chacune.
++Imperator|3|AssaultMode|PlasmaBlade,Terminus|Le bonus du mode assaut peut être critique, et il touche plusieurs ennemis. Un seul gros tir fait mal à toute l'équipe d'en face.
++Caustica|2|PulseCannon|StormBreaker,PlasmaBlade|Particularité de GRIM.exe : ses attaques de base font des dégâts magiques. C'est donc l'armure magique qu'il faut percer, pas l'autre.
++Terminus|2|PulseCannon|Imperator,Necrosis|Tu tires de très loin et tu as peu de moyens de fuir. Le vol de vie et son bouclier te laissent une seconde chance.
++Necrosis|2|G.T.F.O|SpearOfDesolation,Imperator|GTFO revient déjà vite pour un ultime. Plus fréquent et 15 % plus fort, il fait très mal à une cible fragile.
++TaintedRounds|2|PulseCannon|Imperator,StormBreaker|Son anti-soin dépend de tes attaques de base, pas du type de dégâts. En mode assaut, tu l'appliques à tout un groupe.
++SpearOfDesolation|2|G.T.F.O|Necrosis,StormBreaker|Lance l'orbe, puis tire pendant qu'elle vole : tout ce que tu fais dans les six secondes gagne 10 %, l'orbe elle-même comprise.
++Ashbringer|1|DisplacementBlast|Imperator,PlasmaBlade|Sentry Mode augmente ta cadence, et chaque tir ramène Displacement Blast. Ton seul moyen de repousser un assassin est alors plus souvent prêt.
++NuclearRounds|1|DisplacementBlast|Imperator,Necrosis|À choisir si tu comptes sur Displacement Blast et l'ultime pour tuer. En tir continu, un autre item te servira mieux.
+
+@Huntress|Une chasseuse de démons qui accumule les marques et esquive entre deux tirs.
+-Bolt: Attaque de base à distance.
+-Mercy: Tir puissant, qui peut être critique, soigner et appliquer les effets à l'impact.
+-Dusk: Fait exploser toutes tes marques. Relancé si quelqu'un meurt.
+-ShadowGlide: Esquive intouchable qui donne de la puissance. Prête à nouveau après une élimination.
+-Purge: Pluie de flèches autour de toi pendant 2,5 s, qui réduit les soins.
+-Vengeance: Un corbeau explosif accompagne régulièrement ton prochain tir.
++Imperator|3|Purge|Demolisher,Terminus|Purge utilise près de cinq fois ta puissance physique et peut être critique, comme Mercy. L'item donne beaucoup de l'une et améliore l'autre.
++Terminus|3|Purge|Imperator,Demolisher|Purge et Mercy profitent toutes deux du vol de vie. Entourée d'ennemis, tu récupères tellement que l'excédent te sert de bouclier.
++Demolisher|3|Bolt|Imperator,Vanquisher|Tout ton kit est physique. Quand les adversaires achètent de l'armure, il te permet de continuer à les tuer à la même vitesse.
++Vanquisher|2|ShadowGlide|Imperator,Demolisher|Chaque élimination remet Shadow Glide à zéro. Achever plus tôt, c'est esquiver plus tôt, et passer à la victime suivante.
++Solaris|2|Mercy|Imperator,Ashbringer|Mercy ou une esquive, puis un tir renforcé qui soigne. Kira lance des compétences assez souvent pour le garder toujours prêt.
++Ashbringer|2|Mercy|Solaris,Imperator|Mercy descend sous cinq secondes d'attente. Chaque tir la rapproche encore, et chaque Mercy ajoute trois marques de Vengeance.
++Viper|2|Mercy|Demolisher,SkySplitter|Tes marques et la réduction d'armure montent ensemble sur la même cible. Quelques tirs plus tard, Dusk fait très mal.
++Equinox|2|ShadowGlide|Imperator,Terminus|Tu plonges parfois trop près pour lancer Purge. S'il ne te reste que 40 % de PV, un bouclier attend que ta prochaine esquive revienne.
++SpearOfDesolation|1|Purge|Demolisher,Imperator|Purge plus souvent, et 10 % de dégâts pendant toute sa durée. Efficace, mais aucune chance de critique : garde-le pour un build de compétences.
++DustDevil|1|Bolt|Imperator,Viper|Si l'équipe adverse te court après, chaque tir t'accélère. Avec l'esquive, on ne te rattrape presque plus.
+
+@Trooper|Un soldat en armure lourde, tireur de compétences : grenade, mines et frappe orbitale.
+-BasicAttack: Fusil automatique avec chargeur, plus puissant si tu as de la pénétration physique.
+-FragGrenade: Grenade à retardement : garde-la en main pour qu'elle explose plus tôt. Peut te propulser.
+-EnergyRocket: Charge qui répand dix mines ralentissantes.
+-FlagZone: Étendard : tes alliés courent plus vite et se soignent autour. Munitions infinies pour toi.
+-UltimateV2: Rayon orbital qui poursuit les ennemis pendant plusieurs secondes.
+-Passive: Ta vitesse d'attaque devient de l'accélération, et certains seuils de stats améliorent tes compétences.
++ThePerforator|3|UltimateV2|Deathstalker,Infernum|Legion profite deux fois de la pénétration : son fusil gagne des dégâts pour chaque point, et à 30 points son rayon orbital devient plus large.
++Deathstalker|3|BasicAttack|ThePerforator,Vanquisher|Il change la pénétration en vitesse d'attaque, et Legion change la vitesse d'attaque en accélération. Un seul achat, trois gains.
++Infernum|3|EnergyRocket|ThePerforator,SpearOfDesolation|Tes mines et ton fusil touchent tant que la brûlure part presque aussitôt. Sa pénétration compte aussi pour atteindre le palier de 30.
++Vanquisher|2|UltimateV2|Deathstalker,Malady|Le rayon poursuit les fuyards. Sous 5 % de PV, la moindre touche suffit, et la pénétration de l'item nourrit ton fusil.
++Malady|2|FragGrenade|Vanquisher,ThePerforator|Avec 45 d'accélération, Frag Order vise les PV manquants. L'item aussi : grenade sur un blessé, et c'est fini.
++SpearOfDesolation|2|UltimateV2|ThePerforator,Infernum|Ton rayon dure jusqu'à neuf secondes. Il revient plus vite, et ses six premières secondes frappent plus fort, tout comme tes tirs.
++Imperator|1|BasicAttack|Demolisher,Vanquisher|Seulement dans un build de critiques, avec Démolisseur : ton fusil tire vite, mais tes compétences n'en profitent pas.
++Earthshaker|2|EnergyRocket|ThePerforator,Infernum|Fusil, mines et rayon font monter ses charges pendant que tu te bats. PV et accélération te rapprochent d'un vrai soldat de première ligne.
++Nightfall|2|FlagZone|ThePerforator,Malady|Rally Point te soigne selon ta pénétration, [[Nightfall]] selon tes compétences. À deux, ils te laissent tenir une position longtemps.
++Demolisher|1|BasicAttack|Imperator,Vanquisher|Le remplaçant du Perforateur si tu joues au fusil. Attention, le jeu interdit d'avoir les deux en même temps.
+
+@Murdock|Un shérif qui tire de loin, pose des pièges et abat ses cibles à travers les murs.
+-SingleFire: Attaque de base à distance, la plus simple et la plus sûre.
+-Buckshot: Coup de fusil à bout portant : repousse et réduit l'armure physique.
+-StaticTrap: Piège au sol qui blesse et immobilise 1,5 s.
+-HotPursuit: Sirènes : tu cours et tires plus vite. Prêt à nouveau après une élimination.
+-LongArmOfTheLaw: Tir de précision sans limite de portée, qui traverse tout et ignore l'armure physique.
+-ShotsFired: Après cinq attaques de base réussies, la suivante va plus loin et frappe plus fort.
++Imperator|3|ShotsFired|Demolisher,LightningHawk|Le tir spécial de Shots Fired, quand il est critique, devient ton plus gros coup normal. Les cibles fragiles le sentent tout de suite passer.
++LightningHawk|3|ShotsFired|Imperator,Vanquisher|Deux tirs spéciaux au lieu d'un : le sien se charge en bougeant, le tien au bout de cinq balles. Leur portée et leur ralentissement contrôlent la voie.
++Demolisher|3|Buckshot|Imperator,TaintedRounds|Buckshot retire 15 % d'armure physique et t'ouvre la porte. L'item ignore une grande partie du reste sur chacun de tes tirs.
++Vanquisher|2|LongArmOfTheLaw|Imperator,LightningHawk|Un ennemi rentre à la base avec un filet de vie : Long Arm of the Law le trouve n'importe où, et l'exécution couvre les derniers PV.
++TaintedRounds|2|HotPursuit|Demolisher,Imperator|Hot Pursuit accélère ta cadence, donc aucun ennemi visé n'échappe à l'anti-soin. Utile dès que l'adversaire a un soigneur dans ta voie.
++SkySplitter|2|SingleFire|Viper,TaintedRounds|Tes attaques de base simples manquent d'un effet contre les gros héros. En voici un, avec le vol de vie qu'il te faut pour rester en voie.
++OnixianQuiver|2|HotPursuit|Imperator,Demolisher|Avec Hot Pursuit, tu tires vite dans une foule : les projectiles en plus touchent ceux qui se cachent derrière leur tank.
++Viper|2|Buckshot|SkySplitter,Demolisher|Un coup de Buckshot puis cinq balles, et l'armure physique ne protège presque plus personne. Les pièges posent aussi leur part de dégâts.
++Ashbringer|1|StaticTrap|Imperator,TaintedRounds|Tes pièges te protègent de tout ce qui saute. En tirant, tu en récupères davantage, ainsi que Buckshot pour repousser.
++DustDevil|1|HotPursuit|Imperator,OnixianQuiver|Sirènes et charges de vitesse se cumulent. Tu poursuis ou tu t'enfuis en tirant, mais tu perds en puissance pure.
+
+@Revenant|Un chasseur de primes à quatre balles, qui emporte sa proie dans un duel à part.
+-HandCannon: Quatre tirs lents mais lourds, puis rechargement. Le dernier est toujours critique.
+-HellfireRounds: Recharge à la demande. En passif, ta quatrième balle vise les PV manquants et t'accélère.
+-Obliterate: Dix missiles qui cherchent les ennemis, ceux que tu as marqués en premier.
+-Scar: Orbe maudite qui marque. Quand les quatre marques sont utilisées, la cible est immobilisée.
+-Reckoning: T'emporte dans un autre monde seul avec ta cible et lui vole de la puissance.
+-BountyHunter: Ta puissance augmente avec tes chances de critique et ta vitesse d'attaque. Chaque héros tué rapporte plus d'or.
++Imperator|3|HandCannon|Demolisher,Terminus|La quatrième balle est toujours critique, même sans aucune chance de critique. L'Empereur est donc utile dès l'achat, ce qui n'arrive avec aucun autre tireur.
++Demolisher|3|HandCannon|Imperator,Vanquisher|Peu de balles, mais énormes : chacune doit passer l'armure. Bounty Hunter transforme en prime sa chance de critique en puissance.
++Terminus|3|Reckoning|Imperator,Demolisher|En duel dans le Nether Realm, le premier qui se soigne gagne. Une seule grosse balle te rend beaucoup, et l'excédent devient un bouclier.
++Vanquisher|3|HellfireRounds|Imperator,Demolisher|Ta dernière balle fait plus mal à un blessé, l'item tue sous 5 % de PV. Et chaque élimination te paie davantage qu'à un autre tireur.
++Viper|2|Obliterate|Demolisher,Solaris|Scar puis Obliterate touchent la même personne une dizaine de fois. L'armure s'effondre juste avant tes quatre balles.
++Solaris|2|Scar|Imperator,LightningHawk|Lance Scar, tire : la balle renforcée soigne et peut être critique. Il comble les temps morts entre deux rechargements.
++LightningHawk|2|HandCannon|Imperator,Demolisher|Tes balles sont lentes, donc tu bouges beaucoup entre elles. La jauge se remplit toute seule et le tir chargé fait encore plus mal.
++Scattershot|2|HandCannon|Imperator,TaintedRounds|Quatre balles ne suffisent pas face à une vague de sbires. Les rebonds règlent ce défaut, avec de grosses valeurs puisque tu as beaucoup de puissance.
++Equinox|1|Reckoning|Terminus,Imperator|Reckoning t'enferme avec quelqu'un qui se défend. Un bouclier sous 40 % de PV suffit souvent à inverser le duel.
++TaintedRounds|1|HandCannon|Scattershot,Demolisher|Avec si peu de tirs, l'anti-soin tient mal en continu. Achète-le seulement si personne d'autre ne peut s'en charger.
+
+@Boost|Une pilote à réacteur qui plane au-dessus du combat et mitraille à toute vitesse.
+-Rifle: Attaque de base à distance.
+-Trace: Pendant 5 s, dix tirs par seconde. Ta vitesse d'attaque devient des dégâts et une part de l'armure est ignorée.
+-NanoBubble: Bulle collante qui explose après un instant et ralentit fortement.
+-Thrust: Tu t'envoles et planes en tirant plus loin, avec des missiles en plus.
+-Orb: Grosse orbe d'énergie qui explose sur le premier héros, plus forte s'il est blessé.
+-Passive: Tu sautes plus haut. Les ennemis que tu tues explosent.
++Imperator|3|Trace|Terminus,Vanquisher|Hypercharge tire dix fois par seconde : la chance de critique se transforme en flot continu. L'Empereur donne en plus beaucoup de puissance physique.
++Vanquisher|3|Orb|Imperator,Infernum|Atomiser et l'exécution visent les blessés. Quand la cible meurt, Dissonance la fait exploser sur ses voisins, qui peuvent mourir à leur tour.
++Infernum|2|Trace|Vanquisher,ThePerforator|Quatre charges en moins d'une demi-seconde d'Hypercharge. Tu peux enflammer plusieurs héros l'un après l'autre en planant.
++Viper|3|Trace|Imperator,Necrosis|Hypercharge ignore un quart de l'armure bonus, [[Viper]] ronge le reste au maximum presque tout de suite, puis ajoute 10 % à tes effets.
++Terminus|2|Thrust|Imperator,Equinox|En l'air, tout le monde te voit et te vise. Le vol de vie d'une rafale entière compense, et le bouclier couvre l'atterrissage.
++Necrosis|2|Trace|Imperator,Viper|Sa vitesse d'attaque nourrit Hypercharge, qui la convertit en dégâts. Atomiser revient aussi plus vite et frappe plus fort.
++Equinox|2|Thrust|Imperator,Terminus|Quand Air Assault est utilisé, tu n'as plus d'échappatoire. Ce bouclier remplace celle qui te manque pendant vingt secondes.
++SpearOfDesolation|2|Orb|Vanquisher,Infernum|Atomiser en ouverture, puis Hypercharge : dix tirs par seconde avec 10 % de bonus, pendant toute la durée de l'effet.
++SyonicEcho|1|NanoBubble|Viper,Infernum|Plasma Grenade puis trois tirs rapides, avec du vol de vie. Il perd son intérêt sous Hypercharge, dont la cadence est fixe.
++Scattershot|1|Passive|Imperator,Necrosis|Les sbires explosent déjà en mourant. Avec des rebonds en plus, une vague entière disparaît, mais un duel n'y gagne presque rien.
+
+@Sparrow|Une archère qui affaiblit sa cible flèche après flèche, puis arrose toute la zone.
+-BowShot: Attaque de base à distance.
+-PiercingShot: Flèche chargée qui traverse tout, plus forte sur une cible déjà touchée.
+-HailOfArrows: Pluie de flèches sur une zone, qui ralentit.
+-HeightenedSenses: Tu disparais 1,5 s, puis tires beaucoup plus vite.
+-InnerFire: Volées de flèches en éventail pendant 3,5 s, qui traversent et peuvent être critiques.
+-Relentless: Chaque touche ajoute une charge, et tes attaques retirent des PV max selon le nombre de charges.
++SkySplitter|3|Relentless|TaintedRounds,Viper|Relentless retire des PV max, l'item des PV actuels. Ensemble, ils font de Sparrow l'une des meilleures tueuses de tanks.
++Imperator|3|InnerFire|TaintedRounds,LightningHawk|Les flèches d'Inner Fire peuvent être critiques, et il y en a des dizaines. Une équipe serrée dans un couloir n'y survit pas.
++TaintedRounds|3|InnerFire|SkySplitter,Imperator|Inner Fire applique les effets à l'impact en traversant tout le monde. L'anti-soin touche donc cinq héros d'un seul ultime.
++LightningHawk|2|PiercingShot|Imperator,Vanquisher|Tu bouges entre tes flèches pour esquiver, et la jauge en profite. Le tir ralentit la cible : c'est le moment de charger Piercing Shot.
++Vanquisher|2|PiercingShot|Imperator,ThePerforator|Piercing Shot traverse les murs. Un ennemi qui se croit à l'abri avec 100 PV se fait exécuter derrière son rocher.
++Equinox|2|HeightenedSenses|Imperator,TaintedRounds|Heightened Senses est ta seule fuite, avec une longue recharge. Le reste du temps, ce bouclier est ton assurance vie.
++Necrosis|2|InnerFire|Imperator,TaintedRounds|Inner Fire gagne des combats à elle seule. Plus fréquente et plus forte, avec la vitesse d'attaque qui aide Relentless entre-temps.
++Viper|2|HailOfArrows|SkySplitter,TaintedRounds|La pluie de flèches touche huit fois : l'armure physique est rongée avant même ta première attaque, et Relentless est déjà chargé.
++Terminus|2|HeightenedSenses|Imperator,TaintedRounds|En sortant de ton invisibilité, tu tires si vite que le vol de vie te remonte en trois secondes. À prendre en fin de build.
++StormBreaker|1|BowShot|SkySplitter,Necrosis|L'éclair pose tes effets sur sept cibles. Il éclaircit les vagues de sbires, mais fait peu de choses contre un héros seul.
+
+@TwinBlast|Un pistolero aux deux canons, qui alterne compétences et triples tirs.
+-Doubleshot: Deux projectiles par attaque, chacun avec une partie des effets à l'impact.
+-TwinBlast.VortexGrenade: Grenade qui ralentit, avec deux charges.
+-TwinBlast.Vaporize: Deux tirs surchauffés qui traversent et appliquent très fort les effets à l'impact.
+-TwinBlast.RocketDash: Ruée. Toucher des ennemis raccourcit son attente.
+-TwinBlast.Ventilate: Mitraille plus de trente balles en 3 s.
+-TwinBlast.Gunslinger: Après une compétence, tu tires plus vite et ton prochain tir compte triple.
++Resolution|3|TwinBlast.Vaporize|Viper,Mutilator|Vaporize et le triple tir multiplient l'effet à l'impact, ici tiré de ton mana. Tes propres points de mana, d'habitude oubliés, deviennent des dégâts.
++Mutilator|3|TwinBlast.Vaporize|Resolution,Viper|Peu de tireurs peuvent l'utiliser, toi si : tes compétences comptent 3,5 fois, et Vaporize applique en plus l'effet à 150 %.
++Viper|3|Doubleshot|Resolution,Imperator|Deux balles par tir, trois avec Gunslinger : six touches, c'est à peine deux secondes. Ensuite, compétences et effets font 10 % de plus.
++Imperator|2|TwinBlast.Ventilate|Viper,TaintedRounds|Ventilate tire au moins trente balles qui peuvent être critiques. Même affaiblies, elles rendent l'item rentable sur un seul ultime.
++ThePerforator|2|TwinBlast.Vaporize|Resolution,Solaris|Ici, tu joues plutôt les compétences : Vaporize et Ventilate traversent l'armure, et tes grenades ralentissent un peu plus longtemps.
++Solaris|2|TwinBlast.Gunslinger|Ashbringer,Resolution|Gunslinger et [[Solaris]] attendent tous deux ta prochaine attaque après une compétence. Le même tir compte triple et te soigne.
++Ashbringer|2|TwinBlast.VortexGrenade|Solaris,Imperator|Grenade, tir, Vaporize, tir : plus tes sorts reviennent vite, plus Gunslinger est actif. L'item accélère toute la boucle.
++Kingsbane|2|Doubleshot|Viper,Resolution|Son bonus grandit à chaque touche, et tu touches deux fois plus que les autres. Il monte à 80 dégâts pendant que l'ennemi cherche encore un abri.
++TaintedRounds|2|TwinBlast.Ventilate|Viper,Imperator|Une option solide si l'équipe adverse vit de ses soins. Ventilate finit la cible au moment où les dégâts bonus sont les plus hauts.
++Spectra|1|Doubleshot|Kingsbane,Viper|Trois attaques, un gros coup : la vitesse totale de Gunslinger le déclenche en boucle. Simple et bon tôt, vite dépassé ensuite.
+
+@Wraith|Un tireur d'élite moqueur, qui marque ses cibles à travers les murs puis les abat.
+-Bang: Attaque de base à distance.
+-KnockKnock: Tir de précision très long. Toucher une cible marquée rend presque toute la recharge.
+-Peekaboo: Grenade qui traverse, ralentit et marque les ennemis : tu les vois, et ton tir retire des PV max.
+-SurpriseSurprise: Camouflage et vitesse. Une élimination le recharge. En passif, donne de la pénétration physique.
+-BackItup: Renvoie un héros là où il se trouvait deux secondes plus tôt.
+-WhosThere: Ta balise devient un drone caché qui détecte les héros derrière les murs.
++ThePerforator|3|KnockKnock|Alternator,Infernum|Ton passif donne déjà beaucoup de pénétration. En ignorant 30 % de plus, Knock, Knock! traite un tank presque comme un mage.
++Alternator|3|KnockKnock|ThePerforator,Mindrazor|Ton tir de précision est la compétence alternative. Sur une cible marquée, il revient aussitôt, donc les charges et le bonus de dégâts tournent sans arrêt.
++Infernum|3|Peekaboo|ThePerforator,TaintedTrident|Grenade, tir, attaque, tir : quatre charges à très grande distance. L'ennemi brûle sans même savoir où tu te caches.
++TaintedTrident|2|Peekaboo|ThePerforator,Infernum|Peekaboo traverse les murs de sbires et coupe les soins de tous ceux qu'elle marque, avant que le combat ne commence.
++Mindrazor|2|Bang|Alternator,Resolution|Entre deux tirs de précision, tes attaques nettoient les sbires. Il change aussi ton mana en puissance physique, donc Knock, Knock! suit.
++Resolution|2|KnockKnock|Mindrazor,ThePerforator|Tes tirs éliminent facilement des sbires à distance, ce qui remplit sa réserve de mana. Une fois pleine, elle te donne de la puissance.
++Malady|2|KnockKnock|ThePerforator,Vanquisher|Le tir de précision sur un blessé derrière un mur, c'est ta signature. L'item l'aggrave sous 40 % de PV et devient plus fort à chaque fois.
++Vanquisher|2|KnockKnock|Malady,ThePerforator|Tu blesses de loin, tes proies se cachent, tu les vois quand même. Il ne reste qu'une balle à tirer, et Surprise, Surprise! revient.
++OblivionCrown|1|Peekaboo|Caustica,Soulbinder|Le build magique, pour surprendre : le bonus de PV max sur les cibles marquées augmente avec ta puissance magique. Demande de bien viser.
++Soulbinder|1|KnockKnock|OblivionCrown,Caustica|Toujours en version magique : Knock, Knock! porte à très longue distance, donc 8 % de dégâts et un point de puissance définitif à chaque fois.
+
+@Hemlock|Une reine aux ronces, qui protège les siens derrière son bouclier et enchaîne l'ennemi.
+-HeavyCombo: Attaque de base au fouet, avec une part de dégâts bruts.
+-WhipDash: L'épée se déroule, immobilise un instant et te tire jusqu'à la cible la plus loin.
+-SpinSlam: Tourbillon qui hypnotise les ennemis, puis coup au sol en dégâts bruts selon tes PV.
+-BigShield: Grand bouclier qui réduit les dégâts subis. Une ronce blesse les héros proches selon tes PV.
+-Ultimate: Buisson géant qui immobilise au centre et blesse ceux qui bougent dedans.
+-Passive: Tes touches posent des épines : tes alliés font un peu plus de dégâts à la cible.
++AegisOfAgawar|3|SpinSlam|RaimentOfRenewal,FistOfJazuul|Royal Flourish et Iron Rose infligent des dégâts bruts liés à tes PV. L'Égide y ajoute de la puissance physique, et tes armures renforcent ton bouclier.
++RaimentOfRenewal|3|BigShield|AegisOfAgawar,FistOfJazuul|Chaque ronce d'Iron Rose dépend de tes PV max et ignore l'armure. Avec 700 PV en un achat, tu piques fort sans aucun item d'attaque.
++Dynamo|3|WhipDash|VoidConduit,TaintedGuard|Imperial Lash, Royal Flourish et l'ultime immobilisent tous. Avec les épines, ton équipe fait près de 13 % de dégâts en plus sur la cible.
++FistOfJazuul|2|HeavyCombo|RaimentOfRenewal,AegisOfAgawar|Derrière Iron Rose, tu encaisses et charges le coup. Il te rend de la vie et ajoute à ton fouet les dégâts qui lui manquent.
++VoidConduit|2|Passive|Dynamo,Vanguardian|Tu joues souvent à deux en voie. Tes épines augmentent les dégâts de ton carry, et l'item les transforme en soin pour lui et pour toi.
++TaintedGuard|2|BigShield|Vainglory,RaimentOfRenewal|Ton armure physique augmente la réduction d'Iron Rose. En même temps, ceux qui frappent le bouclier saignent et se soignent mal.
++Vainglory|2|BigShield|TaintedGuard,AegisOfAgawar|Iron Rose compte tes deux armures à la fois. Plus le combat dure, plus elles montent, et plus tu deviens un vrai rempart.
++Salvation|1|SpinSlam|AegisOfAgawar,RaimentOfRenewal|Si tu joues Adele en offlane, seule en première ligne : un quart de tes PV en bouclier au moment où ton Iron Rose n'est pas prête.
++FireBlossom|2|Ultimate|AegisOfAgawar,TaintedGuard|Queen's Garden ralentit et punit ceux qui bougent. La brûlure punit ceux qui restent : il n'y a plus de bon choix dans ton jardin.
++Vanguardian|1|Ultimate|VoidConduit,Dynamo|Pour les combats autour d'un objectif : ton équipe se regroupe près de ton buisson, et chacun y gagne 15 dans chaque armure.
+
+@Celestial|Une soigneuse céleste, qui protège son équipe et immobilise ceux qui l'approchent.
+-Basic: Attaque de base à distance.
+-LobSpin: Livre sacré qui rebondit, ralentit les ennemis et réduit leurs dégâts.
+-LineRoot: Sceau lumineux en ligne, qui traverse et immobilise.
+-HealingChannel: Soin sur un allié : d'abord progressif, puis un gros bonus à la fin, et vous courez plus vite tous les deux.
+-Ultimate: Onde qui étourdit les ennemis et soigne l'équipe, puis une aura de soin pendant 5,5 s.
+-Passive: Double saut. Toucher des héros peut faire tomber des éclats qui te rendent vitesse et mana.
++Everbloom|3|HealingChannel|Windcaller,Lunaria|Kindred Light soigne pendant plus d'une seconde : la protection de 5 % dure tout ce temps. Avec le livre qui affaiblit l'ennemi, ton carry encaisse beaucoup mieux.
++Windcaller|3|HealingChannel|Everbloom,CrystalTear|Ton soin accélère déjà l'allié à la fin. Avec 8 % de plus, il rattrape sa proie ou sort du danger avant l'arrivée des ennemis.
++Lunaria|3|LineRoot|Everbloom,CrystalTear|Binding Verse et Sacred Tome blessent plusieurs héros et chargent l'item. Ton prochain Kindred Light rend alors nettement plus de PV.
++CrystalTear|2|HealingChannel|Windcaller,Timewarp|À chaque soin, toi et ton mage gagnez de la puissance magique et de l'accélération. Le tien revient donc plus tôt, et plus fort.
++Elysia|2|Ultimate|TruesilverBracelet,Lunaria|Benediction peut sauver toute l'équipe. L'avoir plus souvent change la partie, et tes soins de base reviennent plus vite pendant l'aura.
++TruesilverBracelet|2|Ultimate|Elysia,Everbloom|Pour que l'aura serve, il faut rester près des tiens pendant cinq secondes. Le bouclier empêche l'ennemi de t'étourdir à ce moment.
++Timewarp|2|LobSpin|CrystalTear,Lunaria|Chacune de tes compétences aide : ralentir, immobiliser, soigner. En lancer davantage vaut mieux que d'en augmenter une seule.
++Devotion|2|Ultimate|Everbloom,Elysia|Benediction arrive quand tout le monde est mal en point, donc sous 40 % de PV, là où l'item ajoute 10 % aux soins.
++TaintedTotem|1|LobSpin|Lunaria,Timewarp|Si l'adversaire a aussi une soigneuse : Sacred Tome touche plusieurs fois et réduit ses soins. Tes alliés soignés font pareil.
++SpectralSchematics|1|LineRoot|Timewarp,Dreambinder|Pour jouer Faith plus agressive : Binding Verse immobilise toute une ligne, et chacun perd un morceau de ses PV actuels.
+
+@Dekker|Une scientifique qui étourdit de loin et enferme les ennemis dans une cage d'énergie.
+-EnergyOrb: Attaque de base à distance.
+-StasisBomb: Bombe rebondissante qui étourdit, plus longtemps si elle vient de loin.
+-PhotonDisruptor: Drone qui envoie un rayon le long de sa route et ralentit.
+-ContainmentFence: Barrière circulaire que les héros ennemis ne peuvent pas franchir.
+-IonStrike: Tir venu du ciel, qui étourdit au centre et ralentit autour.
+-RocketBoots: Double saut propulsé, qui accélère les alliés proches.
++Timewarp|3|ContainmentFence|Dynamo,Crescelia|Une cage bien placée gagne un combat, mais il faut l'attendre près de vingt secondes. Chaque seconde retirée compte, et le mana suit.
++Dynamo|3|StasisBomb|Timewarp,Vanguardian|Stasis Bomb étourdit de très loin et désigne la victime : pendant 2,5 secondes, elle subit 8 % de plus. Peu cher pour un tel effet.
++Crescelia|3|PhotonDisruptor|Timewarp,TaintedScepter|Le support gagne peu d'or. Drone, tir sur le héros d'en face, douze pièces d'or : tes prochains items arrivent plus tôt.
++TaintedScepter|2|PhotonDisruptor|Megacosm,Caustica|Le rayon de Photon Disruptor balaie une longue ligne et réduit les soins de chacun, sans que tu quittes l'abri de ton carry.
++Megacosm|2|IonStrike|TaintedScepter,Caustica|Ennemis enfermés, donc obligés de brûler jusqu'au bout. Tes dégâts deviennent sérieux même avec peu de puissance magique.
++SpectralSchematics|2|StasisBomb|Dynamo,Timewarp|Deux étourdissements dans ton kit, et une cage pour les réussir. Chacun ajoute des dégâts sur les PV actuels de la cible.
++OblivionCrown|1|PhotonDisruptor|Caustica,WraithLeggings|À réserver au milieu ou à une partie gagnée : Dekker fait mal avec beaucoup de puissance, mais ce n'est pas son premier travail.
++Combustion|2|StasisBomb|TaintedScepter,Crescelia|L'ennemi étourdi au milieu de ses sbires reçoit l'explosion bonus avec eux. Bon moyen d'aider ton carry à pousser sa voie.
++Vanguardian|2|RocketBoots|Dynamo,VortexStone|Rocket Boots accélère ton groupe, l'aura le rend plus dur. Tu deviens la personne à côté de qui tout le monde veut se battre.
++WraithLeggings|1|IonStrike|OblivionCrown,Caustica|Ion Strike finit bien un blessé, et la vitesse aide à te replacer. Un choix gourmand, si ton équipe manque de dégâts magiques.
+
+@Swiftpaw|Un petit magicien bondissant, qui soigne, étourdit et court partout.
+-Primary: Attaque de base à distance.
+-Shockbolt: Gemme lente qui explose et étourdit, plus longtemps si elle va loin.
+-Witherbomb: Gemme lancée en cloche : soigne un allié ou blesse un ennemi.
+-LeapSmash: Saut puis écrasement qui ralentit. Toucher un héros te donne un bouclier.
+-Strike: Grosse gemme qui emporte et étourdit tous les ennemis sur sa route, puis explose.
+-Passive: Courir augmente ta vitesse et finit par t'immuniser aux ralentissements.
++Timewarp|3|Witherbomb|Everbloom,Crescelia|Maco Gift! revient toutes les six à dix secondes et sert à tout : soigner, accélérer ou blesser. Un peu plus d'accélération, et tu en lances sans cesse.
++Everbloom|3|Witherbomb|Windcaller,EnmasBlessing|Soigner quelqu'un avec une gemme le protège aussi et lui donne de la ténacité. Tes 200 PV en plus te servent quand tu retombes au contact.
++Transference|2|LeapSmash|HexboundBracers,Everbloom|Maco Fly! te donne un bouclier de plusieurs centaines de PV. Tant qu'il tient, tu cours encore plus vite, ce qui remplit Mach Speed.
++EnmasBlessing|3|LeapSmash|Everbloom,Transference|Tu bondis près de tes alliés : s'ils se font immobiliser, l'item les protège tout seul. Le mana permet de multiplier les gemmes.
++Windcaller|2|Witherbomb|Everbloom,Timewarp|Maco Gift! accélère déjà ceux qu'il touche. L'item double presque l'effet, et toute l'équipe finit par suivre ton rythme.
++Crescelia|2|Shockbolt|Timewarp,TaintedTotem|Maco touche de loin et se replace vite : une compétence, un tir, de l'or. Ton prochain item n'attend pas les éliminations.
++Dynamo|2|Strike|VortexStone,Timewarp|Maco Strike! emporte plusieurs héros et les étourdit au bout. Ton équipe les attend à l'arrivée avec 8 % de dégâts en plus.
++TaintedTotem|2|Witherbomb|Crescelia,Everbloom|Une gemme sur un ennemi coupe ses soins, une gemme sur un allié lui transmet l'anti-soin. Dans les deux cas, tu aides.
++OblivionCrown|1|Strike|WraithLeggings,Timewarp|Un Maco tout en dégâts existe et surprend, car toutes ses gemmes explosent. Il soigne aussi plus, mais meurt au premier contrôle.
++VortexStone|1|Shockbolt|Dynamo,Transference|Réussir Maco Sparkle! rapproche tout de suite ton saut et ton soin. Seulement si tu touches souvent, car la gemme est lente.
+
+@LtBelica|Une militaire qui vide le mana de l'ennemi et le fait taire au pire moment.
+-BurstFire: Attaque de base en rafale de trois balles.
+-VoidBomb: Bombe à retardement, qui rend du mana. Au rang maximum, elle explose deux fois.
+-SeismicAssault: Onde au sol qui projette en l'air et étourdit.
+-VoidDrone: Drone qui surveille une zone, vide le mana et foudroie ceux qui lancent des sorts.
+-NeuralDisruptor: Gros tir qui réduit au silence, plus fort si la cible a perdu du mana.
+-Innovation: Tes compétences gagnent un bonus au rang maximum, et tu gagnes de l'accélération.
++OblivionCrown|3|VoidBomb|TaintedScepter,Combustion|Void Bomb explose deux fois au rang maximum, et chaque explosion compte ta puissance magique. Neural Disruptor en profite également.
++ClawOfHermes|3|NeuralDisruptor|Prophecy,Orion|Ton drone et tes tirs vident le mana ensemble. Plus il en manque, plus Neural Disruptor et les compétences font de dégâts.
++TaintedScepter|3|VoidDrone|OblivionCrown,Timewarp|Le drone foudroie toute la zone pendant douze secondes. Les soigneurs perdent à la fois leur mana et presque la moitié de l'effet de leurs soins.
++Prophecy|2|BurstFire|Orion,ClawOfHermes|Ton arme tire en rafale. Avec cet item, tes attaques comptent vraiment, et elles s'intercalent entre deux bombes.
++Orion|2|BurstFire|Prophecy,Combustion|Il transforme l'accélération de tes items en vitesse d'attaque. Tes rafales préparent alors la cible : jusqu'à 16 % de dégâts en plus pour Neural Disruptor.
++Timewarp|2|VoidDrone|TaintedScepter,OblivionCrown|Au début, le drone met plus de trente secondes à revenir. Ajoute l'accélération d'Innovation, et il devient presque permanent.
++Combustion|2|VoidBomb|OblivionCrown,TaintedScepter|La double explosion de Void Bomb, plus celle de l'item : une vague de sbires ne passe plus le milieu de la carte.
++GolemsGift|2|SeismicAssault|TaintedScepter,Timewarp|Tu n'as aucune ruée. Seismic Assault arrête un assassin, l'armure t'aide à survivre au suivant.
++Overseer|1|NeuralDisruptor|OblivionCrown,Combustion|Au rang maximum, Neural Disruptor se recharge aussitôt si la cible meurt. Bon en tueur de héros isolés, moyen en combat d'équipe.
++WraithLeggings|1|NeuralDisruptor|OblivionCrown,Overseer|Contre des héros sans mana, ton ultime vise leurs PV manquants : l'item appuie sur le même point faible.
+
+@Muriel|Une ange gardienne, qui pose des boucliers et vole au secours d'un allié n'importe où.
+-Orb: Attaque de base à distance.
+-Serenity: Rayon à charger : ralentit, ou étourdit s'il est chargé à fond.
+-ConsecratedGround: Terre sacrée : soigne et accélère les alliés, blesse et freine les ennemis.
+-Alacrity: Orbe qui donne un bouclier et de la vitesse au premier allié touché.
+-ReversalOfFortune: Choisis un allié sur toute la carte : il reçoit un gros bouclier et tu voles jusqu'à lui.
+-Sentinel: Tes dégâts réduisent les soins ennemis, et tes alliés reçoivent plus de soins et de boucliers.
++Everbloom|3|Alacrity|Windcaller,CrystalTear|Un bouclier d'Alacrity toutes les dix secondes, et chacun rend l'allié plus dur à blesser. Consecrated Ground entretient l'effet sur tout un groupe.
++Windcaller|3|Alacrity|Everbloom,Timewarp|Alacrity protège et accélère d'un seul geste. Avec l'item, ton carry distance même un assassin en pleine ruée.
++Timewarp|3|Alacrity|Windcaller,CrystalTear|Muriel vaut par le nombre de boucliers qu'elle distribue. L'item en offre plusieurs de plus par combat, sans que tu aies à y penser.
++CrystalTear|2|Alacrity|Everbloom,Marshal|Ton mage reçoit un bouclier et devient plus fort pendant cinq secondes. Lance l'orbe juste avant qu'il attaque, pas après.
++Marshal|2|ConsecratedGround|CrystalTear,Windcaller|Consecrated Ground accélère déjà les attaques de tes alliés. L'aura en ajoute et leur donne des dégâts à chaque coup.
++Transference|2|Alacrity|Everbloom,Devotion|Quand un bouclier que tu as donné expire, un quart devient des PV pour l'allié. Rien n'est perdu, même si l'ennemi n'a pas attaqué.
++Devotion|2|ReversalOfFortune|Everbloom,Elysia|Tu voles vers un allié parce qu'il va mourir. Sous 40 % de PV, le bouclier de Reversal of Fortune gagne encore 10 %.
++Elysia|2|ReversalOfFortune|Devotion,Timewarp|Ton ultime a l'une des plus longues recharges du jeu. Vingt-cinq d'accélération dédiée te permettent un sauvetage de plus.
++Lunaria|1|ConsecratedGround|Everbloom,CrystalTear|Consecrated Ground blesse les ennemis pendant six secondes et remplit les charges, que ton prochain Alacrity change en soin. Il faut rester près du combat.
++Oathkeeper|1|Serenity|Marshal,Timewarp|Pour harceler en voie : chaque sort prépare un gros tir d'Orb. Tu blesses et réduis les soins en même temps grâce à Sentinel.
+
+@Narbash|Un batteur de jungle, dont la musique soigne ou accélère toute l'équipe.
+-Wallop: Attaque de base au corps à corps.
+-Thunk: Baguette lancée qui repousse et étourdit.
+-March: Version renforcée de ta musique pendant quelques secondes : grande vitesse ou gros soin.
+-SongOfMyPeople: Musique permanente : choisis soin ou vitesse pour toi et tes alliés.
+-CrashBangBoom: Solo de batterie qui ralentit puis hypnotise, et finit par projeter les ennemis.
+-Beatdrop: Chaque héros proche, allié ou ennemi, te donne puissance et armures.
++RaimentOfRenewal|3|SongOfMyPeople|VoidHelm,Transference|Ta musique soigne tout le monde par petites touches, toi compris. Avec 700 PV et de la ténacité, tu peux jouer plus longtemps en première ligne.
++TruesilverBracelet|3|CrashBangBoom|RaimentOfRenewal,SpectralSchematics|Ton solo dure trois secondes et s'arrête au premier étourdissement. Le bouclier te protège des contrôles pour aller jusqu'au dernier coup.
++WorldBreaker|3|CrashBangBoom|SpectralSchematics,RaimentOfRenewal|Chaque battement de l'ultime est un dégât magique : les six charges montent avant l'hypnose. La puissance tirée de tes PV améliore aussi tes soins.
++AegisOfAgawar|2|Beatdrop|RaimentOfRenewal,SyonicEcho|Mosh Pit te donne des armures quand il y a du monde. L'Égide les augmente encore, et sa puissance physique compte dans Thunk et l'ultime.
++SyonicEcho|1|Thunk|AegisOfAgawar,Rapture|Thunk utilise 130 % de ta puissance physique, ce qui étonne tout le monde. Une version bagarreuse de Narbash, à tester entre amis.
++Elafrost|2|Thunk|VoidHelm,RaimentOfRenewal|Étourdis avec Thunk, frappe, et le givre ralentit toute la zone pendant que March! fait courir ton équipe dans l'autre sens.
++VoidHelm|2|March|RaimentOfRenewal,Elafrost|March! te rend beaucoup de PV par seconde. Le Heaume améliore ta part et te protège des mages qui visent les supports.
++SpectralSchematics|2|Thunk|WorldBreaker,TruesilverBracelet|Thunk étourdit, ton solo hypnotise puis étourdit encore. Trois immobilisations, trois fois des dégâts en plus sur chaque ennemi.
++Overlord|1|Wallop|AegisOfAgawar,RaimentOfRenewal|Tes coups de baguette sont lourds pour un support. Cet item les étend à tout un groupe, si tu joues Narbash hors de la voie du duo.
++Windcaller|1|March|Everbloom,Timewarp|Un choix de vrai support : chaque soin accélère les tiens, même quand ta musique est réglée sur la guérison.
+
+@Phase|Une psychique qui se relie à un allié, le renforce et le ramène vers elle.
+-PulseBolt: Attaque de base à distance.
+-TelekineticLink: Lien avec un allié : plus de puissance pour vous deux. Relance pour le tirer vers toi.
+-PsychicFlare: Éclair autour de toi et de ton allié lié, qui aveugle les ennemis tournés vers lui.
+-EnergyLance: Rayon continu qui ralentit de plus en plus, puis immobilise.
+-Hyperflux: Énorme vitesse d'attaque, accélération et course pour toi et ton allié lié.
+-EssenceCatalyst: Chaque compétence vous soigne tous les deux. Ton Blink revient vite et augmente tes dégâts.
++Timewarp|3|EssenceCatalyst|CrystalTear,SpectralSchematics|Phase soigne en lançant des compétences, n'importe lesquelles. L'item en rend une seconde toutes les huit secondes : plus de sorts, plus de soins.
++CrystalTear|3|EssenceCatalyst|Timewarp,Oathkeeper|Essence Catalyst soigne ton allié lié à chaque sort, ce qui vous garde tous deux renforcés presque en permanence. Idéal à côté d'un mage.
++SpectralSchematics|3|EnergyLance|VortexStone,Timewarp|Energy Lance finit par immobiliser sa cible, qui prend alors un coup de plus selon ses PV actuels. PV et accélération sont ce qu'il te faut.
++Oathkeeper|2|PulseBolt|Prophecy,CrystalTear|Pulse Bolt utilise déjà un peu ta puissance magique. Après chaque sort, il devient une vraie menace, surtout pendant Hyperflux.
++Prophecy|2|Hyperflux|Oathkeeper,Marshal|Hyperflux te donne jusqu'à 75 % de vitesse d'attaque. Il serait dommage de ne pas en profiter toi aussi avec des dégâts à chaque tir.
++VortexStone|2|EnergyLance|SpectralSchematics,Dynamo|Une fois l'ennemi immobilisé par Energy Lance, tes sorts reviennent 20 % plus tôt, donc ton lien et tes soins aussi.
++TaintedTotem|2|PsychicFlare|CrystalTear,Timewarp|Tu soignes ton carry à chaque sort, et il reçoit l'anti-soin sans dépenser un emplacement. Un cadeau rare pour un tireur.
++Marshal|2|TelekineticLink|Prophecy,CrystalTear|Relie-toi à ton tireur et reste près de lui : lien, aura et Hyperflux augmentent tous ce qu'il fait le mieux, attaquer.
++Dynamo|1|EnergyLance|VortexStone,SpectralSchematics|Son effet est excellent, mais Energy Lance demande huit touches avant d'immobiliser. À prendre si ton équipe manque de contrôles.
++GalaxyGreaves|1|TelekineticLink|Timewarp,VortexStone|Arrive la première, relie un allié, tire-le hors du danger : la vitesse sur la carte rend ces sauvetages possibles.
+
+@Wood|Un arbre hanté qui agrippe, vomit des insectes et plonge la carte dans le noir.
+-Clobber: Attaque de base au corps à corps.
+-Grasp: Lianes à charger, qui attrapent le premier ennemi et le tirent vers toi.
+-Bastion: Insectes : soignent et renforcent les alliés, blessent les ennemis et réduisent leurs armures.
+-Depart: Poing chargé qui hypnotise autour de toi. Tu prends moins de dégâts pendant la charge.
+-Nearsight: Les ennemis ne voient presque plus rien, et tous les héros reçoivent tes insectes.
+-Pulverise: Ta prochaine attaque de base frappe selon tes PV et te rend une belle part de vie.
++VoidHelm|3|Pulverise|WorldBreaker,RaimentOfRenewal|Extract te rend jusqu'à 9 % de tes PV max, Contagion te soigne aussi. PV et soins augmentés : l'item améliore les deux côtés du calcul.
++WorldBreaker|3|Pulverise|VoidHelm,Megacosm|Extract grandit avec tes PV et ta puissance magique, et l'item transforme les uns en l'autre. Les insectes entretiennent ses charges.
++Megacosm|3|Bastion|WorldBreaker,TaintedScepter|Contagion blesse toutes les demi-secondes, donc la brûlure dure aussi longtemps que les insectes. Avec Eclipse, c'est toute l'équipe adverse qui brûle.
++Dynamo|3|Grasp|Elafrost,SpectralSchematics|Beguile hypnotise jusqu'à 1,5 seconde : la cible que tu viens d'agripper prend 8 % de plus de tous tes alliés.
++Elafrost|2|Pulverise|VoidHelm,RaimentOfRenewal|Une compétence, puis Extract et le givre dans le même coup. L'ennemi attrapé par Abduct reste ralenti près de ton équipe.
++TaintedScepter|2|Bastion|Megacosm,WorldBreaker|Tes insectes collent à l'ennemi pendant trois secondes et réduisent ses soins. Eclipse applique même l'effet à toute la carte.
++RaimentOfRenewal|2|Pulverise|VoidHelm,Elafrost|Extract frappe et soigne selon tes PV max. Avec 700 de plus, un arbre déjà robuste devient très difficile à déraciner.
++SpectralSchematics|2|Depart|Dynamo,WorldBreaker|Beguile peut hypnotiser plusieurs héros à la fois, et chacun perd un bout de ses PV actuels. Simple et efficace en combat d'équipe.
++FluxMatrix|2|Bastion|Megacosm,WorldBreaker|Contagion réduit les armures adverses, l'aura augmente les dégâts magiques reçus : ton mage te remerciera deux fois.
++AstralCatalyst|1|Nearsight|TaintedScepter,Megacosm|Eclipse est l'un des ultimes les plus longs à revenir. L'item l'accélère à chaque élimination, mais il ne te rend pas plus solide.
+
+@Zinx|Une infirmière de choc : soins ciblés, disque rebondissant et résurrection.
+-PistolShot: Attaque de base à distance, qui empoisonne un peu plus à chaque touche.
+-HealStream: Seringue de soin sur un allié, plus forte s'il est blessé.
+-StunShot: Disque qui étourdit et rebondit d'un ennemi à l'autre.
+-BadMedicine: Flaque radioactive qui ralentit, puis explose.
+-Resurrection: Toi ou un allié : s'il meurt dans les 4 s, il revient à la vie.
+-Passive: Blesser des héros cinq fois te fait courir plus vite et augmente beaucoup ton prochain soin.
++Marshal|3|PistolShot|CrystalTear,Orion|Zinx doit toucher cinq fois pour activer son passif. La vitesse d'attaque t'y aide, et ton carry profite de la même aura.
++Everbloom|3|HealStream|Windcaller,Lunaria|Infuse est un soin direct, facile à viser. L'allié touché encaisse mieux et se libère plus vite des contrôles pendant deux secondes.
++Lunaria|3|PistolShot|Everbloom,Marshal|Tu dois déjà blesser des héros pour renforcer Infuse. Les mêmes dégâts chargent l'item : les deux bonus tombent sur le même soin.
++Orion|2|PistolShot|Prophecy,Marshal|Ton accélération devient de la vitesse d'attaque, donc ton poison et ton passif montent vite. Pour une Zinx qui soigne et qui fait mal.
++Prophecy|2|PistolShot|Orion,Crescelia|Refibrillator empoisonne en dégâts magiques, l'item en ajoute à chaque balle. Tu harcèles la voie sans dépenser de mana.
++Crescelia|2|BadMedicine|Marshal,Timewarp|Flaque sous l'ennemi, puis un tir : de l'or à chaque passage. Parfait pour un support qui attaque autant que toi.
++Timewarp|2|HealStream|Everbloom,CrystalTear|Infuse descend à sept secondes, Bad Medicine à six. Avec l'item, tu as toujours quelque chose à lancer.
++Devotion|2|HealStream|Everbloom,Windcaller|Infuse est plus fort sur un allié blessé, [[Devotion]] aussi. Garde ton soin pour le dernier moment, il peut presque doubler.
++CrystalTear|2|HealStream|Timewarp,Lunaria|Un soin sur ton mage avant son combo, et vous devenez tous deux plus forts pendant cinq secondes.
++Windcaller|1|Resurrection|Everbloom,Devotion|Pour aider quelqu'un à fuir : Neural Regenesis donne déjà beaucoup de vitesse, l'item ajoute la sienne à chacun de tes soins.

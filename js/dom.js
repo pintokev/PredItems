@@ -48,7 +48,8 @@ export function riche(texte, { termes = true, chiffres = false, liens = true } =
         if (!t || vus.has(t)) continue;
         vus.add(t);
         avecChiffres(sortie, m.slice(d, r.index), chiffres);
-        sortie.append(h('button.terme', { type: 'button', onclick: (e) => { e.preventDefault(); e.stopPropagation(); montrerTerme(t); } }, r[0]));
+        const ouvrir = (e) => { if (e.type === 'keydown' && !['Enter', ' '].includes(e.key)) return; e.preventDefault(); e.stopPropagation(); montrerTerme(t); };
+        sortie.append(h('span.terme', { role: 'button', tabindex: '0', onclick: ouvrir, onkeydown: ouvrir }, r[0]));
         d = r.index + r[0].length;
       }
       avecChiffres(sortie, m.slice(d), chiffres);
