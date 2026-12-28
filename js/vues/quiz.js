@@ -47,12 +47,13 @@ export function vueQuiz(vue) {
   vue.querySelector('.scene > img').classList.add('vitrine');
 }
 
+// « seulement » : les questions ratées à refaire, telles quelles.
 function demarrer(vue, r, seulement) {
   const p = rangement.lire('quiz', progresVide());
   mode = r.mode;
-  const tous = [...app.D.items.values(), ...app.D.atouts.values()], items = seulement ? seulement.map(trouver) : tous;
+  const tous = [...app.D.items.values(), ...app.D.atouts.values()], items = seulement ? seulement.map((q) => trouver(q.id)) : tous;
   // Les mauvaises réponses viennent de tout le jeu, même quand on ne refait que deux items ratés.
-  seance = creerSeance({ items, tous: seulement ? tous : null, progres: p, types: r.types, longueur: seulement ? seulement.length : r.longueur, genres: seulement ? [...new Set(items.map((i) => i.genre))] : contenu(r) });
+  seance = creerSeance({ items, tous: seulement ? tous : null, imposees: seulement || [], progres: p, types: r.types, longueur: seulement ? seulement.length : r.longueur, genres: seulement ? [...new Set(items.map((i) => i.genre))] : contenu(r) });
   seance.progres = p; seance.reglages = r;
   question = seance.suivante();
   montrer(vue);
@@ -107,8 +108,8 @@ function dos(vue, i) {
 export const statsListe = (i) => h('dl.stats', statsTriees(i.stats).map(([s, v]) => h('div', h('dd', valeurStat(s, v)), h('dt', STATS[s].nom))));
 
 function bilan(vue) {
-  const s = seance, rates = [...new Set(s.bilan.filter((b) => !b.juste).map((b) => b.id))];
-  const refaire = () => { const r = s.reglages; seance = null; demarrer(vue, r, rates); };
+  const s = seance, rates = [...new Set(s.bilan.filter((b) => !b.juste).map((b) => b.id))], questions = rates.map((id) => { const { type } = s.bilan.find((b) => b.id === id && !b.juste); return { id, type }; });
+  const refaire = () => { const r = s.reglages; seance = null; demarrer(vue, r, questions); };
   vue.replaceChildren(h('div.quiz', h('h1', 'Bilan'), h('p.score', { id: 'score' }, `${s.justes} sur ${s.posees}`),
     rates.length ? h('div.section', h('h2', 'À retravailler'), h('ul', rates.map((id) => { const i = trouver(id); return h('li.synergie', { 'data-rate': id }, h('a', { href: lien(i), tabindex: '-1', 'aria-hidden': 'true' }, img(i, 54)), h('div', h('a.nom', { href: lien(i) }, i.fr), i.dossier ? [h('p.discret.petit', origineAtout(i)), effetAtout(i)] : [h('p', riche(i.resume)), detailItem(i)])); })))
       : h('p.section', 'Aucune erreur. Ces questions reviendront plus tard, pour vérifier que tu retiens bien.'),

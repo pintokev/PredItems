@@ -46,6 +46,33 @@ test('quiz : un item raté revient dans la séance, et plus souvent ensuite', ()
   assert.ok(moy((r) => r) > 2 * moy((r) => !r), `${moy((r) => r)} contre ${moy((r) => !r)}`);
   assert.ok(DELAIS.every((d, k) => !k || d > DELAIS[k - 1]));
 });
+test('quiz : pas toujours les mêmes items d’une séance à l’autre', () => {
+  // Quelqu'un qui rate une question sur deux enchaîne 8 séances le même jour.
+  for (const taux of [0.3, 0.5, 0.8]) {
+    const pr = progresVide(); let t = new Date(2027, 0, 5, 18).getTime(), total = 0; const poses = new Set();
+    for (let s = 0; s < 8; s++) {
+      const se = creerSeance({ items, progres: pr, longueur: 10, alea, maintenant: () => t }), fois = {}; let neufs = 0;
+      for (let q; (q = se.suivante()); t += 15000) {
+        if (!q.revient) { assert.ok(!poses.has(q.id), `${q.id} déjà vu dans une séance précédente du même jour`); neufs++; poses.add(q.id); }
+        fois[q.id] = (fois[q.id] || 0) + 1; assert.ok(fois[q.id] <= 2, 'un raté ne revient qu’une fois par séance'); se.repondre(q, alea() < taux);
+      }
+      assert.ok(neufs >= 6, `${neufs} nouveaux sur 10`); total += neufs;
+    }
+    assert.ok(total >= 48);
+  }
+});
+test('quiz : un raté est à revoir dès le lendemain matin, pas avant, et il revient vraiment', () => {
+  const pr = progresVide(), soir = new Date(2027, 0, 5, 22, 30).getTime(), se = creerSeance({ items, progres: pr, longueur: 1, alea, maintenant: () => soir }), q = se.suivante(); se.repondre(q, false);
+  const f = Object.values(pr.fiches)[0]; assert.ok(f.d > new Date(2027, 0, 6, 3).getTime() && f.d <= new Date(2027, 0, 6, 7).getTime());
+  const poses = (t) => { const s = creerSeance({ items, progres: structuredClone(pr), longueur: 10, alea, maintenant: () => t }), l = []; for (let x; (x = s.suivante());) { l.push(`${x.id}:${x.type}`); s.repondre(x, true); } return l; };
+  assert.ok(!poses(soir + 600000).includes(`${q.id}:${q.type}`)); assert.ok(poses(new Date(2027, 0, 6, 8).getTime()).includes(`${q.id}:${q.type}`));
+  // Rater après minuit compte encore pour la soirée : à revoir le matin même.
+  const p2 = progresVide(), nuit = new Date(2027, 0, 6, 1).getTime(), s2 = creerSeance({ items, progres: p2, longueur: 1, alea, maintenant: () => nuit }); s2.repondre(s2.suivante(), false); assert.equal(Object.values(p2.fiches)[0].d, f.d);
+});
+test('quiz : refaire les ratés repose exactement les questions ratées', () => {
+  const pr = progresVide(), tous = [...items], s = creerSeance({ items, progres: pr, longueur: 10, alea }), r = []; for (let q; (q = s.suivante());) { const ok = !!q.revient || r.length >= 4; if (!ok) r.push({ id: q.id, type: q.type }); s.repondre(q, ok); }
+  const l = r.map((x) => I(x.id)), n = creerSeance({ items: l, tous, imposees: r, progres: pr, longueur: r.length, alea }), vus = []; for (let q; (q = n.suivante());) { vus.push({ id: q.id, type: q.type }); assert.equal(q.choix.length, 4); n.repondre(q, true); } assert.deepEqual(vus, r);
+});
 test('recherche : français, anglais, sans accents', () => {
   const ch = (q) => filtrer(D, { ...FILTRES_VIDES, q }).map((i) => i.id);
   assert.ok(ch('renaissance').includes('Rebirth')); assert.ok(ch('REBIRTH').includes('Rebirth')); assert.ok(ch('egide').includes('AegisOfAgawar')); assert.deepEqual(ch('grimoire vie'), ['Lifebinder']); assert.deepEqual(ch('zzzz'), []);

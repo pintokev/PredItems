@@ -9,8 +9,11 @@ export const SUJETS = {
   augments: { nom: 'Augments', genres: ['augment'], types: { effet: 'Son effet', qui: 'À quel héros il appartient', quand: 'Quand le choisir', nom: 'Son nom' } },
 };
 const JOUR = 86400000;
-// Délai avant de revoir un item, selon le nombre de réussites de suite.
-export const DELAIS = [0, 1, 3, 7, 16, 35].map((j) => j * JOUR);
+// Jours avant de revoir un item, selon le nombre de réussites de suite. Un raté revient le lendemain, jamais dans la séance suivante du même jour.
+export const DELAIS = [1, 3, 7, 16, 35, 60].map((j) => j * JOUR);
+export const PART_REPRISES = 0.4; // au plus 4 questions sur 10 déjà posées, tant qu'il reste des items jamais vus
+// La journée change à 4 h du matin : un item raté le soir est à revoir dès le matin.
+const echeance = (t, delai) => { const d = new Date(t - 4 * 3600000); d.setHours(4, 0, 0, 0); d.setDate(d.getDate() + Math.round(delai / JOUR)); return d.getTime(); };
 export const ECART_RATE = 3; // un item raté revient après 3 autres questions
 
 export const progresVide = () => ({ v: 1, fiches: {} });
@@ -32,7 +35,7 @@ export function repondre(progres, id, type, juste, maintenant = Date.now()) {
   const f = progres.fiches[cle(id, type)] || { b: 0, n: 0, r: 0 };
   f.n++;
   if (juste) f.b = Math.min(f.b + 1, DELAIS.length - 1); else { f.r++; f.b = 0; }
-  f.d = maintenant + DELAIS[f.b];
+  f.d = echeance(maintenant, DELAIS[f.b]);
   progres.fiches[cle(id, type)] = f;
   return f;
 }
@@ -42,20 +45,26 @@ export const niveau = (progres, id, type) => progres.fiches[cle(id, type)]?.b ||
 const melanger = (l, alea) => { const t = [...l]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(alea() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
 
 // Une séance pioche, dans cet ordre : les ratés du moment, ce qui est à revoir aujourd'hui, puis du nouveau.
-export function creerSeance({ items, tous, progres, types = Object.keys(TYPES), longueur = 10, genres = ['fini', 'blason', 'composant', 'conso'], alea = Math.random, maintenant = () => Date.now() }) {
-  const rang = { fini: 0, blason: 1, composant: 2, conso: 3, eternel: 0, benediction: 1, augment: 0 };
+export function creerSeance({ items, tous, imposees = [], progres, types = Object.keys(TYPES), longueur = 10, genres = ['fini', 'blason', 'composant', 'conso'], alea = Math.random, maintenant = () => Date.now() }) {
+  // Jamais vus d'abord. Pour les items, on finit un genre (avec ses autres questions) avant de passer au suivant.
+  const connus = new Set(Object.keys(progres.fiches).map((k) => k.split(':')[0]));
+  const rang = (i) => (connus.has(i.id) ? { fini: 1, blason: 3, composant: 5, conso: 7, eternel: 2, benediction: 3, augment: 1 } : { fini: 0, blason: 2, composant: 4, conso: 6, eternel: 0, benediction: 1, augment: 0 })[i.genre];
   const listeItems = [...items].filter((i) => genres.includes(i.genre) && typesPossibles(i).some((t) => types.includes(t)));
   const parId = new Map(listeItems.map((i) => [i.id, i]));
-  const ordreNeuf = melanger(listeItems, alea).sort((a, b) => rang[a.genre] - rang[b.genre]);
+  const ordreNeuf = melanger(listeItems, alea).sort((a, b) => rang(a) - rang(b)), file = [...imposees];
   const rates = []; // { id, type, apres }
   const vus = new Set();
-  let posees = 0, dernier = null, justes = 0;
+  let posees = 0, dernier = null, justes = 0, reprises = 0;
   const bilan = [];
 
   function choisir() {
     const t = maintenant();
+    if (file.length) return file.shift();
     const pret = rates.findIndex((r) => r.apres <= posees && r.id !== dernier);
-    if (pret >= 0) { const [r] = rates.splice(pret, 1); return { id: r.id, type: r.type, revient: true }; }
+    const neuf = ordreNeuf.find((i) => !vus.has(i.id) && i.id !== dernier && typesPossibles(i).some((x) => types.includes(x) && !progres.fiches[cle(i.id, x)]));
+    // Tant qu'il reste des items jamais vus, ils passent devant ; ensuite, ce sont les révisions.
+    const inconnu = neuf && !connus.has(neuf.id), place = !inconnu || reprises < PART_REPRISES * (posees + 1);
+    if (pret >= 0 && place) { const [r] = rates.splice(pret, 1); return { id: r.id, type: r.type, revient: true }; }
     const dus = [];
     for (const [k, f] of Object.entries(progres.fiches)) {
       const [id, type] = k.split(':');
@@ -63,9 +72,7 @@ export function creerSeance({ items, tous, progres, types = Object.keys(TYPES), 
       dus.push({ id, type, b: f.b, d: f.d });
     }
     dus.sort((a, b) => a.b - b.b || a.d - b.d);
-    const neuf = ordreNeuf.find((i) => !vus.has(i.id) && i.id !== dernier && typesPossibles(i).some((x) => types.includes(x) && !progres.fiches[cle(i.id, x)]));
-    // Deux révisions pour une nouveauté.
-    if (dus.length && (!neuf || posees % 3 !== 2)) return dus[0];
+    if (dus.length && (!neuf || (inconnu ? place && posees % 3 === 2 : posees % 3 !== 2))) return { ...dus[0], reprise: true };
     if (neuf) return { id: neuf.id, type: melanger(typesPossibles(neuf).filter((x) => types.includes(x) && !progres.fiches[cle(neuf.id, x)]), alea)[0] };
     // Tout est à jour : on reprend ce qui sera à revoir le plus tôt.
     const reste = melanger(listeItems.filter((i) => i.id !== dernier && !vus.has(i.id)), alea);
@@ -85,13 +92,13 @@ export function creerSeance({ items, tous, progres, types = Object.keys(TYPES), 
     suivante() {
       if (this.finie) return null;
       const c = choisir(); if (!c) return null;
-      vus.add(c.id); dernier = c.id;
+      vus.add(c.id); dernier = c.id; if (c.revient || c.reprise) reprises++;
       return { ...fabriquer(parId.get(c.id), c.type, tous || (listeItems.length > 12 ? listeItems : [...items]), niveau(progres, c.id, c.type), alea), revient: !!c.revient };
     },
     repondre(question, juste) {
       posees++; if (juste) justes++;
       repondre(progres, question.id, question.type, juste, maintenant());
-      if (!juste) rates.push({ id: question.id, type: question.type, apres: posees + ECART_RATE });
+      if (!juste && !question.revient) rates.push({ id: question.id, type: question.type, apres: posees + ECART_RATE });
       bilan.push({ id: question.id, type: question.type, juste });
     },
   };
