@@ -7,13 +7,13 @@
 -Eventide: Nuage noir en ligne droite, ta plus grosse compétence normale.
 -Feast: Bond sur un héros, que tu bloques avant de lui retirer une part de ses PV max.
 -BloodTithe: Toucher un héros deux fois en 4 s le fait saigner en dégâts bruts et t'accélère.
-+OblivionCrown|3|Feast|Caustica,Noxia|Feast retire des PV max, et ce pourcentage augmente lui-même avec ta puissance magique. Un quart de puissance en plus se ressent donc deux fois sur ce coup.
++OblivionCrown|3|Feast|Caustica,Noxia|Feast retire des PV max, et ce pourcentage augmente avec ta puissance magique. Un quart de puissance en plus se ressent donc même contre un héros qui a beaucoup de PV.
 +Caustica|3|Eventide|OblivionCrown,Noxia|Tu n'as que quelques secondes pour tuer. En ignorant plus d'un tiers de l'armure magique, Eventide et Blade Siphon gardent leur force quand l'ennemi s'équipe.
 +Overseer|3|Feast|OblivionCrown,Caustica|Feast est ton ultime : plus de dégâts, et un quart rendu en vie. C'est ce qui te permet de survivre après avoir sauté au milieu des autres.
 +Noxia|2|BloodTithe|Caustica,WraithLeggings|Blood Tithe demande déjà deux compétences sur le même héros. Le même enchaînement déclenche [[Noxia]], et deux morceaux de PV max partent en même temps.
 +WraithLeggings|2|Eventide|OblivionCrown,Noxia|Après Feast, la cible est souvent sous 40 % de PV. Garde Eventide pour ce moment, puis profite de la vitesse pour rejoindre ton ombre.
 +Magnify|2|BladeSiphon|Megacosm,TaintedScepter|Pour des combats plus longs en offlane : PV, omnivampirisme et armure magique qui baisse, le tout déclenché par Blade Siphon sur chaque ennemi autour.
-+TaintedScepter|2|BladeSiphon|Caustica,Magnify|Un seul tourbillon coupe les soins de tous ceux qui t'entourent. Ses charges sont pleines quand tu sors de l'ombre, donc ton premier sort est le plus fort.
++TaintedScepter|2|BladeSiphon|Caustica,Magnify|Un seul tourbillon enlève presque la moitié des soins à tous ceux qui t'entourent. Ses charges sont pleines quand tu sors de l'ombre, donc ton premier sort est le plus fort.
 +Lifebinder|2|BladeSiphon|Overseer,OblivionCrown|Shadow Slip t'autorise à rester blessée sans mourir. À peu de PV, ta puissance et ton vol de vie grimpent, et un tourbillon suffit à te relever.
 +SpiritOfAmir|1|Eventide|Caustica,OblivionCrown|Seulement si tu joues Countess dans la jungle : Eventide traverse le camp entier et l'item te soigne tant que tu restes sous les arbres.
 +AmuletOfChaos|1|ShadowSlip|OblivionCrown,Caustica|Ta première victime rend 65 % de l'attente de Shadow Slip. Tu peux donc plonger une deuxième fois, mais l'item ne fait rien si personne ne meurt.
@@ -32,11 +32,11 @@
 +Megacosm|2|SeekAndDestroy|Entropy,TaintedScepter|Le drone suit sa cible 2,5 secondes, et la brûlure reste active du début à la fin. Pratique contre les héros qui misent sur leurs PV.
 +Combustion|2|StickyMine|OblivionCrown,Caustica|La mine attire l'attention, l'explosion bonus finit le travail. Les nombreuses touches de ton drone ramènent sa recharge très vite.
 +TaintedScepter|2|TeslaDome|Entropy,Megacosm|Un dôme de cinq secondes sur un objectif, et personne ne peut plus se soigner correctement dessous. Le drone fait pareil en plus petit.
-+Soulbinder|2|StickyMine|OblivionCrown,WraithLeggings|Mine et drone partent de très loin : reste à distance, gagne 8 % de dégâts et un point de puissance définitif à chaque fois.
++Soulbinder|2|StickyMine|OblivionCrown,WraithLeggings|Mine et drone partent de loin : reste à distance, gagne 8 % de dégâts et, toutes les 8 s au mieux, un point de puissance que tu gardes jusqu'à la fin.
 +WraithLeggings|1|StickyMine|OblivionCrown,Caustica|La mine explose avec du retard, souvent quand l'ennemi est déjà bien blessé. Intéressant si ton équipe fait beaucoup de dégâts avant toi.
 +Timewarp|1|SecurityGate|AzureCore,TaintedScepter|Pour voir ta barrière plus souvent : elle protège, immobilise et accélère. Le mana inclus évite de repartir à la base entre deux vagues.
 
-@Gideon|Un mage de l'espace dont les météores et le trou noir grandissent avec son mana.
+@Gideon|Un mage de l'espace dont la comète et les météores frappent plus fort quand il a beaucoup de mana.
 -PortalBlast: Attaque de base à distance, un peu plus forte selon ton mana max.
 -VoidBreach: Comète qui explose et ralentit. Sa recharge avance plus vite si tu as beaucoup de mana.
 -CosmicRift: Météore qui tombe sur une zone.
@@ -64,8 +64,8 @@
 +OblivionCrown|3|R2000Missile|Caustica,Soulbinder|Au rang maximum, le missile prend 100 % de ta puissance magique et revient en sept secondes. Peu de mages ont un sort aussi fort, aussi souvent.
 +Caustica|3|MakeItRain|OblivionCrown,Noxia|Make It Rain arrose toute une équipe, y compris ses tanks. Ignorer une partie de l'armure compte sur chacun des trente-deux missiles.
 +WraithLeggings|3|R2000Missile|OblivionCrown,Soulbinder|Un ennemi qui fuit avec peu de vie est ta cible préférée : le missile le rattrape et inflige 12 % de plus sous 40 % de PV.
-+Soulbinder|2|R2000Missile|OblivionCrown,Caustica|Ton missile dépasse largement les 1450 unités demandées. Tire de loin dès le début : le point de puissance gagné à chaque fois reste acquis.
-+Noxia|2|LandMine|Caustica,OblivionCrown|Mine puis missile : deux sorts différents sur la même cible, bloquée le temps qu'il arrive. Six pour cent de ses PV max s'ajoutent au total.
++Soulbinder|2|R2000Missile|OblivionCrown,Caustica|Ton missile part de très loin, au-delà des 1450 unités demandées. Tire dès le début de la partie : la puissance gagnée, un point à la fois, reste pour toujours.
++Noxia|2|LandMine|Caustica,OblivionCrown|Mine puis missile : deux sorts différents sur la même cible, étourdie une demi-seconde. Six pour cent de ses PV max s'ajoutent au total.
 +TaintedScepter|2|SlowGrenades|Caustica,Combustion|Un tapis de grenades bloque un passage et marque tout ce qui le traverse. Les soins adverses sont réduits avant même le vrai combat.
 +Overseer|2|MakeItRain|OblivionCrown,Caustica|Ton ultime frappe pendant quatre secondes entières. Avec 15 % de dégâts en plus et le soin associé, tu redescends en meilleure forme qu'au décollage.
 +Oathkeeper|2|ArmedSalvo|Crescelia,OblivionCrown|Armed Salvo transforme déjà une attaque de base en explosion. [[Oathkeeper]] ajoute la sienne, et lancer des sorts prépare les deux.
@@ -77,17 +77,17 @@
 -Molotov: Cocktail enflammé qui laisse une zone de feu.
 -FlameTurret: Pose une tourelle qui tire toute seule, jusqu'à trois à la fois. Attaque un ennemi pour la lui faire viser.
 -OilSpill: Flaque d'huile qui ralentit. Le feu l'enflamme.
--Inferno: Lance-flammes en cône pendant 3 s, qui se termine par une explosion repoussante.
+-Inferno: Lance-flammes en cône pendant 3 s, qui se termine par une explosion qui repousse les héros.
 -BadlandsCritter: Ton huile colle aux ennemis. Tes flammes l'allument et les font brûler.
 +Megacosm|3|FlameTurret|Magnify,WorldBreaker|Une tourelle suffit pour entretenir la brûlure de l'item sans que tu fasses quoi que ce soit. Personne ne peut rester longtemps dans ta zone.
-+Magnify|3|Inferno|Megacosm,Caustica|Inferno touche en continu, donc les cinq réductions d'armure magique sont posées dès la première seconde. Les PV en plus t'aident à tenir si près.
++Magnify|3|Inferno|Megacosm,Caustica|Inferno touche en continu, donc les cinq réductions d'armure magique montent vite. Les PV en plus t'aident à tenir si près.
 +WorldBreaker|3|Inferno|Megacosm,Magnify|Pour cracher du feu trois secondes, il faut survivre trois secondes. PV, ténacité et dégâts qui montent : tout est là.
 +OblivionCrown|2|Inferno|Caustica,Megacosm|Inferno, tourelles, huile enflammée, brûlure : chaque flamme utilise ta puissance. Mieux vaut avoir d'abord un item qui te garde en vie.
 +Caustica|2|FlameTurret|OblivionCrown,Megacosm|Trois tourelles visent souvent le tank placé devant. Avec l'armure ignorée, même lui doit reculer ou les détruire.
 +Dreambinder|2|Molotov|WorldBreaker,Megacosm|Molotov, huile et tourelles ralentissent sans pause. Dans un couloir de jungle, l'ennemi n'avance presque plus.
 +TaintedScepter|2|FlameTurret|Magnify,Megacosm|Tes tourelles appliquent l'anti-soin à ta place, même pendant que tu recules. Très gênant pour un combattant qui compte sur son vol de vie.
 +OrbOfGrowth|2|Molotov|WorldBreaker,Megacosm|Molotov et tourelles nettoient une vague en deux secondes : tu montes de niveau avant les autres, et tes tourelles gagnent des PV à chaque niveau.
-+GaussianGreaves|1|Inferno|WorldBreaker,Magnify|Ta portée est courte et tu n'as pas de ruée. Le double saut te met à bonne distance pour Inferno, ou te sort d'un mauvais pas.
++GaussianGreaves|1|Inferno|WorldBreaker,Magnify|Inferno se lance de près et tu n'as pas de ruée. Le double saut te met à bonne distance, ou te sort d'un mauvais pas.
 +Entropy|1|FlameTurret|Megacosm,Caustica|Plus tu as de sources de feu actives, plus il rapporte. Excellent au milieu de trois tourelles, moyen si on te force à bouger.
 
 @Morigesh|Une sorcière des marais qui marque sa victime et la dévore avec ses insectes.
@@ -121,7 +121,7 @@
 +Combustion|2|HarvestNettles|OblivionCrown,Caustica|Harvest Nettles part toutes les trois à cinq secondes. Tu places l'explosion bonus quand tu veux, et chaque touche la rapproche.
 +Megacosm|2|BramblePatch|TaintedScepter,Voidbinder|Les ronces renouvellent la brûlure à chaque contact. Le tank qui protège son équipe perd une part de ses PV max juste en restant debout.
 +Timewarp|2|HarvestNettles|TaintedScepter,GolemsGift|Beaucoup de sorts à recharge courte, donc beaucoup de mana dépensé. L'item règle les deux problèmes, et Fly Trap revient plus tôt.
-+GolemsGift|2|HarvestNettles|Timewarp,OblivionCrown|Lancer Harvest Nettles sans arrêt rend les charges d'armure aussitôt perdues. C'est ta meilleure défense contre un assassin physique.
++GolemsGift|2|HarvestNettles|Timewarp,OblivionCrown|Chaque Harvest Nettles te redonne une charge d'armure perdue, et tu en lances sans arrêt. C'est ta meilleure défense contre un assassin physique.
 +WraithLeggings|2|UntamedGrowth|OblivionCrown,Caustica|La seconde moitié d'Untamed Growth explose quand la cible est déjà blessée. La vitesse compense aussi ton absence de ruée.
 +Voidbinder|1|UntamedGrowth|Megacosm,Caustica|La plante, puis les ronces : l'ennemi brûle, et de plus en plus fort à mesure que ses PV baissent. Il nettoie aussi très bien les monstres.
 +GaussianGreaves|1|FlyTrap|GolemsGift,TaintedScepter|Fly Trap attrape tout le monde autour de toi. Double saut dans le groupe, onde de choc, plante géante : risqué, mais ça gagne un combat.
@@ -129,7 +129,7 @@
 @Emerald|Un mage canonnier : zones, étourdissement et rayons géants qui traversent la carte.
 -FluxBolt: Attaque de base à distance.
 -ParticleShredder: Rafale de projectiles qui suivent leur cible, tant que tu as du mana.
--DreadNova: Orbe lancée qui étourdit en zone.
+-DreadNova: Orbe lancé qui étourdit en zone.
 -EtherCrystal: Cristal qui repousse puis aspire les ennemis dans une tempête. Soulève aussi tes alliés.
 -SynapticObliterator: Jusqu'à cinq rayons à très longue portée, plus forts sur les blessés.
 -Disintegrate: Chaque touche de sort augmente les dégâts de la suivante, sans limite sur les héros.
@@ -158,14 +158,14 @@
 +Crescelia|2|DamageDash|Oathkeeper,Timewarp|Erase Vector te demande une attaque de base sur le héros d'en face. Elle rapporte alors de l'or, et tu termines tes items avant lui.
 +Oathkeeper|2|DamageDash|Combustion,OblivionCrown|Ta ruée charge un tir explosif, [[Oathkeeper]] charge le même. Pendant l'ultime, tu le fais deux fois de suite.
 +WraithLeggings|2|UltimateV3|OblivionCrown,Caustica|La bombe de Final Thread fait presque deux fois plus mal à un héros mourant. L'item ajoute 12 % exactement dans ce cas.
-+TaintedScepter|2|DroneReturn|Caustica,Timewarp|Ton drone blesse à l'aller et au retour, sur toute une ligne. Un bon moyen de réduire les soins de plusieurs ennemis sans t'approcher.
++TaintedScepter|2|DroneReturn|Caustica,Timewarp|L'aller de ton drone inflige des dégâts magiques sur toute une ligne. Un bon moyen de réduire les soins de plusieurs ennemis sans t'approcher.
 +Noxia|1|LobPull|OblivionCrown,Caustica|Les fils te poussent à varier les sorts, ce que [[Noxia]] demande aussi. À prendre si tu arrives à toucher deux fois la même personne.
 +AstralCatalyst|1|UltimateV3|Timewarp,OblivionCrown|Si tu enchaînes les éliminations, Final Thread revient bien plus vite, et tout ton kit reste surchargé plus souvent.
 
 @Bright|Une prêtresse des âmes qui ramasse l'essence des morts pour renforcer ses sorts.
 -SacredBeam: Attaque de base à distance.
 -WaveChannel: Trois vagues d'énergie qui traversent les ennemis, davantage si tu as beaucoup d'essence.
--LifeDrain: Orbe qui attire, blesse et te soigne. Elle exécute les ennemis presque morts.
+-LifeDrain: Orbe qui attire, blesse et te soigne. Il exécute les ennemis presque morts.
 -HorrorBlast: Boule démoniaque qui hypnotise les ennemis touchés.
 -AbyssalRift: Téléportation sur une zone, avec un vortex qui tire sur tout le monde pendant 5 s.
 -EssenceHarvest: Les morts proches laissent de l'essence. En ramasser renforce toutes tes compétences.
@@ -175,10 +175,10 @@
 +Caustica|2|WaveChannel|OblivionCrown,Magnify|Tes vagues traversent la ligne de front et blessent aussi les tanks. L'item évite que leur armure ne gâche la moitié du travail.
 +Lifebinder|2|LifeDrain|Overseer,OblivionCrown|Mortal Coil te soigne déjà selon tes dégâts. Quand tu es blessée, ils augmentent, donc le soin aussi, et tu remontes d'un coup.
 +Entropy|2|AbyssalRift|Megacosm,OblivionCrown|Vortex, orbe et vagues touchent en continu. Le petit bonus par touche se répète des dizaines de fois sur un combat entier.
-+Megacosm|2|LifeDrain|Entropy,Magnify|L'orbe retient sa victime quatre secondes et l'exécute à la fin. La brûlure sur les PV max l'amène plus vite sous le seuil.
++Megacosm|2|LifeDrain|Entropy,Magnify|L'orbe retient sa victime quatre secondes et l'exécute si elle est presque morte. La brûlure sur les PV max l'amène plus vite sous le seuil.
 +WorldBreaker|2|AbyssalRift|Magnify,Overseer|Pour jouer l'ultime sans mourir : des PV, moins de temps immobilisée, et des dégâts qui augmentent pendant que le vortex tourne.
 +Timewarp|1|WaveChannel|OblivionCrown,Caustica|Soulfire descend jusqu'à cinq secondes de recharge. Avec cet item, tu nettoies chaque vague et ramasses davantage d'essence.
-+OrbOfGrowth|1|EssenceHarvest|OblivionCrown,Magnify|Rester près des sbires qui meurent est déjà ton plan. Tu y gagnes l'essence, l'expérience et bientôt un item qui a évolué.
++OrbOfGrowth|1|EssenceHarvest|OblivionCrown,Magnify|Achever les sbires près de toi est déjà ton plan. Tu y gagnes l'essence, l'expérience et bientôt un item qui a évolué.
 
 @Seastrider|Un esprit marin qui pose des bulles et les fait éclater au bon moment.
 -Spray: Attaque de base à distance.
@@ -194,7 +194,7 @@
 +Noxia|2|MagicalOrb|Caustica,WraithLeggings|Narcosis suspend la cible plus d'une seconde, le temps que Brine ou la bulle la touche. Deux sorts différents, donc 6 % de PV max en bonus.
 +Spellbreaker|2|Bubble|OblivionCrown,Timewarp|Tu restes souvent immobile pour viser ta bulle. Le bouclier anti-sort te couvre, et tant qu'il tient, ta puissance augmente de 15 %.
 +Timewarp|2|Zap|Caustica,Crescelia|Plus de Brine, c'est plus de sbires achevés, donc plus d'or, et plus de bulles percées. Le mana suit sans problème.
-+TaintedScepter|2|Bubble|Caustica,Combustion|La zone de la bulle suffit pour couper les soins de deux ou trois héros groupés autour d'un objectif.
++TaintedScepter|2|Bubble|Caustica,Combustion|Une bulle percée fait tomber de presque moitié les soins de deux ou trois héros groupés autour d'un objectif.
 +Crescelia|1|Zap|Timewarp,OblivionCrown|Brine rapporte déjà de l'or sur les sbires. L'item fait pareil sur les héros : un duo pour prendre de l'avance, pas pour gagner un combat.
 +Megacosm|1|Bubble|TaintedScepter,Caustica|Une solution contre des héros à plus de trois mille PV, si ton équipe n'a pas d'autre moyen de les user.
 
@@ -208,11 +208,11 @@
 +Entropy|3|Ultimate|Megacosm,AzureCore|Chauves-souris, cinq lames et lien de sang : tu touches sans interruption. C'est le héros parfait pour un item payé à la touche.
 +AzureCore|3|Ultimate|Entropy,OblivionCrown|Exsanguinate coûte de plus en plus de mana à chaque seconde. Plus ta réserve est grande, plus longtemps tes chauves-souris te soignent.
 +Megacosm|3|Ultimate|Entropy,TaintedScepter|Les chauves-souris tournent autour de toi et gardent tout le monde en feu. Les 250 PV sont bienvenus, car tu joues assez près.
-+TaintedScepter|2|BloodTether|Megacosm,Caustica|Arterial Grip tient une cible trois secondes et l'empêche de se soigner. En duel contre un autre buveur de sang, c'est toi qui gagnes.
++TaintedScepter|2|BloodTether|Megacosm,Caustica|Arterial Grip tient une cible trois secondes et diminue ses soins de presque moitié. Un gros avantage en duel contre un autre buveur de sang.
 +OblivionCrown|2|Ultimate|AzureCore,Entropy|Les soins des chauves-souris dépendent de ta puissance et sont multipliés par huit sur les héros. Plus de puissance, c'est aussi plus de vie.
 +Caustica|2|MultiBlade|OblivionCrown,Megacosm|Rupture et Lilith découpent leurs dégâts en petits coups. Face à de l'armure magique, chacun en perd une part, que l'item récupère.
 +Prophecy|2|SwordLaunch|Entropy,Orion|Bloodbound augmente ta vitesse d'attaque, et plus tu attaques vite, plus Lilith frappe. L'item ajoute des dégâts magiques à chaque tir.
-+WorldBreaker|2|Ultimate|Megacosm,Magnify|Tant que tes chauves-souris volent, tu veux être au milieu du combat. PV et ténacité empêchent qu'un seul contrôle coupe tout.
++WorldBreaker|2|Ultimate|Megacosm,Magnify|Tant que tes chauves-souris volent, tu veux être au milieu du combat. Les PV t'aident à tenir, et la ténacité raccourcit les contrôles que tu subis.
 +Magnify|1|MultiBlade|WorldBreaker,Megacosm|Cinq lames peuvent poser à elles seules les cinq réductions d'armure. Intéressant avec un autre mage dans l'équipe, qui en profite aussi.
 +Dreambinder|1|BloodTether|AzureCore,Megacosm|Le lien se brise si l'ennemi s'éloigne trop. Un ralentissement supplémentaire sur chacun de tes sorts l'en empêche.
 
@@ -224,7 +224,7 @@
 -Consume: Aspire les ennemis devant toi et les mord. Exécute les héros sous 10 % de PV pour gagner des PV définitifs.
 -PactOfTheDevourer: Se battre donne de la faim, qui augmente tes soins. Au maximum, tu résistes mieux et tes compétences s'améliorent.
 +VoidHelm|3|CrushingMaw|WorldBreaker,AegisOfAgawar|Crushing Maw te rend une part de tes PV max, ta faim augmente ce soin, et le Heaume encore de 20 %. Trois bonus qui se renforcent sur une même morsure.
-+WorldBreaker|3|Hellfire|VoidHelm,Magnify|Akeron accumule des PV, y compris en dévorant des héros. L'item les change en puissance pour l'œil d'Hellfire, dont les nombreuses boules montent vite les charges.
++WorldBreaker|3|Hellfire|VoidHelm,Magnify|Akeron accumule des PV, y compris en dévorant des héros. L'item les change en puissance pour l'œil d'Hellfire, et ses charges grimpent petit à petit tant que tes sorts touchent.
 +AegisOfAgawar|3|CrushingMaw|VoidHelm,Draconum|Ta morsure utilise tes PV et ta puissance physique. L'Égide te donne les deux, et chaque PV gagné avec Consume lui profite aussi.
 +Draconum|2|CrushingMaw|VoidHelm,TaintedBlade|Les boules de feu et les morsures remplissent ses dix charges sans effort. Ajoutées à la faim, tes grosses morsures te remettent sur pied.
 +TruesilverBracelet|2|Consume|VoidHelm,WorldBreaker|Trois secondes à aspirer, c'est long, et un étourdissement gâche tout. Le bouclier t'immunise au départ, puis explose sur ceux que tu as attirés.
@@ -245,7 +245,7 @@
 +WorldBreaker|3|FrozenSimulacrum|Magnify,Frostguard|Ta tempête veut un combat long, l'item aussi. Même ta copie y gagne : sa vie dépend de tes PV et de ta puissance magique.
 +SpectralSchematics|3|Hoarfrost|FluxMatrix,Magnify|Hoarfrost et Cryoseism immobilisent des groupes entiers. Chaque héros gelé perd aussitôt 5 % de ses PV actuels en plus.
 +Megacosm|2|FrozenSimulacrum|Magnify,WorldBreaker|La tempête de neige grignote déjà des PV max. L'item ajoute sa brûlure par-dessus, et la tempête se relance tant que tu touches.
-+OblivionCrown|2|Cryoseism|Magnify,SpectralSchematics|Pour une Aurora qui fait mal : l'explosion de Cryoseism se propage aux voisins, et chacun reçoit un quart de puissance en plus.
++OblivionCrown|2|Cryoseism|Magnify,SpectralSchematics|Pour une Aurora qui fait mal : l'explosion de Cryoseism se propage aux voisins, et ton quart de puissance en plus compte sur chacun d'eux.
 +Frostguard|2|FrozenSword|WorldBreaker,FluxMatrix|Tu joues collée au tireur adverse. Il est ralenti, gelé, et maintenant il attaque aussi moins vite, pendant que tu gagnes les deux armures.
 +Prophecy|2|FrozenSword|Orion,Magnify|Shatter ajoute déjà un quart de ta puissance magique par coup. Avec la vitesse d'attaque, tu atteins les quatre touches de la tempête bien plus tôt.
 +Orion|2|FrozenSword|Prophecy,Magnify|Quand un ennemi est immobilisé par Hoarfrost, tu as le temps de l'attaquer. Chaque coup augmente les dégâts de la tempête qui arrive.
@@ -262,7 +262,7 @@
 +AegisOfAgawar|3|Passive|VoidHelm,Rapture|Berserk te demande de vivre avec peu de PV. C'est à ce moment que l'Égide double son bonus d'armure, et ses PV font de toi un vrai danger.
 +VoidHelm|3|Enrage|AegisOfAgawar,Salvation|Dire Howl te soigne deux fois : pendant le combat avec l'omnivampirisme, puis à la fin selon les coups reçus. Les deux augmentent de 20 %.
 +Augmentation|2|Flurry|SyonicEcho,Citadel|Entre chaque compétence, tu as une attaque lourde à placer. L'item la charge, et si c'est le troisième coup de ta série, l'ennemi le sent passer.
-+Rapture|3|Passive|AegisOfAgawar,CursedScroll|En rage, tu peux doubler ta vitesse d'attaque. Plus tu frappes vite et près, plus ce bonus par coup prend de la valeur.
++Rapture|3|Passive|AegisOfAgawar,CursedScroll|En rage, ta vitesse d'attaque grimpe, et de plus en plus avec les niveaux. Plus tu frappes vite et près, plus ce bonus par coup prend de la valeur.
 +Salvation|2|Passive|VoidHelm,Draconum|Il se déclenche sous 30 % de PV, juste après Berserk sous 35 %. Tu te retrouves enragé, avec un gros bouclier et de quoi te soigner.
 +SyonicEcho|2|Flurry|Augmentation,Mutilator|Relancer ton attaque après chaque compétence fait avancer ta série de trois coups, dont le dernier est le plus lourd.
 +Citadel|2|LeapSmash|Augmentation,Mutilator|Skull Crusher retire déjà jusqu'à 30 % d'armure physique. Avec l'aura de la Citadelle, Cursed Edge coupe dans du beurre.
@@ -278,7 +278,7 @@
 -Ultimate: Tu sautes dans le ciel puis t'écrases, en laissant une tempête de givre.
 -Passive: Tes compétences laissent de la glace au sol, qui ralentit et inflige des dégâts bruts.
 +AegisOfAgawar|3|SpinSlash|Forticus,Citadel|Razorstorm utilise tes PV et ta puissance physique, et l'Égide lie les deux. Son bonus d'armures se cumule avec celui de ton passif sur la glace.
-+Forticus|3|SpinSlash|AegisOfAgawar,RaimentOfRenewal|Tu passes plus de trois secondes à tourner au milieu des ennemis. Chaque seconde te rend plus gros, et le bouclier revient à force d'être frappé.
++Forticus|3|SpinSlash|AegisOfAgawar,RaimentOfRenewal|Tu passes plus de trois secondes à tourner au milieu des ennemis. Chaque seconde te rend plus gros, et un bouclier revient toutes les 10 à 16 s.
 +Citadel|3|SpinSlash|Basilisk,AegisOfAgawar|Quatorze touches de tourbillon sur des armures réduites de 20 %, et tu gagnes de l'armure pour chaque héros que tu découpes.
 +Basilisk|2|SpinSlash|Citadel,Earthshaker|Une touche tous les quarts de seconde : les six charges d'armure rongée sont prêtes en moins de deux secondes, sur tout le monde autour.
 +Earthshaker|2|SpinSlash|Basilisk,AegisOfAgawar|Au corps à corps, ses charges montent deux fois plus vite, donc avant la moitié du tourbillon. La fin de Razorstorm et Frostfall en profitent.
@@ -286,7 +286,7 @@
 +RaimentOfRenewal|2|Ultimate|Forticus,AegisOfAgawar|Frostfall et Razorstorm frappent selon tes PV. Sept cents de plus, c'est de la défense qui fait aussi des dégâts.
 +Salvation|2|SpinSlash|AegisOfAgawar,Citadel|Impossible d'arrêter ton tourbillon, donc on essaie de te tuer pendant. Le bouclier et l'omnivampirisme te laissent le finir.
 +Overlord|1|HeavyCombo|AegisOfAgawar,RaimentOfRenewal|En jungle, tes attaques en zone vident un camp et te donnent des PV définitifs. Moins utile si tu prends du retard.
-+ReinforcedCarapace|1|SpinSlash|Citadel,Basilisk|Trois touches de lames et le bouclier apparaît, avec un gros bonus de dégâts. Bon pour les petits combats du début.
++ReinforcedCarapace|1|SpinSlash|Citadel,Basilisk|Razorstorm ne pose qu'une charge, même en touchant quatorze fois. Ajoute une ruée et une attaque pour avoir le bouclier et le bonus de dégâts. Bon pour les petits combats du début.
 
 @Tidebinder|Une assassine des esprits, qui arrache l'âme de sa cible et bondit sans cesse.
 -Chakram: Attaque de base au corps à corps.
@@ -295,8 +295,8 @@
 -Tsunami: Ruée puissante. Sur une cible marquée, elle arrache son âme et peut être relancée aussitôt.
 -Maelstrom: Tempête autour de toi, puis tu attires tout le monde et arraches leurs âmes.
 -Riptide: Après une compétence, tes deux prochaines attaques partent de loin, plus vite, et rebondissent.
-+ThePerforator|3|Tsunami|Volcanica,Infernum|Severance, ta ruée, revient dès que tu consommes une marque : tu la lances deux ou trois fois par combat, et l'armure de la cible n'y peut presque rien.
-+Solaris|3|Riptide|Volcanica,SyonicEcho|Hallowed Strikes améliore tes attaques après une compétence, [[Solaris]] aussi. Tu tires de loin, fort, et la moitié des dégâts te revient en vie.
++ThePerforator|3|Tsunami|Volcanica,Infernum|Severance, ta ruée, revient dès que tu consommes une marque : tu la lances deux ou trois fois par combat, et chaque passage perce 30 % de l'armure physique.
++Solaris|3|Riptide|Volcanica,SyonicEcho|Hallowed Strikes améliore tes attaques après une compétence, [[Solaris]] aussi. Tu tires de loin, fort, et la moitié des dégâts ajoutés te revient en vie.
 +Volcanica|3|Tsunami|ThePerforator,Solaris|Tu lances tes compétences en rafale grâce aux relances de Severance. Chacune retire une demi-seconde à toutes les autres.
 +Infernum|2|Torrent|ThePerforator,Viper|Trois explosions et une ruée font quatre charges. Et comme l'âme partage les dégâts avec son corps, frapper l'un des deux continue d'user la cible.
 +SyonicEcho|2|Riptide|Solaris,Viper|Chaque compétence te donne deux attaques à distance, plus rapides encore avec l'item. Son vol de vie complète le petit soin d'Anima Burst.

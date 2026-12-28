@@ -42,7 +42,7 @@ export function vueItems(vue, [id]) {
   if (item && !large.matches) { vue.replaceChildren(h('div.fiche.scene', { vars: { '--teinte': item.teinte } }, h('a.retour', { href: '#/items' }, 'Tous les items'), fiche(item))); return; }
 
   const resultats = h('div', { id: 'resultats' }), actifs = h('div.actifs'), compte = h('p.discret', { id: 'compte', role: 'status' });
-  const panneau = large.matches ? h('aside.fiche.scene', { 'aria-label': 'Fiche de l’item' }) : null;
+  const panneau = large.matches ? h('aside.fiche.scene', { 'aria-label': "Fiche de l'item" }) : null;
   const dessiner = () => {
     const l = filtrer(app.D, F), r = resumeFiltres();
     compte.textContent = l.length === app.D.items.size ? `${l.length} items` : `${l.length} item${l.length > 1 ? 's' : ''} sur ${app.D.items.size}`;
@@ -132,7 +132,7 @@ export function vueComparer(vue, [a, b]) {
     h('div.versus.section', h('div', cote(A, B, 0)), h('div', cote(B, A, 1))),
     A && B && [h('table.tableau', { id: 'comparaison' }, h('tbody', h('tr', h('td', h('span.prix', A.total ? nombre(A.total) : 'gratuit')), h('th', { scope: 'row' }, 'Prix en or'), h('td', h('span.prix', B.total ? nombre(B.total) : 'gratuit'))),
       lignes.map((s) => h('tr', cell(s, A, B), h('th', { scope: 'row' }, STATS[s].nom), cell(s, B, A))))),
-    [['Ce qu’il fait', 'resume'], ["Quand l'acheter", 'quand'], ['À qui il sert', 'qui']].map(([t, k]) => h('div.section', h('h2', t), h('div.versus', h('p', riche(A[k])), h('p', riche(B[k]))))),
+    [["Ce qu'il fait", 'resume'], ["Quand l'acheter", 'quand'], ['À qui il sert', 'qui']].map(([t, k]) => h('div.section', h('h2', t), h('div.versus', h('p', riche(A[k])), h('p', riche(B[k]))))),
     h('div.section', h('h2', 'Effet complet'), h('div.versus', [A, B].map((i) => h('ul.effet', { vars: { '--teinte': i.teinte } }, i.effet.map((e) => h('li', riche(e, { chiffres: true })))))))]));
 }
 

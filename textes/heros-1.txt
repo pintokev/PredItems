@@ -12,7 +12,7 @@
 +SkySplitter|3|DoublePain|Rapture,HereticsBlade|Double Pain compte comme deux coups pour les effets à l'impact : tu retires donc deux fois 5 % des PV actuels d'un seul geste. Parfait pour entamer un ennemi encore en pleine forme.
 +Rapture|3|DoublePain|SkySplitter,VoidHelm|Tu te bats collé à l'ennemi, là où cet item s'active. Son bonus part deux fois avec Double Pain, et les PV qu'il donne le font grossir.
 +Draconum|3|DoublePain|VoidHelm,Rapture|Le saignement et les coups de Grux font monter ses charges très vite, et chacune augmente le soin de Double Pain. Après dix touches, tu récupères nettement plus de vie au cœur de la mêlée.
-+HereticsBlade|2|Smash&Grab|SkySplitter,Ashbringer|Smash 'n Grab étourdit et Stampede ralentit : tes attaques touchent presque toujours une cible gênée, ce qui multiplie leur bonus par 1,5. L'armure t'aide à rester au contact.
++HereticsBlade|2|Smash&Grab|SkySplitter,Ashbringer|Smash 'n Grab étourdit et Stampede ralentit : les attaques qui suivent ont leur bonus multiplié par 1,5. Après ton ultime, l'item ralentit lui-même tes cibles pendant 7 s.
 +Basilisk|2|Bloodlust|SkySplitter,TaintedBlade|Chaque blessure ronge l'armure, y compris celles du saignement. Six touches arrivent vite avec Grux, et les coups suivants entrent beaucoup mieux.
 +Ashbringer|2|WarlordsChallenge|HereticsBlade,SkySplitter|Pendant l'ultime, tu frappes très vite et chaque coup raccourcit l'attente de Double Pain. Tu peux donc te soigner deux fois dans le même combat.
 +VoidHelm|2|DoublePain|Draconum,Rapture|Tous les soins reçus augmentent de 20 %, dont celui de Double Pain, qui est déjà énorme quand tu es presque mort. Prends-le surtout si l'équipe d'en face a des mages.
@@ -27,7 +27,7 @@
 -Invigorate: Retire tous les effets négatifs et te soigne selon tes PV max et ta régénération.
 -Cull: Rafale de coups devant toi qui étourdit 1,5 s.
 -SpiritRegeneration: Blesser des héros ou des monstres donne de la rage, qui augmente ta régénération et accélère tes recharges.
-+Ashbringer|3|Unleash|OnixianQuiver,SkySplitter|Unleash place cinq attaques en un clin d'œil, et chacune réduit la recharge de tes compétences. Unleash et Ambush reviennent donc bien plus tôt.
++Ashbringer|3|Unleash|OnixianQuiver,SkySplitter|Unleash place cinq attaques en un clin d'œil, et tes attaques de base réduisent la recharge de tes compétences. Unleash et Ambush reviennent donc plus tôt.
 +Draconum|3|SpiritRegeneration|VoidHelm,Rapture|Ta rage te fait régénérer sans arrêt en combat, et l'item gonfle tous tes soins à force de frapper. Invigorate en profite aussi si tu le gardes pour la fin.
 +SkySplitter|3|Unleash|Viper,Ashbringer|Les cinq attaques d'Unleash appliquent les effets à l'impact à 65 % : autant de morceaux arrachés aux PV actuels, même sur un tank.
 +Viper|2|Unleash|SkySplitter,Demolisher|Il faut toucher six fois pour ronger toute l'armure. Un Ambush suivi d'Unleash y suffit, puis tes effets à l'impact font 10 % de dégâts en plus.
@@ -47,11 +47,11 @@
 -KingOfTheJungle: Régénération selon tes PV, doublée dans la jungle. Être immobilisé te donne de la ténacité et te soigne.
 +AegisOfAgawar|3|Rumble|Overlord,VoidHelm|Le passif de Rumble transforme déjà tes PV en puissance physique. L'Égide fait la même chose une deuxième fois, et ses 400 PV nourrissent les deux.
 +Overlord|3|Rumble|AegisOfAgawar,Rapture|Ses attaques en zone grossissent avec tes PV, la stat que tu empiles de toute façon. Il nettoie les camps de jungle et gagne des PV permanents à chaque monstre tué.
-+VoidHelm|3|Behemoth|AegisOfAgawar,RaimentOfRenewal|Behemoth te rend une part de tes PV max chaque seconde. Avec 20 % de soins en plus, tu deviens presque impossible à achever pendant dix secondes.
-+Rapture|2|Behemoth|Overlord,AegisOfAgawar|En Behemoth, tu gagnes des centaines de PV d'un coup, et le bonus de cet item se calcule dessus. Tes griffes frappent alors comme celles d'un vrai combattant.
++VoidHelm|3|Behemoth|AegisOfAgawar,RaimentOfRenewal|Behemoth te rend une part de tes PV max chaque seconde. Avec 20 % de soins en plus, tu es bien plus difficile à achever pendant dix secondes.
++Rapture|2|Behemoth|Overlord,AegisOfAgawar|En Behemoth, tu gagnes des centaines de PV d'un coup, et le bonus de cet item se calcule dessus. Tes griffes font donc un peu plus mal pendant l'ultime.
 +Inquisition|2|Rumble|HexboundBracers,Elafrost|Rumble revient en quelques secondes, encore plus vite sous Behemoth : autant d'ondes de dégâts autour de toi, et elles font plus mal aux monstres.
 +Elafrost|2|Rumble|Inquisition,AegisOfAgawar|Alterner Rumble et attaque de base déclenche sans cesse le coup de givre. La proie, ralentie deux fois, ne peut plus s'enfuir de la jungle.
-+CursedScroll|2|Swipe|VoidHelm,Overlord|Swipe est lent et manque de punch. Le Parchemin ajoute des dégâts selon tes PV et de la vitesse, et ta grosse régénération efface la blessure que tu t'infliges.
++CursedScroll|2|Swipe|VoidHelm,Overlord|Swipe manque de punch. Le Parchemin ajoute des dégâts selon tes PV et de la vitesse, mais il te blesse autant que la cible : ta régénération n'en compense qu'une partie hors de Behemoth.
 +RaimentOfRenewal|2|KingOfTheJungle|VoidHelm,AegisOfAgawar|Avec 700 PV, aucun item n'augmente autant ton passif, qui te soigne selon tes PV. Tu sors d'un camp ou d'un combat, et ta vie remonte toute seule.
 +Forticus|1|Behemoth|VoidHelm,TaintedGuard|Behemoth veut des combats longs, et [[Forticus]] grossit seconde après seconde. Intéressant quand tu es le seul à encaisser pour ton équipe.
 +TaintedGuard|1|Behemoth|AegisOfAgawar,Forticus|Dix secondes en première ligne attirent beaucoup d'attaques de base. Chaque tireur qui te vise se soigne moins et saigne.
@@ -69,8 +69,8 @@
 +Draconum|2|TesseractDevice|VoidHelm,ReinforcedCarapace|Tesseract Device te soigne à chaque coup, par petites doses. L'Armure draconique les fait grandir pendant que le combat dure, et te rend un gros morceau de vie à chaque élimination.
 +Citadel|2|UrsineBurst|Draconum,Mutilator|Ursine Burst te dépose en plein milieu du groupe adverse : exactement là où l'item donne le plus d'armure et réduit celle de tout le monde.
 +VoidHelm|2|TesseractDevice|Draconum,AegisOfAgawar|Entre les cartouches et les éclairs, tu te soignes deux fois par attaque. Le bonus de 20 % compte donc sur une quantité de vie énorme en fin de combat.
-+TaintedBlade|2|ChronoSwipe|Ashbringer,Citadel|Chrono Swipe touche plusieurs ennemis et leur coupe les soins d'un geste. Comme c'est aussi une compétence, tes cibles prennent 5 % de dégâts en plus.
-+ReinforcedCarapace|2|ChronoSwipe|Draconum,Rapture|Deux griffes et une attaque suffisent pour les trois charges : des dégâts immédiats, et un bouclier au moment où la riposte arrive.
++TaintedBlade|2|ChronoSwipe|Ashbringer,Citadel|Chrono Swipe touche plusieurs ennemis et réduit leurs soins de 45 % d'un geste. Comme c'est aussi une compétence, tes cibles prennent 5 % de dégâts en plus.
++ReinforcedCarapace|2|ChronoSwipe|Draconum,Rapture|Chrono Swipe ne pose qu'une charge, même avec ses deux griffes. Ajoute deux attaques, très rapides chez Boris : des dégâts immédiats, et un bouclier au moment où la riposte arrive.
 +MantaScythe|1|Maul|Ashbringer,SkySplitter|Un départ solide si tu veux finir tes camps vite et sans perdre de vie. La proie repérée par Detection Protocol est souvent seule, ce qui ajoute 8 % de dégâts.
 +Mutilator|1|UrsineBurst|Citadel,Ashbringer|Ursine Burst punit déjà les héros gonflés en PV. [[Mutilator]] poursuit le travail avec 1 % de leurs PV max par coup : à garder pour les équipes pleines de tanks.
 
@@ -81,12 +81,12 @@
 -ForceShield: Mur d'énergie qui bloque tous les projectiles ennemis pendant 4 s.
 -ShieldSlam: Saute dans le ciel puis s'écrase : la zone est projetée et étourdie 1,75 s.
 -BatteringBarrier: Bouclier permanent égal à 7 % de tes PV max. Une part de chaque armure bonus s'ajoute à l'autre.
-+Transference|3|BatteringBarrier|Vainglory,VoidHelm|Steel porte un bouclier en permanence, donc le bonus d'armure et de vitesse est presque toujours actif. Quand ce bouclier disparaît, une partie devient des PV.
++Transference|3|BatteringBarrier|Vainglory,VoidHelm|Steel a un bouclier qui tient jusqu'à ce qu'on le casse : d'ici là, tu gagnes 10 % d'armures et 8 % de vitesse. Il revient après 7 à 10 s sans prendre de dégâts.
 +Vainglory|3|BatteringBarrier|Transference,Stonewall|Ton passif échange une part de chaque armure contre l'autre. Un item qui donne les deux, puis les augmente au combat, est compté plusieurs fois.
 +Dynamo|3|ShieldBash|SpectralSchematics,FluxMatrix|Shield Bash étourdit toutes les huit à dix secondes : à chaque fois, ton équipe entière fait 8 % de dégâts en plus sur la cible bloquée.
 +RaimentOfRenewal|2|BatteringBarrier|Transference,UnbrokenWill|Ton bouclier vaut 7 % de tes PV max, donc 700 PV l'agrandissent aussi. Hors combat, tu remontes vite et tu peux repartir devant.
-+Elafrost|2|BullRush|FistOfJazuul,FireBlossom|Bull Rush te colle à l'ennemi, puis ton coup lourd ralentit toute la zone. Il devient difficile de fuir avant ton prochain étourdissement.
-+FluxMatrix|2|ShieldSlam|Dynamo,SpectralSchematics|Tes compétences font des dégâts magiques, et surtout, l'aura retire la moitié de la ténacité adverse : tes étourdissements durent leur temps complet.
++Elafrost|2|BullRush|FistOfJazuul,FireBlossom|Bull Rush te colle à l'ennemi, puis ta prochaine attaque de base ralentit toute la zone. Il devient difficile de fuir avant ton prochain étourdissement.
++FluxMatrix|2|ShieldSlam|Dynamo,SpectralSchematics|Tes compétences font des dégâts magiques, et surtout, l'aura retire la moitié de la ténacité adverse : tes étourdissements durent plus longtemps sur les héros qui en ont.
 +SpectralSchematics|2|ShieldBash|Dynamo,FluxMatrix|Trois de tes compétences immobilisent. Chacune ajoute des dégâts sur les PV actuels, ce qui donne à un tank une vraie menace au début du combat.
 +FireBlossom|2|BullRush|Elafrost,TaintedGuard|Une fois arrivé avec Bull Rush, tu veux rester au milieu du groupe. La brûlure autour de toi oblige les ennemis à s'écarter ou à payer.
 +Stonewall|1|BatteringBarrier|Vainglory,TaintedGuard|Contre une équipe surtout physique, cette énorme armure réduit chaque coup, et ton passif en reverse une partie en armure magique.
@@ -101,16 +101,16 @@
 -CrossCrunch: Après une compétence, l'attaque de base suivante frappe plus fort et réduit tes recharges. Deux compétences renforcent la troisième.
 +Augmentation|3|CrossCrunch|Volcanica,Mutilator|Cross Crunch te demande déjà d'alterner compétence et attaque de base. [[Augmentation]] récompense exactement le même geste : un seul coup profite des deux bonus.
 +Mutilator|3|LeftCrunch|Augmentation,Volcanica|Left Crunch revient vite et compte pour 3,5 attaques de base avec cet item. Même un tank perd une belle tranche de vie à chaque crochet.
-+Volcanica|3|CrossCrunch|Augmentation,SyonicEcho|Entre cet item, qui réduit les autres recharges à chaque compétence, et Cross Crunch, qui en retire une seconde par attaque, tes combos s'enchaînent presque sans trou.
-+SyonicEcho|2|LeftCrunch|Volcanica,Mutilator|La compétence remet ton attaque de base à zéro : crochet, coup immédiat, crochet. Tu ne perds plus de temps entre deux poings.
++Volcanica|3|CrossCrunch|Augmentation,SyonicEcho|Cet item raccourcit tes autres recharges à chaque compétence, et Cross Crunch en retire une seconde sur l'attaque suivante : tes combos s'enchaînent presque sans trou.
++SyonicEcho|2|LeftCrunch|Volcanica,Mutilator|La compétence remet ton attaque de base à zéro : crochet, coup immédiat, autre compétence. Tu ne perds plus de temps entre deux poings.
 +Draconum|2|ReCrunch|VoidHelm,Mutilator|Le passif de l'ultime te soigne une touche sur trois. Comme tu touches sans arrêt, tes soins augmentent de plus en plus au fil de la bagarre.
 +VoidHelm|2|ReCrunch|Draconum,AegisOfAgawar|Plus d'une centaine de PV rendus toutes les trois touches, c'est beaucoup : 20 % de mieux se voit vite, surtout quand un mage te vise.
 +Citadel|2|RightCrunch|Mutilator,Draconum|Right Crunch frappe tout autour de toi, donc tu veux être entouré. L'item t'en donne les moyens, et l'uppercut fait plus mal sur des armures affaiblies.
-+ReinforcedCarapace|2|LeftCrunch|Augmentation,Volcanica|Un crochet, une attaque, un second crochet : la troisième charge tombe en deux secondes, et le bouclier couvre la fin de ton combo.
++ReinforcedCarapace|2|LeftCrunch|Augmentation,Volcanica|Un crochet, une attaque, puis Right Crunch : la troisième charge tombe très vite, et le bouclier couvre la fin de ton combo.
 +Salvation|1|ReCrunch|Draconum,VoidHelm|Ton soin a besoin de temps pour faire effet. Ce bouclier d'urgence te garde debout assez longtemps pour placer encore quelques touches.
 +Elafrost|1|CrossCrunch|AegisOfAgawar,VoidHelm|Pour une version plus solide de Crunch : l'attaque qui suit chaque compétence ralentit la zone, sans avoir besoin de puissance physique.
 
-@Greystone|Un chevalier qui plonge dans la mêlée, encaisse tout, puis revient à la vie dans une explosion.
+@Greystone|Un chevalier qui plonge dans la mêlée, encaisse tout, puis se fige pour se soigner avant de s'écraser au sol.
 -NobleStrike: Attaque de base au corps à corps.
 -AssaultTheGates: Bond sur une zone. Toucher un héros raccourcit la recharge et te fait courir plus vite.
 -MakeWay: Tourbillon de feu autour de toi pendant 4 s, qui ronge l'armure physique.
@@ -120,10 +120,10 @@
 +AegisOfAgawar|3|SacredOath|Overlord,Draconum|Sacred Oath ajoute déjà des dégâts selon tes PV, et l'Égide transforme ces PV en puissance. Elle double aussi ton bonus d'armure quand tu es blessé, comme Stoicism.
 +Salvation|3|Stoicism|AegisOfAgawar,VoidHelm|Greystone est le plus fort quand il est presque mort. Ce bouclier prolonge ce moment, et te donne le temps de lancer Stone Forged Soul au meilleur soin.
 +Overlord|3|SacredOath|AegisOfAgawar,Draconum|Le coup de Sacred Oath touche déjà toute la zone, et l'item y ajoute sa propre onde liée à tes PV. Une vague de sbires disparaît en deux gestes.
-+Citadel|2|MakeWay|Basilisk,FireBlossom|Make Way ronge jusqu'à un tiers de l'armure. La Citadelle en retire encore, à tous ceux que tu touches, et te rend plus dur au milieu d'eux.
-+Draconum|2|StoneForgedSoul|VoidHelm,AegisOfAgawar|Le tourbillon touche chaque seconde et remplit les charges avant ton ultime : son soin, déjà plus fort quand tu es blessé, grimpe encore de 20 %.
++Citadel|2|MakeWay|Basilisk,FireBlossom|Make Way ronge jusqu'à un tiers de l'armure. La Citadelle en retire encore à tous les héros proches, et te rend plus dur au milieu d'eux.
++Draconum|2|StoneForgedSoul|VoidHelm,AegisOfAgawar|Le tourbillon et tes attaques font monter les charges avant ton ultime : son soin, déjà plus fort quand tu es blessé, peut grimper encore de 20 %.
 +Augmentation|2|SacredOath|Overlord,Citadel|Sacred Oath demande une attaque de base juste après, et c'est justement elle qui reçoit le gros bonus. Bon choix si tu veux des dégâts en offlane.
-+Basilisk|2|MakeWay|Citadel,TaintedBlade|Quatre secondes de tourbillon, c'est assez de touches pour monter les six charges sur tous les héros autour de toi, pas sur un seul.
++Basilisk|2|MakeWay|Citadel,TaintedBlade|Le tourbillon ronge l'armure de tous les héros autour de toi à la fois. Ajoute quelques attaques de base pour atteindre les six charges sur ta cible.
 +FireBlossom|2|MakeWay|Forticus,TaintedGuard|Deux brûlures à la fois, le tourbillon et l'item. L'ennemi qui reste près de toi fond, et celui qui part a perdu sa place.
 +TaintedBlade|1|MakeWay|Basilisk,Citadel|Make Way applique l'anti-soin en continu à toute une mêlée. À choisir si l'équipe adverse a un soigneur ou deux héros à omnivampirisme.
 +VoidHelm|1|StoneForgedSoul|Salvation,Draconum|Contre des mages, il protège et renforce à la fois la régénération de Stoicism et l'énorme soin de l'ultime.
@@ -134,8 +134,8 @@
 -Safeguard: Bloque une compétence. En passif, donne de la puissance et de la vitesse, doublées si tu bloques.
 -Hamstring: Deux coups circulaires qui ralentissent, plus forts sur une cible seule.
 -EarthShatter: Frappe au sol qui exécute les ennemis presque morts. Une exécution permet de recommencer.
--PrecisionStrike: Tuer des héros différents donne de la pénétration physique, et toute ta pénétration est augmentée de 40 %.
-+ThePerforator|3|PrecisionStrike|TaintedTrident,Nightfall|Ton passif augmente de 40 % la pénétration de tes items, et cet item ignore en plus une part de l'armure. Son ralentissement s'ajoute à celui d'Hamstring.
+-PrecisionStrike: Participer à l'élimination de héros différents donne de la pénétration physique, et toute ta pénétration est augmentée de 40 %.
++ThePerforator|3|PrecisionStrike|TaintedTrident,Nightfall|Ton passif augmente de 40 % la pénétration de tes items, et cet item ignore en plus une part de l'armure. Tes autres compétences ralentissent aussi un peu.
 +Nightfall|3|Hamstring|ThePerforator,Mesmer|Hamstring frappe deux fois et te rend des PV à chaque fois. Le bouclier gagné sur une élimination arrive quand Earth Shatter te garde au milieu des autres.
 +Painweaver|3|EarthShatter|ThePerforator,SpearOfDesolation|Le seuil d'exécution d'Earth Shatter augmente avec ta pénétration, et chaque compétence lancée t'en donne. Enchaîne Hamstring et Reaping Dash avant de finir.
 +TaintedTrident|2|Hamstring|ThePerforator,Infernum|Les deux coups d'Hamstring profitent de ses dégâts en plus, et la cible ne peut plus compter sur ses soins pour repasser au-dessus du seuil d'exécution.
@@ -156,15 +156,15 @@
 +ThePerforator|3|CripplingDagger|TaintedTrident,SpearOfDesolation|Tes dégâts viennent des compétences, et elles ignorent alors une grande part de l'armure. La pénétration augmente aussi la régénération passive de Shadow Walk.
 +SpearOfDesolation|3|Guillotine|Malady,ThePerforator|Guillotine décide du combat. L'avoir plus souvent veut dire plus de proies, et tout ce que tu fais dans les six secondes suivantes frappe 10 % plus fort.
 +Malady|3|DeathMark|SpearOfDesolation,Penumbra|Death Mark et Guillotine préfèrent les cibles blessées, comme cet item. Il ajoute le petit coup de trop qui évite de voir partir un ennemi à 5 % de PV.
-+EchelonCloak|2|ShadowWalk|Penumbra,ThePerforator|Tu attends souvent dans l'ombre avant de frapper. La Cape te cache pendant que Shadow Walk se recharge, puis donne 8 % de dégâts à ton attaque surprise.
-+TaintedTrident|2|CripplingDagger|ThePerforator,SpearOfDesolation|Une dague touche de loin et coupe déjà les soins avant ton arrivée. Le soigneur adverse ne peut plus sauver ta cible pendant l'explosion de la marque.
++EchelonCloak|2|ShadowWalk|Penumbra,ThePerforator|Reste immobile 2 s et la Cape te cache pendant que Shadow Walk se recharge. Elle donne ensuite 8 % de dégâts à ton attaque surprise.
++TaintedTrident|2|CripplingDagger|ThePerforator,SpearOfDesolation|Une dague touche de loin et diminue déjà les soins de 45 % avant ton arrivée. Le soigneur adverse aura bien plus de mal à sauver ta cible pendant l'explosion de la marque.
 +Vanquisher|2|Guillotine|Malady,ThePerforator|Guillotine laisse parfois un ennemi vivant pour quelques PV. Sous 5 %, cet item le tue : la marque ou une dague suffit pour finir.
 +Penumbra|2|ShadowDance|EchelonCloak,Malady|Après une élimination, quatre secondes de moins sur Shadow Dance et Shadow Walk, c'est souvent ta sortie de secours qui redevient disponible.
 +Envy|2|ShadowWalk|SpearOfDesolation,ThePerforator|Sortir du camouflage active le coup critique garanti, et Shadow Dance l'active aussi. Le silence empêche ta victime d'utiliser son échappatoire.
 +Alternator|1|CripplingDagger|ThePerforator,TaintedTrident|Crippling Dagger est ta compétence alternative et possède deux charges : l'item évolue vite si tu harcèles souvent avec.
 +Infernum|1|CripplingDagger|ThePerforator,TaintedTrident|Deux dagues, le plongeon et la marque atteignent facilement quatre charges. À garder pour les parties où tes cibles achètent de l'armure.
 
-@Kwang|Un épéiste de la foudre qui plante son arme, saute dessus et protège en frappant.
+@Kwang|Un épéiste de la foudre qui plante son arme, saute dessus et se protège en frappant.
 -HeavenlyBlade: Attaque de base au corps à corps.
 -LightoftheHeavens: Foudre autour de l'épée. En main, elle te donne un bouclier ; plantée au sol, elle inflige des dégâts bruts.
 -JudgmentoftheHeavens: Lance l'épée, qui retient les ennemis touchés par un lien.
@@ -174,11 +174,11 @@
 +Magnify|3|LightoftheHeavens|WorldBreaker,Oathkeeper|Tes compétences reviennent souvent et font des dégâts magiques : chaque touche abaisse l'armure magique, et les PV et l'omnivampirisme conviennent à un combattant.
 +WorldBreaker|3|LightoftheHeavens|Magnify,Transference|Light of the Heavens utilise à la fois ta puissance magique et tes PV, les deux stats de l'item. Les dégâts montent tout seuls pendant la mêlée.
 +Oathkeeper|3|StrikeoftheHeavens|Magnify,OblivionCrown|Ton passif renforce déjà l'attaque qui suit une compétence. [[Oathkeeper]] ajoute son propre bonus au même coup, presque à chaque sort.
-+Transference|2|LightoftheHeavens|WorldBreaker,TaintedScepter|Light of the Heavens te donne un bouclier toutes les huit à douze secondes. Pendant ce temps tu cours plus vite, et ce qu'il en reste devient des PV.
++Transference|2|LightoftheHeavens|WorldBreaker,TaintedScepter|Light of the Heavens te donne un bouclier toutes les huit à douze secondes. Tu cours plus vite tant qu'il tient, et s'il n'est pas cassé, la moitié du reste te soigne.
 +SpiritOfAmir|2|SurgeoftheHeavens|Magnify,Oathkeeper|Pour Kwang en jungle : tes sorts en zone nettoient les camps, te soignent sur place, puis gagnent de la puissance quand tu sors attaquer une voie.
 +OblivionCrown|2|FuryoftheHeavens|Magnify,Oathkeeper|Foudre, bouclier et ultime grandissent tous avec la puissance magique. Achète-la quand tu en as déjà beaucoup, sinon les 25 % ne pèsent pas lourd.
 +TaintedScepter|2|JudgmentoftheHeavens|Magnify,WorldBreaker|L'épée plantée retient l'ennemi, puis la foudre le touche encore : l'anti-soin reste posé pendant tout ton enchaînement.
-+GolemsGift|2|LightoftheHeavens|WorldBreaker,OblivionCrown|Chaque compétence rend une charge d'armure et de puissance. Comme Strike of the Heavens fait revenir tes sorts plus vite, tu les gardes presque toutes.
++GolemsGift|2|LightoftheHeavens|WorldBreaker,OblivionCrown|Chaque compétence rend une charge d'armure et de puissance. Comme Strike of the Heavens fait revenir tes sorts plus vite, tu en regagnes souvent.
 +SpectralSchematics|1|SurgeoftheHeavens|FluxMatrix,WorldBreaker|Rappeler l'épée projette en l'air, ce qui compte comme une immobilisation. Pratique si ton équipe attend de toi des contrôles plutôt que des dégâts.
 +FluxMatrix|1|JudgmentoftheHeavens|WorldBreaker,Transference|Pour jouer devant : les ennemis proches prennent plus de dégâts magiques, donc les tiens et ceux de ton mage, et s'échappent moins vite du lien.
 
@@ -192,16 +192,16 @@
 +SkySplitter|3|Chastise|Mutilator,Spectra|Chastise applique l'effet complet à tous les ennemis touchés, et Heaven's Fury le répète à chaque frappe. Trois sources pour grignoter les PV actuels.
 +Mutilator|3|HeavensFury|SkySplitter,Draconum|Une compétence compte pour 3,5 attaques, et tes sorts portent en plus les effets à l'impact. Les héros pleins de PV ne sont plus un mur pour toi.
 +Draconum|2|Heresey|Mutilator,Nightfall|Après une élimination, l'item te rend beaucoup de PV au moment où Fallen Grace relance Heresy : tu enchaînes le combat suivant presque intact.
-+Viper|3|Chastise|SkySplitter,StormBreaker|Heaven's Fury touche cinq fois, il ne manque qu'une attaque pour l'armure rongée au maximum. Dès lors, tes compétences et effets font 10 % de plus.
++Viper|3|HeavensFury|SkySplitter,StormBreaker|Heaven's Fury touche cinq fois, il ne manque qu'une attaque pour l'armure rongée au maximum. Dès lors, tes compétences et effets font 10 % de plus.
 +Spectra|2|Heresey|SkySplitter,CursedRing|Heresy augmente ta vitesse d'attaque, Chastise relance ton coup : la troisième attaque, celle qui fait mal, arrive sans que tu y penses.
 +StormBreaker|2|Ascend|Spectra,Viper|Serath vole et bouge sans arrêt, donc la jauge se remplit seule. L'éclair saute sur tout le groupe et applique tes effets à l'impact à chacun.
 +Salvation|2|HeavensFury|Draconum,Mutilator|Heaven's Fury te rend intouchable mais te dépose au milieu des ennemis. Le bouclier te sauve quand la riposte tombe à la sortie.
 +ThePerforator|2|Ascend|Mutilator,Nightfall|Pour jouer sur les compétences : le plongeon d'Ascend et les frappes de Heaven's Fury sont physiques et percent les armures achetées en milieu de partie.
-+CursedRing|1|Heresey|Spectra,SkySplitter|Avec Heresy, tu peux dépasser la limite de trois attaques par seconde, et l'Anneau la monte à quatre. Seulement si tu as déjà deux items à effet à l'impact.
++CursedRing|1|Heresey|Spectra,SkySplitter|Avec Heresy, tu peux atteindre la limite de trois attaques par seconde, et l'Anneau la monte à quatre. Seulement si tu as déjà deux items à effet à l'impact.
 +Nightfall|1|HeavensFury|ThePerforator,Draconum|Chaque frappe de Heaven's Fury te rend un peu de vie, et le bouclier d'élimination te mène jusqu'à l'ombre de Fallen Grace.
 
 @Sevarog|Un géant spectral qui récolte des âmes : plus la partie dure, plus il devient énorme.
--Crush: Attaque de base au corps à corps, lente et lourde.
+-Crush: Attaque de base au marteau, au corps à corps.
 -PhantomRush: Traverse les ennemis en volant et les fait fuir de peur.
 -Siphon: Coup spectral devant toi, très fréquent. Toucher un héros vole une part de ses PV max pour 15 s.
 -Subjugate: Zone qui ralentit et enchaîne les ennemis : sortir de la zone les étourdit.
@@ -209,13 +209,13 @@
 -ReaperOfSouls: Achever un ennemi avec une compétence donne une âme et des PV. Chaque palier d'âmes ajoute un pouvoir.
 +FistOfJazuul|3|Siphon|Elafrost,FireBlossom|Ce coup chargé ajoute une part de tes PV et t'en rend la moitié. Siphon et les âmes gonflent tes PV sans limite, donc l'item grandit tout seul.
 +FireBlossom|3|Subjugate|FistOfJazuul,TaintedGuard|Subjugate garde les ennemis enchaînés près de toi, dans la brûlure liée à tes PV. S'ils partent, ils sont étourdis ; s'ils restent, ils brûlent.
-+WorldBreaker|3|Siphon|Magnify,FistOfJazuul|Il change 5 % de tes PV en puissance magique, et tu es l'un des héros qui en accumulent le plus. Siphon revient si vite que les six charges montent en un instant.
++WorldBreaker|3|Siphon|Magnify,FistOfJazuul|Il change 5 % de tes PV en puissance magique, et tu es l'un des héros qui en accumulent le plus. Ses charges montent d'une par seconde au mieux : enchaîne Siphon et tes autres sorts pour les garder.
 +TaintedGuard|2|PhantomRush|FireBlossom,Stonewall|Tu traverses la ligne ennemie avec Phantom Rush et les tireurs n'ont que toi à viser : chacun de leurs coups les fait saigner et réduit leur vol de vie.
 +Elafrost|2|Siphon|FistOfJazuul,AegisOfAgawar|Siphon toutes les trois à six secondes, puis une attaque : le givre se déclenche à chaque fois et empêche la cible de sortir de ta portée.
 +FluxMatrix|2|Subjugate|WorldBreaker,FireBlossom|Presque tous tes dégâts sont magiques, donc augmentés. La ténacité coupée en deux prolonge aussi la peur de Phantom Rush et les chaînes de Subjugate.
 +Vainglory|2|ReaperOfSouls|FistOfJazuul,RaimentOfRenewal|Les âmes te donnent des PV mais aucune armure. [[Vainglory]] comble ce manque des deux côtés, et le reste du build peut rester offensif.
 +Magnify|2|Siphon|WorldBreaker,FluxMatrix|Ton deuxième palier d'âmes réduit déjà l'armure magique autour de toi. Avec Siphon qui ajoute ses réductions, même un tank sent passer Colossal Blow.
-+CursedScroll|1|Crush|FistOfJazuul,VoidHelm|Tes attaques sont lentes. Le Parchemin les accélère et leur ajoute 2 % de tes PV, un bon échange quand tu as déjà beaucoup d'âmes.
++CursedScroll|1|Crush|FistOfJazuul,VoidHelm|Le Parchemin accélère tes attaques et leur ajoute 2 % de tes PV. Attention, tu perds la même chose à chaque coup : attends d'avoir déjà beaucoup d'âmes.
 +AegisOfAgawar|1|ReaperOfSouls|FistOfJazuul,Elafrost|Un choix de fin de partie : avec quatre mille PV ou plus, les 2 % convertis deviennent de vrais dégâts sur Crush, et l'armure bonus te garde en vie.
 
 @Shinbi|Une idole et ses loups : ruées, zones de dégâts, et une meute qui dévore les cibles marquées.
@@ -227,14 +227,14 @@
 -BitingMelody: Tes attaques de base font des dégâts magiques en plus, avec un coup spécial qui rend du mana.
 +Magnify|3|CircleRythm|Megacosm,WorldBreaker|Deux ruées, un loup, trois morsures en cercle : tu touches assez pour poser les cinq réductions d'armure magique avant même All-Kill.
 +Megacosm|3|LineTempo|Magnify,TaintedScepter|Line Tempo revient toutes les trois à sept secondes et rallume chaque fois la brûlure. Tu combats longtemps, ce qui te permet d'user même les gros sacs de PV.
-+Oathkeeper|3|BitingMelody|Magnify,Prophecy|Shinbi se bat au contact et lance un sort presque chaque seconde. L'attaque placée entre deux gagne un gros bonus, en plus de celui de Biting Melody.
++Oathkeeper|3|BitingMelody|Magnify,Prophecy|Shinbi se bat au contact et lance beaucoup de sorts. L'attaque placée entre deux gagne un gros bonus, en plus de celui de Biting Melody.
 +WorldBreaker|2|All-Kill!|Transference,Magnify|Remplir les huit charges de Track demande de rester dans la mêlée. L'item donne les PV pour y survivre, et ses six charges sont prêtes quand la meute arrive.
 +Transference|2|CircleRythm|WorldBreaker,Oathkeeper|Circle Rhythm t'entoure d'un bouclier qui expire souvent sans avoir servi : la moitié du reste devient des PV, et tu cours plus vite avec tes loups.
 +OrbOfGrowth|2|LineTempo|Magnify,Megacosm|Tes loups nettoient les vagues en un passage, donc tu prends de l'avance en niveaux. Et chaque compétence, nombreuses chez toi, rend un peu de vie.
 +SpiritOfAmir|2|CircleRythm|Magnify,Oathkeeper|La version jungle : les loups en cercle touchent tous les monstres d'un camp et te soignent, puis l'item se transforme en puissance hors de la jungle.
-+TaintedScepter|2|RushingBeat|Megacosm,Magnify|Rushing Beat traverse toute l'équipe et coupe les soins de chacun. Tes touches rapides laissent peu de répit à un héros qui voudrait se régénérer.
++TaintedScepter|2|RushingBeat|Megacosm,Magnify|Rushing Beat traverse toute l'équipe et affaiblit de 45 % les soins de chacun. Tes touches rapides laissent peu de répit à un héros qui voudrait se régénérer.
 +OblivionCrown|1|All-Kill!|Magnify,Megacosm|La meute frappe huit fois, chaque morsure profitant de ta puissance. À acheter en troisième ou quatrième, si tu arrives à placer All-Kill sur plusieurs héros.
-+Prophecy|1|BitingMelody|Oathkeeper,Magnify|Un style tout en attaques de base : Biting Melody et [[Prophecy]] ajoutent chacune leurs dégâts magiques, et la vitesse d'attaque rapproche le coup spécial.
++Prophecy|1|BitingMelody|Oathkeeper,Magnify|Un style tout en attaques de base : Biting Melody et [[Prophecy]] ajoutent chacune leurs dégâts magiques, et la vitesse d'attaque les fait tomber plus souvent.
 
 @Terra|Une guerrière en armure lourde dont les dégâts viennent de son armure, pas de sa puissance.
 -Carve: Attaque de base au corps à corps.
@@ -250,7 +250,7 @@
 +TaintedGuard|2|RuthlessAssault|GiantsRing,Stonewall|Son saignement se calcule sur ton armure physique, comme tes compétences. Un tireur doit choisir entre te laisser tranquille et se blesser tout seul.
 +Transference|2|WildRush|Vainglory,CrystallineCuirass|Wild Rush renforcée donne un bouclier basé sur tes PV. L'item ajoute 10 % d'armures tant qu'il tient, puis te rend une partie en vie.
 +CrystallineCuirass|2|RuthlessAssault|Vainglory,Transference|Son armure magique grimpe quand un mage te touche, et tes coups de hache avec elle. Peu de héros peuvent punir un mage de cette façon.
-+Stonewall|2|HighlandHurl|TaintedGuard,Frostguard|Aucun item ne donne autant d'armure physique d'un coup : ta hache lancée gagne autant de dégâts qu'avec un item d'attaque, en te rendant presque increvable.
++Stonewall|2|HighlandHurl|TaintedGuard,Frostguard|Aucun item ne donne plus d'armure physique : toutes tes compétences y gagnent des dégâts, et tu encaisses bien mieux une équipe physique.
 +Inquisition|1|RuthlessAssault|GiantsRing,Vainglory|Ruthless Assault revient plus vite quand elle touche des héros, et chaque lancer envoie une onde de plus. Utile aussi pour nettoyer sbires et monstres.
 +Dynamo|1|HighlandHurl|GiantsRing,Vanguardian|Pour aider l'équipe : une Highland Hurl renforcée immobilise à distance et tes alliés font 8 % de dégâts en plus sur le héros cloué au sol.
 
@@ -261,7 +261,7 @@
 -ReachingPain: Allonge ta portée et fait toucher plusieurs ennemis. En passif, une attaque sur trois retire des PV max et te soigne.
 -QuellingGale: Tempête autour de toi : ralentit les ennemis et arrête leurs projectiles.
 -RisingStorm: Attaquer des héros ou des monstres augmente ta vitesse d'attaque totale, jusqu'à 6 fois.
-+TaintedRounds|3|ReachingPain|SkySplitter,Imperator|Windburn fait toucher plusieurs ennemis à chaque coup de fouet, et tous reçoivent l'anti-soin. Critique et vitesse d'attaque conviennent à Rising Storm.
++TaintedRounds|3|ReachingPain|SkySplitter,Imperator|Windburn allonge ta portée et accélère ton travail en zone, et chaque cible que tu frappes reçoit l'anti-soin. Critique et vitesse d'attaque conviennent à Rising Storm.
 +SkySplitter|3|ReachingPain|Viper,TaintedRounds|Il prend des PV actuels, le passif de Windburn des PV max : ensemble, ils usent aussi bien un héros en pleine forme qu'un tank blessé.
 +Imperator|3|Whip|Demolisher,Equinox|Rising Storm multiplie tes attaques, donc tes occasions de coup critique. Il devient ton plus gros gain de dégâts dès que tu as 40 % de chance de critique.
 +Demolisher|2|Whip|Imperator,Scattershot|Yin compte presque uniquement sur ses attaques physiques. Celles-ci traversent l'armure, et les critiques en ignorent encore plus.
@@ -286,7 +286,7 @@
 +Resolution|2|Ruyi|Mindrazor,Omen|Associée au Rasoir mental, elle change ton mana en puissance deux fois. Les camps de jungle remplissent son bonus de mana en début de partie.
 +Infernum|2|DashPoke|ThePerforator,Omen|Avec deux postures, tu as deux jeux de compétences pour poser quatre charges très vite. La brûlure continue pendant que tu ressautes en sécurité.
 +Citadel|2|ImmobilizeGroundSlam|GaiaGreaves,Mutilator|Tomber du ciel au milieu d'une équipe est ta spécialité. L'item réduit l'armure de tous ceux que tu écrases et te laisse le temps de repartir.
-+Mesmer|2|AirWalkEvade|ThePerforator,GaiaGreaves|Ton bond peut être arrêté net par un seul contrôle. Le bouclier anti-sort te garantit d'arriver sur ta cible au moins une fois par combat.
++Mesmer|2|AirWalkEvade|ThePerforator,GaiaGreaves|Ton bond peut être arrêté net par un seul contrôle. Le bouclier anti-sort bloque le premier sort adverse et t'aide à arriver sur ta cible.
 +Painweaver|1|DashPoke|ThePerforator,Omen|En changeant de posture, tu enchaînes plus de compétences que la plupart des assassins, et chacune augmente ta pénétration et ta vitesse.
 +Mutilator|1|DashPoke|Citadel,GaiaGreaves|Tes compétences comptent chacune pour 3,5 attaques sur les PV max. À prendre quand deux ennemis ou plus misent tout sur les PV.
 
@@ -300,7 +300,7 @@
 +Augmentation|3|SpearHurl|Mutilator,Citadel|Un coup d'estoc rend 60 % de sa recharge : tu lances donc beaucoup de compétences, et l'attaque de base qui suit chacune d'elles frappe bien plus fort.
 +Mutilator|3|SpearHurl|TaintedBlade,Augmentation|L'estoc rapide applique 3,5 fois son effet toutes les quelques secondes. En duel dans l'arène, même un adversaire deux fois plus gros finit par céder.
 +TaintedBlade|3|Coliseum|Mutilator,Citadel|Dans Coliseum, l'ennemi est seul avec toi : il compte sur ses propres soins pour tenir. Tu les réduis presque de moitié et tes compétences font 5 % de plus.
-+Solstice|2|Deflect|ReinforcedCarapace,Augmentation|Barricade te laisse 1,5 seconde à l'abri pour remplir la charge. Le coup qui suit fait mal et te rend plus de vie que les dégâts infligés.
++Solstice|2|Deflect|ReinforcedCarapace,Augmentation|Barricade te laisse 1,5 seconde à l'abri pendant que la jauge monte (4 s pour la remplir). Ton attaque de base suivante fait mal et te rend plus de vie que les dégâts ajoutés.
 +Citadel|2|Coliseum|TaintedBlade,Rebirth|Ton adversaire ne peut pas quitter l'arène, ni l'aura qui réduit son armure. Le bonus d'armure t'aide ensuite quand ses alliés t'attendent dehors.
 +Alternator|2|SpearHurl|Augmentation,ThePerforator|Spear of Nyr est ta compétence alternative, et l'estoc permet de la relancer sans cesse. Les quinze touches demandées pour l'évolution arrivent tôt.
 +ReinforcedCarapace|2|SpearHurl|Solstice,Mutilator|Estoc, attaque, estoc : trois charges en un échange de voie. Tu infliges d'un coup un gros bonus, et le bouclier absorbe la réponse.
@@ -317,11 +317,11 @@
 -SuspendedSentence: Les recharges d'un héros que tu immobilises ou réduis au silence sont mises en pause.
 +TaintedCharm|3|Riplash|Dynamo,RaimentOfRenewal|Ta chaîne amène l'ennemi au milieu de ton équipe, et l'aura le garde ralenti avec presque deux fois moins de soins. Difficile de s'en sortir vivant.
 +RaimentOfRenewal|3|Electrocute|Transference,UnbrokenWill|Le bouclier et les dégâts d'Electrocute dépendent de tes PV : 700 d'un coup améliorent les deux, et tu récupères seul entre deux accrochages.
-+Dynamo|3|Riplash|TaintedCharm,VortexStone|Riplash et Skewer désignent une victime, et tes alliés lui font 8 % de dégâts en plus. Peu cher, il transforme chaque chaîne réussie en élimination.
++Dynamo|3|Riplash|TaintedCharm,VortexStone|Riplash et Skewer désignent une victime, et tes alliés lui font 8 % de dégâts en plus. Peu cher, il rend chaque chaîne réussie plus dangereuse.
 +UnbrokenWill|2|Skewer|RaimentOfRenewal,FluxMatrix|Tu entres en premier et on te contrôle aussitôt. Sa ténacité raccourcit l'attente avant de lancer Skewer sur ceux qui t'entourent.
-+Transference|2|Electrocute|RaimentOfRenewal,AegisOfAgawar|Electrocute crée un bouclier toutes les neuf à quinze secondes. Tu avances plus vite vers ta cible, et il finit en points de vie.
-+FluxMatrix|2|Skewer|TaintedCharm,VortexStone|Tes chaînes sont magiques et profitent de l'aura. Surtout, un ennemi avec moitié moins de ténacité reste coincé pendant toute ta série de contrôles.
++Transference|2|Electrocute|RaimentOfRenewal,AegisOfAgawar|Electrocute crée un bouclier toutes les neuf à quinze secondes. Il t'accélère vers ta cible, puis te rend en PV la moitié de ce que l'ennemi n'a pas cassé.
++FluxMatrix|2|Skewer|TaintedCharm,VortexStone|Tes chaînes sont magiques et profitent de l'aura. Surtout, un ennemi avec moitié moins de ténacité reste coincé plus longtemps par tes contrôles.
 +VortexStone|2|Riplash|Dynamo,FluxMatrix|Accrocher un héros réduit tout de suite l'attente de Shock Therapy et Electrocute. Le bouclier arrive au moment où l'équipe adverse vient le délivrer.
-+Forticus|2|Electrocute|RaimentOfRenewal,TaintedGuard|Electrocute veut que l'on te frappe, pour renvoyer ses décharges. [[Forticus]] aussi : chaque coup reçu rend ta présence plus pénible pour l'ennemi.
++Forticus|2|Electrocute|RaimentOfRenewal,TaintedGuard|Electrocute veut que l'on te frappe, pour renvoyer ses décharges. [[Forticus]] aussi : tant que le combat dure, tu gagnes des PV et de la vitesse chaque seconde.
 +Vanguardian|1|Skewer|Dynamo,TaintedCharm|Si tu joues support aux côtés de héros fragiles, son aura les protège pendant que tu tiens leurs agresseurs au bout de tes chaînes.
 +TaintedGuard|1|Electrocute|Forticus,RaimentOfRenewal|Une option face à deux tireurs : leurs attaques déclenchent Electrocute, les font saigner et réduisent leur vol de vie.

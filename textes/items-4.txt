@@ -141,22 +141,22 @@ Aux tanks qui se battent souvent, dès le début.
 Quand la partie s'annonce longue et que tu peux l'activer à chaque combat.
 #PygmyDust||S|EQ,CO
 Actif : rapetisse un héros, pour sauver un allié ou affaiblir un ennemi.
-Actif (120 s) : rapetisse un héros pendant 3,5 s. Un allié gagne 40 % de vitesse de déplacement. Un ennemi est ralenti de 40 % et inflige 30 % de dégâts en moins. / Donne la Solstone, et une balise de plus.
+Actif (120 s) : rapetisse un héros pendant 3,5 s. Un allié gagne 40 % de vitesse de déplacement. Un ennemi est ralenti de 40 % et inflige 30 % de dégâts en moins. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports qui protègent un carry.
 Quand un assassin saute toujours sur la même cible dans ton équipe.
 #Reclamation||S|PU,EQ
 Actif : libère toute l'équipe des contrôles.
-Actif (180 s) : retire les effets négatifs, sur toi et tes alliés proches. / Donne la Solstone, et une balise de plus.
+Actif (180 s) : retire les effets négatifs, sur toi et tes alliés proches. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports soigneurs qui se battent près de leur équipe.
 Quand l'équipe adverse a un gros contrôle de zone.
 #Silentium||S,M|CO
 Actif : réduit un héros au silence.
-Actif (135 s) : empêche un héros de lancer ses compétences pendant 0,75 s et inflige 50 dégâts, plus 20 % de tes puissances physique et magique. / Donne la Solstone, et une balise de plus.
+Actif (135 s) : empêche un héros de lancer ses compétences pendant 0,75 s et inflige 50 dégâts, plus 20 % de tes puissances physique et magique. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports offensifs.
 Quand un ennemi compte sur une seule compétence pour fuir ou tuer.
 #Tranquility||S|EQ,SO
 Actif : un gros soin de groupe.
-Actif (40 s) : rend 150 PV, plus 70 % de ta puissance magique, à toi et aux héros proches, et réduit de 10 % les dégâts subis pendant 2 s. / Donne la Solstone, et une balise de plus.
+Actif (40 s) : rend 150 PV, plus 70 % de ta puissance magique, à toi et aux héros proches, et réduit de 10 % les dégâts subis pendant 2 s. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports soigneurs avec beaucoup de puissance magique.
 Quand ton équipe se bat groupée. Sa recharge est courte.
 #Eviscerator||T|IM,SO
@@ -166,7 +166,7 @@ Aux tireurs qui peuvent tirer longtemps sans être dérangés.
 Quand ton équipe te protège bien et que tu veux seulement faire plus de dégâts.
 #Exodus||T|CO,SU
 Actif : une grenade qui repousse les ennemis.
-Actif (100 s) : la grenade traverse les ennemis et explose au contact du décor. 90 dégâts, plus 80 % de ta puissance physique, les héros sont repoussés et subissent 20 % de dégâts en plus de ta part pendant 1 s.
+Actif (100 s) : la grenade traverse les ennemis et explose au contact du décor. 90 dégâts, plus 80 % de ta puissance physique, les héros sont repoussés, étourdis un court instant, et subissent 20 % de dégâts en plus de ta part pendant 1 s.
 Aux tireurs sans compétence de fuite.
 Quand des héros de mêlée te sautent dessus.
 #Liberator||T|PU,SU
@@ -181,22 +181,22 @@ Aux tireurs peu mobiles, ou qui aiment finir leurs cibles.
 Quand il te manque un déplacement pour esquiver ou achever.
 #Florescence||S,K|MO,EQ
 Actif : pose un champignon qui fait rebondir les héros.
-Actif (65 s) : pose un champignon pendant 150 s. Un héros qui saute dessus rebondit, une fois toutes les 5 s. Il disparaît 12 s après le premier rebond. / Donne la Solstone, et une balise de plus.
+Actif (65 s) : pose un champignon pendant 150 s. Un héros qui saute dessus rebondit, une fois toutes les 5 s. Il disparaît 12 s après le premier rebond. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports tanks qui veulent franchir des murs ou en faire passer leur équipe.
 Quand ton équipe manque de mobilité pour engager ou s'enfuir.
 #Leafsong||S,K|MO,EQ
 Actif : toute ton équipe court plus vite.
-Actif (100 s) : +30 % de vitesse de déplacement pour les alliés proches pendant 4 s. Ils ignorent les ralentissements et traversent les héros. / Donne la Solstone, et une balise de plus.
+Actif (100 s) : +30 % de vitesse de déplacement pour les alliés proches pendant 4 s. Ils ignorent les ralentissements et traversent les héros. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports tanks qui lancent les combats de groupe.
 Quand ton équipe doit foncer ensemble, ou se replier vite.
 #RiftWalkers|Marche-failles|S,K|CO,MO
 Actif : une ruée qui attire les ennemis vers toi.
-Actif (120 s) : une courte ruée en avant, qui attire vers toi les héros proches. / Donne la Solstone, et une balise de plus.
+Actif (120 s) : une courte ruée en avant, qui attire vers toi les héros proches. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports tanks qui veulent commencer les combats.
 Quand ton équipe a des dégâts de zone et qu'il faut regrouper les ennemis.
 #Sanctification||S,K|EQ,SU
 Actif : un bouclier pour toute l'équipe.
-Actif (120 s) : toi et les héros proches gagnez un bouclier de 150, plus 8 % de tes PV, pendant 3 s. Tant qu'il tient, ils ont 50 % de ténacité. / Donne la Solstone, et une balise de plus.
+Actif (120 s) : toi et les héros proches gagnez un bouclier de 150, plus 8 % de tes PV, pendant 3 s. Tant qu'il tient, ils ont 50 % de ténacité. / Donne la Solstone : une balise de plus, mais de moins en moins d'or en tuant des sbires.
 Aux supports tanks avec beaucoup de PV.
 Contre des équipes qui font de gros dégâts de zone en une fois.
 #Obelisk||M|EV,IM
@@ -206,7 +206,7 @@ Aux mages qui tuent beaucoup de sbires ou de monstres.
 Tôt, si la partie s'annonce longue.
 #Tempest||M|ZO,SO
 Actif : des éclairs automatiques qui blessent autour de toi et te soignent.
-Actif (90 s) : pendant 7 s, 3 héros proches subissent chaque seconde 15 dégâts, plus 15 % de ta puissance magique. Tu récupères 35 % de ces dégâts.
+Actif (90 s) : pendant 7 s, 3 héros proches subissent chaque seconde 15 dégâts, plus 15 % de ta puissance magique. Un éclair qui retouche la même cible est cinq fois plus faible. Tu récupères 35 % de ces dégâts.
 Aux mages qui se battent de près.
 Quand tu te retrouves au milieu des ennemis en combat d'équipe.
 #Typhoon||M|IM,MO

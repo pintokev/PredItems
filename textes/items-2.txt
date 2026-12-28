@@ -110,7 +110,7 @@ Aux rares héros magiques qui attaquent vite à la main.
 Quand tes attaques de base comptent autant que tes sorts, dès le premier item.
 #Shadebinder|Lie-ombre|M|IM,ZO
 Toutes les trois attaques, une explosion magique autour de la cible.
-Toutes les 3 attaques de base en 3 s : 25 dégâts, plus 25 % de ta puissance magique et un bonus selon tes autres stats, autour de la cible.
+Toutes les 3 attaques de base en 3 s : 25 dégâts, plus 25 % de ta puissance magique et la valeur de ton accélération de compétences, autour de la cible.
 Aux héros magiques qui misent sur la vitesse d'attaque.
 Quand tu affrontes des ennemis groupés avec un build d'attaques de base magiques.
 #Soulbinder||M|PO,EV
@@ -150,7 +150,7 @@ Aux mages à dégâts continus, et aux junglers magiques.
 En premier item contre des cibles fragiles. Contre des tanks, préfère [[Megacosm]].
 #WorldBreaker|Briseur de monde|M,K|SU,DP
 Des PV, de la ténacité et des dégâts magiques qui montent pendant le combat.
-Blesser un héros avec des dégâts magiques augmente tes dégâts magiques de 2 % pendant 4,5 s, jusqu'à 6 fois. / Tu gagnes de la puissance magique égale à 5 % de tes PV.
+Blesser un héros avec des dégâts magiques augmente tes dégâts magiques de 2 % pendant 4,5 s, jusqu'à 6 fois, mais une seule fois par seconde. / Tu gagnes de la puissance magique égale à 5 % de tes PV.
 Aux mages de mêlée et aux tanks magiques.
 Quand tu dois rester au milieu du combat et que les contrôles te gênent.
 #WraithLeggings||M|BU,MO

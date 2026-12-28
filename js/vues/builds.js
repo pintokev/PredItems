@@ -42,6 +42,7 @@ export function vueBuild(vue, p) {
   B.id = lireBuilds().find((b) => versLien(b) === lien0)?.id || null;
   const x = () => D.heros.get(B.heros), items = () => B.items.map((i) => D.items.get(i)), blason = () => (B.blason ? D.items.get(B.blason) : null);
   const zones = { slots: h('div.emplacements', { 'aria-label': 'Blason et items' }), alertes: h('div'), sugg: h('section.section'), stats: h('div'), ordre: h('section.section'), autres: h('section.section') };
+  zones.gauche = h('div', zones.sugg, zones.ordre);
   const nom = h('input', { type: 'text', id: 'nom-build', maxlength: '60', placeholder: `Build ${x().nom}`, 'aria-label': 'Nom du build', value: B.nom, oninput: () => { B.nom = nom.value.trim(); garderLien(); } });
   const garderLien = () => history.replaceState(null, '', versLien(B));
 
@@ -79,12 +80,12 @@ export function vueBuild(vue, p) {
     const bouger = (k, d) => { const t = B.items; [t[k], t[k + d]] = [t[k + d], t[k]]; tout(); };
     zones.ordre.replaceChildren(...(L.length ? [h('h2', "Ordre d'achat"), h('ol.achats', { id: 'achats' }, L.map((i, k) => { cumul += i.total; return h('li', imgItem(i, 44), h('span', h('b', i.fr), h('br'), h('span.discret.petit', `${nombre(i.total)} or, ${nombre(cumul)} au total`)),
       h('span.fleches', h('button', { type: 'button', 'aria-label': `Acheter ${i.fr} plus tôt`, disabled: k === 0, onclick: () => bouger(k, -1) }, '↑'), h('button', { type: 'button', 'aria-label': `Acheter ${i.fr} plus tard`, disabled: k === L.length - 1, onclick: () => bouger(k, 1) }, '↓'))); })),
-    L.length > 2 && h('button.bouton.nu', { type: 'button', id: 'ordre-conseille', onclick: () => { B.items = ordreConseille(x(), items()).map((i) => i.id); tout(); annoncer('Ordre conseillé appliqué.'); } }, 'Appliquer l’ordre conseillé')] : []));
+    L.length > 2 && h('button.bouton.nu', { type: 'button', id: 'ordre-conseille', onclick: () => { B.items = ordreConseille(x(), items()).map((i) => i.id); tout(); annoncer('Ordre conseillé appliqué.'); } }, "Appliquer l'ordre conseillé")] : []));
 
     const o = autresHeros(D, x(), L);
     zones.autres.replaceChildren(...(L.length >= 2 ? [h('h2', "À qui d'autre convient ce build ?"), o.length ? h('div', { id: 'autres' }, o.map((k) => { const ex = k.raison.exemple; return h('div.synergie', { 'data-autre': k.heros.id }, h('a', { href: `#/heros/${k.heros.id}`, tabindex: '-1', 'aria-hidden': 'true' }, (() => { const m = imgHeros(k.heros, 54); m.classList.add('portrait'); return m; })()),
       h('div', h('p.haut', h('a.nom', { href: `#/heros/${k.heros.id}` }, k.heros.nom), h('span.discret.petit', enumerer(k.roles))), h('p', `${k.raison.texte}.`), ex && h('p.discret', h('b', `${ex.i.fr} : `), riche(ex.conseille.pourquoi)), k.perdus.length > 0 && h('p.discret', `Moins utile sur ${k.heros.nom} : ${enumerer(k.perdus.map((i) => i.fr))}.`),
-        h('p', h('a', { href: versLien({ ...B, heros: k.heros.id, nom: '' }) }, `Essayer ce build sur ${k.heros.nom}`)))); })) : h('p.discret', 'Ce build est très spécialisé : aucun autre héros ne l’utilise vraiment bien.')] : []));
+        h('p', h('a', { href: versLien({ ...B, heros: k.heros.id, nom: '' }) }, `Essayer ce build sur ${k.heros.nom}`)))); })) : h('p.discret', "Ce build est très spécialisé : aucun autre héros ne l'utilise vraiment bien.")] : []));
   }
 
   function dessinerStats() {
@@ -113,6 +114,6 @@ export function vueBuild(vue, p) {
   vue.replaceChildren(h('div', h('a.retour', { href: '#/builds' }, 'Mes builds'),
     h('div.build-tete', h('button', { type: 'button', 'aria-label': `Changer de héros, actuellement ${x().nom}`, onclick: () => choisirHeros((k) => { location.hash = versLien({ ...B, heros: k.id }); }) }, imgHeros(x(), 72, '', false)), h('div', h('h1', x().nom), nom)),
     zones.slots, zones.alertes, h('div.rang', h('button.bouton.or', { type: 'button', id: 'enregistrer', onclick: sauver }, 'Enregistrer'), h('button.bouton', { type: 'button', id: 'partager', onclick: partager }, 'Partager')),
-    h('div.deux', h('div', zones.sugg, zones.ordre), h('div', zones.stats, zones.autres))));
+    h('div.deux.build', zones.gauche, zones.stats, zones.autres)));
   tout();
 }

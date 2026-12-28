@@ -120,7 +120,7 @@ Aux tanks et combattants d'offlane qui doivent tenir leur voie.
 En premier item contre un mage ou une voie difficile, pour récupérer vie et or.
 #CrystallineCuirass||K|RM
 Plus on te touche avec de la magie, plus tu y résistes.
-Subir des dégâts magiques donne 5 d'armure magique pendant 5 s, jusqu'à 5 fois. À 5 charges, tu te déplaces 12 % plus vite.
+Subir des dégâts magiques donne 5 d'armure magique pendant 5 s, jusqu'à 5 fois (une fois toutes les 0,5 s au plus). À 5 charges, tu te déplaces 12 % plus vite.
 Aux tanks qui affrontent plusieurs mages.
 Contre des dégâts magiques répétés : rayons, zones, brûlures.
 #CursedScroll||K,C|IM,SO

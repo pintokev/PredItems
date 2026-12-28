@@ -44,7 +44,7 @@ export const boutonAjoutSynergie = (x) => app.cle && h('p.section', h('button.bo
 export function vueAdmin(vue) {
   const c = app.D.corrections, noms = Object.entries(c.noms || {}), syn = Object.entries(c.synergies || {}).flatMap(([x, l]) => Object.entries(l).map(([i, v]) => [x, i, v]));
   const etapes = h('ol', h('li', 'Ouvre ', h('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener noreferrer' }, 'la page de création de clé de GitHub'), ', connecté à ton compte.'), h('li', 'Donne-lui un nom, par exemple « PredItems », et une date de fin.'),
-    h('li', 'Dans « Repository access », choisis « Only select repositories », puis PredItems.'), h('li', 'Dans les permissions du dépôt, mets « Contents » sur « Read and write ». Ne touche à rien d’autre.'), h('li', 'Crée la clé, copie-la et colle-la ici.'));
+    h('li', 'Dans « Repository access », choisis « Only select repositories », puis PredItems.'), h('li', "Dans les permissions du dépôt, mets « Contents » sur « Read and write ». Ne touche à rien d'autre."), h('li', 'Crée la clé, copie-la et colle-la ici.'));
   if (!app.cle) {
     const champ = h('input', { type: 'password', id: 'cle', autocomplete: 'off', spellcheck: 'false', placeholder: 'github_pat_…' }), erreur = h('p.erreur-texte', { id: 'erreur-cle', role: 'alert' }), b = h('button.bouton.or', { type: 'submit', id: 'verifier-cle' }, 'Vérifier la clé');
     vue.replaceChildren(h('div', h('h1', 'Admin'), h('p.prose.discret', 'Cette partie est réservée à la personne qui gère PredItems. Elle sert à corriger les noms français et les synergies, pour tout le monde.'),
@@ -53,9 +53,9 @@ export function vueAdmin(vue) {
     return;
   }
   const annuler = (faire, message) => h('button.bouton.nu', { type: 'button', onclick: (e) => { const er = h('span'); enregistrer(e.target, er, faire, message, null).then(() => er.textContent && annoncer(er.textContent)); } }, 'Annuler');
-  vue.replaceChildren(h('div', h('h1', 'Admin'), h('p.prose', 'Ta clé est active sur cet appareil. Un bouton « Modifier » apparaît sur chaque fiche d’item et de héros.'),
+  vue.replaceChildren(h('div', h('h1', 'Admin'), h('p.prose', "Ta clé est active sur cet appareil. Un bouton « Modifier » apparaît sur chaque fiche d'item et de héros."),
     h('div.section.rang', h('a.bouton', { href: '#/items' }, 'Corriger un item'), h('a.bouton', { href: '#/heros' }, 'Corriger un héros'), h('button.bouton.nu', { type: 'button', id: 'oublier-cle', onclick: () => { app.cle = null; rangement.ecrire('cle', null); vueAdmin(vue); annoncer('Clé effacée de cet appareil.'); } }, 'Oublier la clé')),
-    h('section.section', h('h2', 'Corrections en place'), noms.length + syn.length === 0 && h('p.discret', 'Aucune pour l’instant.'), h('div', { id: 'corrections' },
+    h('section.section', h('h2', 'Corrections en place'), noms.length + syn.length === 0 && h('p.discret', "Aucune pour l'instant."), h('div', { id: 'corrections' },
       noms.filter(([id]) => app.D.items.has(id)).map(([id, n]) => { const i = app.D.items.get(id); return h('div.ligne-item', imgItem(i, 52), h('span', h('span.nom', n), h('br'), h('span.sous', `Nom français de ${i.en}`)), annuler((k) => { delete k.noms[id]; }, `Nom français d'origine pour ${i.en}`)); }),
       syn.filter(([x, i]) => app.D.heros.has(x) && app.D.items.has(i)).map(([x, id, v]) => { const i = app.D.items.get(id), H = app.D.heros.get(x); return h('div.ligne-item', imgItem(i, 52), h('span', h('span.nom', `${i.fr} sur ${H.nom}`), h('br'), h('span.sous', v ? NOTES[v.note] : 'Synergie retirée')), annuler((k) => { delete k.synergies[x][id]; if (!Object.keys(k.synergies[x]).length) delete k.synergies[x]; }, `Synergie d'origine : ${i.en} sur ${H.nom}`)); }))),
     h('p.section.discret', `Les corrections sont enregistrées dans le projet ${DEPOT}, et un patch ne les efface jamais.`)));

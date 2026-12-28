@@ -28,8 +28,8 @@ export function vueQuiz(vue) {
   dessiner();
   vue.replaceChildren(h('div.quiz.quiz-accueil.scene', { vars: { '--teinte': vedette.teinte } },
     imgItem(vedette, 184, '', false), h('h1', 'Que fait cet item ?'),
-    h('p', vus.size ? `${aRevoir.size ? `${aRevoir.size} item${aRevoir.size > 1 ? 's' : ''} à revoir aujourd'hui, ` : 'Rien à revoir aujourd’hui, '}${items.length - vus.size} jamais vu${items.length - vus.size > 1 ? 's' : ''}.` : "Regarde l'image, retrouve l'item. Ceux que tu rates reviennent plus souvent."),
-    zone, h('button.bouton.or.large', { type: 'button', id: 'commencer', onclick: () => demarrer(vue, r) }, 'Commencer')));
+    h('p', vus.size ? `${aRevoir.size ? `${aRevoir.size} item${aRevoir.size > 1 ? 's' : ''} à revoir aujourd'hui, ` : "Rien à revoir aujourd'hui, "}${items.length - vus.size} jamais vu${items.length - vus.size > 1 ? 's' : ''}.` : "Regarde l'image, retrouve l'item. Ceux que tu rates reviennent plus souvent."),
+    zone, h('div.colle', h('button.bouton.or.large', { type: 'button', id: 'commencer', onclick: () => demarrer(vue, r) }, 'Commencer'))));
   vue.querySelector('.scene > img').classList.add('vitrine');
 }
 

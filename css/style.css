@@ -64,7 +64,7 @@ body:has(.scene) { overflow-x: clip; }
 /* Quiz */
 .quiz { max-width: 40rem; margin-inline: auto; }
 .quiz-accueil { text-align: center; }
-.quiz-accueil .vitrine { width: min(46vw, 11.5rem); height: auto; margin: 0 auto .5rem; }
+.quiz-accueil .vitrine { width: min(33vw, 11.5rem); height: auto; margin: 0 auto .5rem; }
 .quiz-accueil h1 { font-size: 2.3rem; } .quiz-accueil > p { color: var(--brume); margin-top: .4rem; }
 .reglages { text-align: left; margin: 1.5rem 0 1.3rem; display: grid; gap: 1.05rem; }
 .reglages .titre { font-weight: 650; margin-bottom: .4rem; }
@@ -98,9 +98,9 @@ body:has(.scene) { overflow-x: clip; }
 .recherche input { flex: 1; min-width: 0; }
 .actifs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .1rem 0 .5rem; }
 .actifs button { padding: .2rem .7rem; border-radius: 99px; background: var(--ardoise-clair); min-height: 2.1rem; } .actifs button::after { content: ' ×'; color: var(--or); font-weight: 700; }
-.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.1rem, 1fr)); gap: 1.05rem .4rem; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr)); gap: 1.05rem .25rem; }
 .groupe { margin-top: 1.4rem; } .groupe h2 { margin-bottom: .8rem; } .groupe h2 span { color: var(--brume); font-weight: 500; }
-.tuile { display: block; hyphens: auto; -webkit-hyphens: auto; text-align: center; color: inherit; text-decoration: none; line-height: 1.15; font-size: .95rem; width: 100%; }
+.tuile { display: block; hyphens: auto; -webkit-hyphens: auto; text-align: center; color: inherit; text-decoration: none; line-height: 1.15; font-size: .93rem; letter-spacing: -.005em; width: 100%; }
 .tuile img { width: 4.6rem; height: 4.6rem; margin: 0 auto .3rem; transition: transform .15s; }
 .tuile:hover img { transform: scale(1.09); }
 .tuile .filet { display: block; width: 1.7rem; height: 3px; border-radius: 3px; margin: 0 auto .35rem; background: var(--rarete); }
@@ -152,6 +152,9 @@ details { margin-top: 1rem; } summary { cursor: pointer; color: var(--brume); pa
 .alertes { display: grid; gap: .5rem; margin: .4rem 0; } .alertes li { padding: .65rem .9rem; border-radius: 9px; background: #3b3118; color: #f7dfa6; } .alertes .erreur { background: #512d25; color: #ffd9cf; } .alertes .info { background: var(--ardoise); color: var(--pierre); }
 .suggestion { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; gap: .1rem .8rem; padding: .85rem 0; align-items: start; } .suggestion + .suggestion { border-top: 1px solid #263e4a; } .suggestion > a img { width: 3.4rem; height: 3.4rem; } .suggestion p { font-size: 1rem; line-height: 1.4; }
 .suggestion .bouton { min-height: 2.6rem; padding: .3rem .9rem; }
+/* Sur téléphone, l'explication passe sous l'image et le bouton pour garder des lignes lisibles. */
+@media (max-width: 40rem) { .suggestion > div { display: contents; } .suggestion .haut { grid-column: 2; align-self: end; } .suggestion .comp { grid-column: 2; } .suggestion > a { grid-row: 1 / span 2; } .suggestion .bouton { grid-area: 1 / 3 / span 2; } .suggestion p:not(.haut, .comp) { grid-column: 1 / -1; margin-top: .3rem; } }
+.synergie .bouton[data-modifier], #modifier-nom { margin-top: .7rem; }
 .totaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.6rem, 1fr)); gap: .8rem 1rem; margin-top: 1rem; } .totaux div { min-width: 0; } .totaux dt { color: var(--brume); font-size: .95rem; line-height: 1.2; } .totaux dd { font-weight: 750; font-size: 1.35rem; font-variant-numeric: tabular-nums; line-height: 1.25; } .totaux small { display: block; font-weight: 400; font-size: .9rem; color: var(--brume); }
 .niveau { display: flex; align-items: center; gap: 1rem; } .niveau input { flex: 1; accent-color: var(--or); min-height: 2.6rem; } .niveau output { font-weight: 700; min-width: 5.6rem; }
 .achats { counter-reset: a; } .achats li { display: grid; grid-template-columns: 1.6rem 2.7rem 1fr auto; gap: .7rem; align-items: center; padding: .5rem 0; } .achats li + li { border-top: 1px solid #263e4a; } .achats li::before { counter-increment: a; content: counter(a); font-weight: 700; color: var(--brume); text-align: center; } .achats img { width: 2.7rem; height: 2.7rem; }
@@ -185,11 +188,12 @@ details { margin-top: 1rem; } summary { cursor: pointer; color: var(--brume); pa
   .marque { display: flex; align-items: center; gap: .7rem; margin: 0 .5rem 1.4rem; color: var(--pierre); text-decoration: none; font: 750 1.6rem 'Sofia Etroite'; }
   .onglet { flex: none; display: flex; justify-content: flex-start; place-content: normal; align-items: center; gap: .8rem; padding: .7rem .8rem; border-radius: 9px; font-size: 1.08rem; } .onglet:hover { background: var(--ardoise); } .onglet[aria-current] { background: var(--ardoise); }
   #vue { padding: 2rem 2.4rem 4rem; } h1 { font-size: 2.6rem; }
-  .feuille { margin: auto; border-radius: 16px; } .recherche { margin: 0; padding-inline: 0; }
+  .feuille { margin: auto; border-radius: 16px; } .recherche { margin: 0; padding-inline: 0; } .feuille .recherche { margin: 0; }
   .volets { display: grid; grid-template-columns: minmax(0, 1fr) 27rem; gap: 2.6rem; align-items: start; } .volets > .fiche { position: sticky; top: 1.2rem; max-height: calc(100dvh - 2.4rem); overflow: hidden auto; padding: .5rem .8rem 2rem 1.6rem; border-left: 1px solid var(--trait); }
   .volets .scene::before { inset: -7rem -10rem auto; }
   .deux { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
-  .emplacements { position: static; max-width: 36rem; } .colle { position: static; margin: 1.3rem 0 0; padding: 0; background: none; }
+  .emplacements { position: static; max-width: 36rem; } .colle { bottom: 0; margin: .6rem 0 -1.5rem; padding: .9rem 0 1.5rem; }
+  .build { grid-template-rows: auto 1fr; row-gap: 0; } .build > :nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
   .duo { grid-template-columns: 1fr 1fr; } .volets .duo { grid-template-columns: 1fr; }
 }
 @media (max-width: 61.99rem) { .volets > .fiche { display: none; } }

@@ -180,7 +180,7 @@ export function autresHeros(D, h, items, n = 5) {
     const w = profilStats(D, x);
     const communes = statsTriees(sommeItems(items)).map(([s]) => s).filter((s) => (w[s] || 0) >= 0.35).sort((a, b) => w[b] - w[a]).slice(0, 3);
     const raison = conseilles.length
-      ? { texte: `${conseilles.length} de ces ${items.length} items ${conseilles.length > 1 ? 'font' : 'fait'} partie de ses meilleurs choix`.replace('1 de ces', 'Un de ces'), exemple: conseilles[0] }
+      ? { texte: `${conseilles.length} de ces ${items.length} items ${conseilles.length > 1 ? 'font' : 'fait'} partie de ses meilleurs choix`.replace(/^1 de/, 'Un de').replace(/^(\d+) de ces \1 items/, 'Les $1 items'), exemple: conseilles[0] }
       : { texte: `Cherche les mêmes stats : ${enumerer(communes.map((s) => STATS[s].nom.toLowerCase().replace(/^pv/, 'PV')))}`, exemple: null };
     l.push({ heros: x, score: Math.round(Math.min(100, score)), conseilles: conseilles.map((k) => k.i), raison, perdus, roles: x.roles.map((r) => ROLES[r]).filter(Boolean) });
   }

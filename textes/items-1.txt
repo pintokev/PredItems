@@ -97,7 +97,7 @@ Aux héros de mêlée qui glissent une attaque de base entre chaque compétence.
 Quand tu gagnes tes duels en alternant compétences et coups, et que le vol de vie t'aide à tenir.
 #TaintedTrident||A,C|AS
 Réduit les soins de ta cible et fait plus mal avec tes compétences.
-Tes dégâts physiques réduisent de 45 % les soins reçus par la cible pendant 3 s. / Tes compétences infligent alors au moins 3 % de dégâts en plus, et davantage selon tes stats.
+Tes dégâts physiques réduisent de 45 % les soins reçus par la cible pendant 3 s. / Tes compétences infligent alors au moins 3 % de dégâts en plus, et davantage selon ta pénétration physique.
 Aux assassins et combattants qui blessent surtout avec leurs compétences.
 Quand l'ennemi a un soigneur ou beaucoup de vol de vie, et que tu joues un assassin.
 #ThePerforator|Le Perforateur|A,C|AT,CO
@@ -157,7 +157,7 @@ Aux combattants et tanks qui doivent courir après leurs cibles ou changer souve
 Quand tu arrives toujours trop tard dans les combats.
 #HereticsBlade|Lame de l'hérétique|C,K|IM,CO,RP
 Tes attaques frappent plus fort les ennemis ralentis ou immobilisés.
-Chaque attaque de base ajoute 20 dégâts, plus 1 par niveau, et 1,5 fois plus si la cible est ralentie ou immobilisée. / Après ton ultime, tes attaques ralentissent de 25 % pendant 7 s (moitié moins à distance, recharge 30 s).
+Chaque attaque de base ajoute 20 dégâts, plus 1 par niveau, et 1,5 fois plus si la cible est ralentie ou immobilisée. / Pendant 7 s après ton ultime, tes attaques ralentissent de 25 % pendant 1,25 s (moitié moins à distance, recharge 30 s).
 Aux combattants résistants qui attaquent vite et ont un ralentissement dans leurs compétences.
 Quand tu veux frapper souvent tout en gardant de l'armure physique.
 #Legacy||C|PU,RM,SU
@@ -177,7 +177,7 @@ Aux combattants qui touchent souvent avec leurs compétences et leurs attaques.
 Quand les ennemis ont énormément de PV et peu d'armure.
 #Overlord||C,K|ZO,EV
 Tes attaques frappent toute une zone, grâce à tes PV.
-Chaque attaque de base ajoute 1 % de tes PV, et inflige autour de la cible 30 % de ta puissance physique plus 2,5 % de tes PV. / Tuer donne des PV pour toujours : 1 par unité, 3 par chef de camp, 5 par héros. À 100 charges, tu gagnes 125 PV de plus.
+Chaque attaque de base ajoute 1 % de tes PV, et inflige autour de la cible 30 % de ta puissance physique plus 2,5 % de tes PV, moins à mesure qu'on s'éloigne. / Tuer donne des PV pour toujours : 1 par unité, 3 par chef de camp, 5 par héros. À 100 charges, tu gagnes 125 PV de plus.
 Aux combattants et tanks qui ont beaucoup de PV et attaquent au corps à corps.
 Tôt, pour accumuler les PV et nettoyer vite vagues de sbires et camps.
 #Rapture||C,K|IM,SO
@@ -217,6 +217,6 @@ Aux combattants qui se servent de leur ultime pour lancer le combat.
 Quand ton ultime sert à engager et que tu dois ensuite rattraper les fuyards.
 #Volcanica||C,K|RE
 Chaque compétence lancée accélère le retour des autres.
-Lancer une compétence retire 0,5 s aux autres recharges en cours, et 1,5 s si c'est ton ultime. / L'effet est réduit à 40 % pour les héros qui changent de posture.
+Lancer une compétence retire 0,5 s aux recharges en cours de tes autres compétences, sauf l'ultime. C'est 1,5 s si tu lances ton ultime. / L'effet est réduit à 40 % pour les héros qui changent de posture.
 Aux combattants dont les compétences sont courtes et souvent utilisées.
 Quand ton héros est fort surtout quand il enchaîne ses compétences sans s'arrêter.
