@@ -1,7 +1,8 @@
 import { app, rangement } from '../etat.js';
 import { h, imgItem, riche, brut, segments, puces } from '../dom.js';
 import { creerSeance, progresVide, TYPES } from '../quiz-moteur.js';
-import { PROFILS, ligneStats, valeurStat, STATS, statsTriees, enumerer } from '../termes.js';
+import { valeurStat, STATS, statsTriees } from '../termes.js';
+import { badges, corpsFiche } from './items.js';
 
 const DEFAUT = { mode: 'choix', types: Object.keys(TYPES), longueur: 10, contenu: 'tout' };
 const CONTENUS = { tout: ['fini', 'blason', 'composant', 'conso'], fini: ['fini', 'blason'], composant: ['composant', 'conso'] };
@@ -78,41 +79,19 @@ function montrer(vue) {
     q.choix.forEach((x, k) => { boutons[k].disabled = true; if (x === q.bonne) boutons[k].classList.add('juste'); else if (x === c) boutons[k].classList.add('faux'); });
     valider(juste);
     const suite = h('button.bouton.or.large', { type: 'button', id: 'suivant', onclick: () => avancer(vue) }, seance.finie ? 'Voir le bilan' : 'Question suivante');
-    zone.append(h('div.verdict', h(`p.mot.${juste ? 'oui' : 'non'}`, { id: 'mot' }, juste ? 'Bonne réponse' : 'Raté'), h('h2', i.fr), h('p.nom-en', i.en),
-      explication(i, q), detail(i)), h('div.colle', suite));
+    zone.append(h('div.verdict', h('div.verdict-tete', h(`p.mot.${juste ? 'oui' : 'non'}`, { id: 'mot' }, juste ? 'Bonne réponse' : 'Raté'), h('h2', i.fr), h('p.nom-en', i.en), badges(i)), ficheQuiz(i, q)), h('div.colle', suite));
     suite.focus({ preventScroll: true });
-    zone.querySelector('.verdict').scrollIntoView({ block: 'nearest' });
+    zone.querySelector('.verdict-tete').scrollIntoView({ block: 'nearest' });
   }
   cadre(vue, [tete, grille, zone], i);
 }
-// Le pourquoi en une phrase, différent selon ce qui était demandé.
-function explication(i, q) {
-  if (q.type === 'effet') return h('p', riche(i.qui));
-  if (q.type === 'qui') return h('p', riche(i.qui), ' ', riche(i.resume));
-  if (q.type === 'quand') return h('p', riche(i.resume));
-  return [q.variante === 'stats' ? null : h('p.discret', ligneStats(i.stats)), h('p', riche(i.resume))];
-}
-
-// L'effet complet, caché tant qu'on ne le demande pas. Sans effet, seul le lien vers la fiche reste.
-function detail(i) {
-  const fiche = h('p', h('a', { href: `#/items/${i.id}` }, 'Voir la fiche complète'));
-  if (!i.effets.some((e) => e.texte) || !i.effet.length) return fiche;
-  const zone = h('div.detail', { id: 'detail', hidden: true, vars: { '--teinte': i.teinte } },
-    i.aRevoir && h('p.revoir', 'À revoir : cet item a changé, ce texte décrit encore son ancien effet.'),
-    h('ul.effet', i.effet.map((e) => h('li', riche(e, { chiffres: true })))), fiche);
-  const bouton = h('button.bouton.voir-detail', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'detail', onclick: () => {
-    zone.hidden = !zone.hidden; bouton.setAttribute('aria-expanded', String(!zone.hidden)); bouton.textContent = zone.hidden ? 'Voir le détail' : 'Masquer le détail';
-    if (!zone.hidden) zone.scrollIntoView({ block: 'nearest' });
-  } }, 'Voir le détail');
-  return [bouton, zone];
-}
+// Après la réponse : la fiche complète, en commençant par ce qui était demandé.
+const ficheQuiz = (i, q) => h('div.fiche', { id: 'fiche-quiz', vars: { '--teinte': i.teinte } }, corpsFiche(i, { premier: ['qui', 'quand'].includes(q.type) ? q.type : null }));
 
 function dos(vue, i) {
   question.retournee = true;
   const q = question, dire = (ok) => { valider(ok); avancer(vue); };
-  const reponse = q.type === 'effet' ? h('p.resume', riche(i.resume)) : q.type === 'qui' ? h('p.resume', `${enumerer(i.pour.map((p) => PROFILS[p]))}. `, riche(i.qui)) : q.type === 'quand' ? h('p.resume', riche(i.quand)) : null;
-  cadre(vue, [image(i, true), h('div.carte-dos', h('h2', { id: 'reponse' }, i.fr), h('p.nom-en', i.en), h('div.section', reponse,
-    q.type !== 'effet' && h('p', riche(i.resume)), detail(i), h('div.section', statsListe(i)))),
+  cadre(vue, [image(i, true), h('div.carte-dos', h('h2', { id: 'reponse' }, i.fr), h('p.nom-en', i.en), badges(i)), ficheQuiz(i, q),
   h('div.colle', h('button.bouton.large', { type: 'button', id: 'rate', onclick: () => dire(false) }, 'À revoir'), h('button.bouton.or.large', { type: 'button', id: 'su', onclick: () => dire(true) }, 'Je savais'))], i);
 }
 export const statsListe = (i) => h('dl.stats', statsTriees(i.stats).map(([s, v]) => h('div', h('dd', valeurStat(s, v)), h('dt', STATS[s].nom))));

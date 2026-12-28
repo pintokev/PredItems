@@ -81,17 +81,23 @@ export function badges(i) {
   return h('p', h('span.rarete', { vars: { '--rarete': `var(--r-${i.rarete})` } }, RARETES[i.rarete]), ', ', GENRES[i.genre].toLowerCase().replace('items finis', 'item fini').replace('composants', 'composant').replace('blasons', 'blason').replace('consommables et balises', 'consommable'), i.total ? [', ', h('span.prix', `${nombre(i.total)} or`)] : ', gratuit');
 }
 
-export function fiche(i) {
+export const fiche = (i) => [h('div.fiche-tete', imgItem(i, 122, '', false), h('div', h('h1', i.fr), h('p.nom-en', i.en), badges(i))), corpsFiche(i, { nom: boutonNom(i) })];
+
+// Tout ce qui suit le nom. Le quiz l'affiche aussi, en commençant par ce qu'il vient de demander (« qui » ou « quand »).
+export function corpsFiche(i, { nom, premier } = {}) {
   const D = app.D;
   const texteJeu = i.effets.filter((e) => e.texte);
+  const profils = i.pour.length > 0 && enumerer(i.pour.map((p) => PROFILS[p]));
+  const avis = { qui: ['À qui il sert', i.qui, profils], quand: ["Quand l'acheter", i.quand] };
+  const bloc = (k) => { const [titre, texte, sous] = avis[k]; return h('div', h('h3', titre), h(k === premier ? 'p.resume' : 'p', riche(texte)), sous && h('p.discret', sous)); };
   return [
-    h('div.fiche-tete', imgItem(i, 122, '', false), h('div', h('h1', i.fr), h('p.nom-en', i.en), badges(i))),
+    premier && [h('div.demande', bloc(premier)), h('h3', "Ce qu'il fait")],
     h('p.resume', riche(i.resume, { termes: false })),
     i.aRevoir && h('p.revoir', `À revoir : cet item a changé au patch ${D.version}. Les chiffres sont à jour, mais le texte français décrit encore l'ancien effet. Le texte original du jeu est plus bas.`),
-    boutonNom(i),
+    nom,
     h('div.section', h('h2', 'Statistiques'), Object.keys(i.stats).length ? statsListe(i) : h('p.discret', 'Aucune.')),
     i.effet.length > 0 && h('div.section', h('h2', 'Effet complet'), h('ul.effet', i.effet.map((e) => h('li', riche(e, { chiffres: true }))))),
-    h('div.duo', h('div', h('h3', 'À qui il sert'), h('p', riche(i.qui)), i.pour.length > 0 && h('p.discret', enumerer(i.pour.map((p) => PROFILS[p])))), h('div', h('h3', "Quand l'acheter"), h('p', riche(i.quand)))),
+    h('div.duo', Object.keys(avis).filter((k) => k !== premier).map(bloc)),
     i.bloque.filter((b) => D.items.has(b)).length > 0 && i.genre !== 'blason' && h('p.section.discret', 'Impossible à avoir en même temps que ', enumererLiens(i.bloque.filter((b) => D.items.has(b)))),
     i.heros.length > 0 && h('div.section', h('h2', 'Héros qui en profitent'), h('div', { id: 'heros-item' }, i.heros.map((x) => ligneHeros(x)))),
     h('div.section.rang', h('a.bouton', { href: `#/comparer/${i.id}` }, 'Comparer avec un autre item')),
