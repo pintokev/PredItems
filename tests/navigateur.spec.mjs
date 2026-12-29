@@ -128,12 +128,16 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
   test('encyclopédie : recherche, filtres cumulés, fiche, retour', async () => {
     const p = await ouvrir(taille); await p.aller('items'); const ids = () => p.locator('#resultats [data-item]').evaluateAll((l) => l.map((e) => e.dataset.item));
     assert.equal((await ids()).length, jeu.items.length);
+    // Sans filtre : les images seules. Dès qu'on filtre ou qu'on cherche : une ligne par item, avec sa courte description.
+    const decrits = async () => { const l = await p.locator('#resultats [data-item]').evaluateAll((e) => e.map((x) => [x.dataset.item, x.querySelector('.sous')?.textContent || '', x.scrollWidth <= x.clientWidth + 1])); for (const [id, t, tient] of l) { assert.ok(tient, `${id} déborde`); if (textes[id]?.resume) assert.equal(net(t), brut(textes[id].resume)); else assert.match(t, /^(Composant simple|Item sans)/, id); } return l.length; };
+    assert.equal(await p.locator('#resultats .sous').count(), 0);
     for (const [q, id] of [['renaissance', 'Rebirth'], ['rebirth', 'Rebirth'], ['egide', 'AegisOfAgawar'], ['Sky Splitter', 'SkySplitter']]) { await p.fill('#recherche', q); assert.ok((await ids()).includes(id), q); }
     await p.fill('#recherche', 'zzz'); assert.match(await p.locator('#resultats').textContent(), /Aucun item/); await p.fill('#recherche', '');
     await p.click('#filtres'); await p.locator('dialog').getByRole('button', { name: 'PV', exact: true }).click(); await p.locator('dialog').getByRole('button', { name: 'Armure physique', exact: true }).click(); await p.locator('dialog').getByRole('button', { name: 'Tank', exact: true }).click(); await p.locator('dialog').getByRole('button', { name: 'Épique', exact: true }).click(); await p.selectOption('#f-heros', 'Steel'); await p.click('#voir'); await p.waitForFunction(() => !document.querySelector('dialog'));
     const attendu = syn.Steel.items.map((s) => s.id).filter((id) => { const i = parId.get(id); return i.stats.HEALTH && i.stats.PHYSICAL_ARMOR && i.rarete === 'EPIC' && textes[id].pour.includes('TANK'); }).sort();
-    assert.ok(attendu.length); assert.deepEqual((await ids()).sort(), attendu); assert.equal(await p.locator('.actifs button').count(), 5);
-    for (let k = 0; k < 5; k++) await p.locator('.actifs button').first().click(); assert.equal((await ids()).length, jeu.items.length);
+    assert.ok(attendu.length); assert.deepEqual((await ids()).sort(), attendu); assert.equal(await p.locator('.actifs button').count(), 5); assert.equal(await decrits(), attendu.length); await p.sansDebord('liste filtrée');
+    for (let k = 0; k < 5; k++) await p.locator('.actifs button').first().click(); assert.equal((await ids()).length, jeu.items.length); assert.equal(await p.locator('#resultats .sous').count(), 0);
+    await p.fill('#recherche', 'e'); assert.ok(await decrits() > 200); await p.sansDebord('recherche'); // presque tous les items, donc tous les textes longs
     await p.fill('#recherche', 'brise-ciel'); await p.locator('[data-item=SkySplitter]').click(); await p.waitForTimeout(150);
     const f = await p.locator('.fiche').textContent(); for (const t of ['Brise-ciel', 'Sky Splitter', '3 100', 'À qui il sert', "Quand l'acheter", 'Effet complet', 'Grux', 'Texte original']) assert.ok(f.replace(/[\u00a0\u202f]/g, ' ').includes(t), t);
     await p.locator('.fiche .terme').first().click(); assert.ok(await p.locator('dialog .terme-def').isVisible()); await p.keyboard.press('Escape');

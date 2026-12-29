@@ -11,17 +11,18 @@ let F = { ...FILTRES_VIDES };
 export const large = matchMedia('(min-width: 62rem)');
 export const poserFiltres = (m) => { F = { ...FILTRES_VIDES, ...m }; };
 
-export const tuile = (i, { href = `#/items/${i.id}`, clic, actif, bloque, titre } = {}) => {
-  const c = [imgItem(i, 76), h('span.filet'), h('span', i.fr)];
+export const tuile = (i, { href = `#/items/${i.id}`, clic, actif, bloque, titre, decrite } = {}) => {
+  const c = [imgItem(i, 76), h('span.filet'), h('span.nom', i.fr), decrite && h('span.sous', riche(i.resume, { termes: false, liens: false }))];
   const a = { vars: { '--rarete': `var(--r-${i.rarete})` }, title: titre || null, 'data-item': i.id };
   return clic ? h('button.tuile', { ...a, type: 'button', 'aria-disabled': bloque ? 'true' : null, onclick: clic }, c) : h('a.tuile', { ...a, href, 'aria-current': actif ? 'true' : null }, c);
 };
 
-export function grilles(liste, options) {
+// « decrite » : une ligne par item, avec en une phrase ce qu'il fait.
+export function grilles(liste, options, decrite) {
   const o = [];
   for (const [g, nom] of Object.entries(GENRES)) {
     const l = liste.filter((i) => i.genre === g).sort((a, b) => a.fr.localeCompare(b.fr, 'fr'));
-    if (l.length) o.push(h('section.groupe', h('h2', `${nom} `, h('span', String(l.length))), h('div.grille', l.map((i) => tuile(i, options?.(i))))));
+    if (l.length) o.push(h('section.groupe', h('h2', `${nom} `, h('span', String(l.length))), h(`div.grille${decrite ? '.decrite' : ''}`, l.map((i) => tuile(i, { ...options?.(i), decrite })))));
   }
   return o;
 }
@@ -50,7 +51,7 @@ export function vueItems(vue, [id]) {
     compte.textContent = l.length === app.D.items.size ? `${l.length} items` : `${l.length} item${l.length > 1 ? 's' : ''} sur ${app.D.items.size}`;
     actifs.replaceChildren(...r.map(([t, oter]) => h('button', { type: 'button', 'aria-label': `Retirer le filtre ${t}`, onclick: () => { oter(); dessiner(); } }, t)));
     bouton.textContent = r.length ? `Filtres (${r.length})` : 'Filtres';
-    resultats.replaceChildren(...(l.length ? grilles(l, (i) => ({ actif: i.id === id })) : [h('p.attente', 'Aucun item ne correspond. ', h('button.bouton', { type: 'button', onclick: () => { F = { ...FILTRES_VIDES }; champ.value = ''; dessiner(); } }, 'Tout effacer'))]));
+    resultats.replaceChildren(...(l.length ? grilles(l, (i) => ({ actif: i.id === id }), r.length > 0 || !!F.q.trim()) : [h('p.attente', 'Aucun item ne correspond. ', h('button.bouton', { type: 'button', onclick: () => { F = { ...FILTRES_VIDES }; champ.value = ''; dessiner(); } }, 'Tout effacer'))]));
     // Un nom d'Éternel, de bénédiction ou d'augment tapé ici se trouve aussi.
     const m0 = sansAccent(F.q), trouves = m0.length > 2 ? [...app.D.atouts.values()].filter((a) => a.cherche.includes(m0)).slice(0, 12) : [];
     ailleurs.replaceChildren(...(trouves.length ? [h('section.groupe', h('h2', 'Éternels, bénédictions et augments'), trouves.map((a) => ligneAtout(a, { lien: true, origine: true })))] : []));
