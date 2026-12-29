@@ -1,13 +1,13 @@
 import { app, rangement } from '../etat.js';
 import { h, imgItem, imgHeros, imgAtout, riche, feuille, annoncer } from '../dom.js';
-import { totaux, suggerer, alertes, autresHeros, ordreConseille, incompatibles, versLien, depuisLien, compatibilite, EMPLACEMENTS, NIVEAU_MAX } from '../conseils.js';
+import { totaux, suggerer, alertes, autresHeros, ordreConseille, incompatibles, versLien, depuisLien, compatibilite, blasonFinal, EMPLACEMENTS, NIVEAU_MAX } from '../conseils.js';
 import { nombre, NOTES, enumerer, sansAccent } from '../termes.js';
 import { badges, choisirItem, corpsFiche } from './items.js';
 import { ligneAtout, ligneChoix, choisirAugment, choisirEternel, choisirBenediction } from './atouts.js';
 import { detailItem, listeCompetences, nomComp } from './detail.js';
 import { tuileHeros } from './heros.js';
+import { lireBuilds, lireEnCours, garderEnCours, ouvrirEnCours, estEnregistre, nomBuild } from './encours.js';
 
-const lireBuilds = () => rangement.lire('builds', []);
 let niveau = NIVEAU_MAX;
 const PROFIL_CLASSE = { SHARPSHOOTER: 'TIREUR', FIGHTER: 'COMBATTANT', MAGE: 'MAGE', ASSASSIN: 'ASSASSIN', EXECUTIONER: 'ASSASSIN', TANK: 'TANK', WARDEN: 'TANK', SUPPORT: 'SUPPORT', ENCHANTER: 'SUPPORT', CATCHER: 'SUPPORT' };
 
@@ -18,22 +18,25 @@ export function vueBuilds(vue) {
   const carte = (b) => { const x = D.heros.get(b.heros); return h('div.carte-build', { 'data-build': b.id },
     h('a', { href: versLien(b), tabindex: '-1', 'aria-hidden': 'true' }, imgHeros(x, 64)),
     h('div', h('a.nom', { href: versLien(b) }, b.nom || `Build ${x.nom}`), h('div.mini', b.items.filter((i) => D.items.has(i)).map((i) => imgItem(D.items.get(i), 36, D.items.get(i).fr))), avant(b) && h('p.discret.petit', avant(b))),
-    h('button.bouton.nu', { type: 'button', onclick: () => { rangement.ecrire('builds', lireBuilds().filter((k) => k.id !== b.id)); vueBuilds(vue); annoncer('Build supprimé.', { nom: 'Annuler', faire: () => { rangement.ecrire('builds', [...lireBuilds(), b]); vueBuilds(vue); } }); } }, 'Supprimer')); };
-  vue.replaceChildren(h('div', h('div.tete', h('h1', 'Builds'), h('button.bouton.or', { type: 'button', id: 'nouveau-build', onclick: () => choisirHeros((x) => { location.hash = `#/build/${x.id}`; }) }, 'Nouveau build')),
+    h('button.bouton.nu', { type: 'button', onclick: () => { const E = lireEnCours(), sien = E && (E.id === b.id || versLien(E) === versLien(b)); rangement.ecrire('builds', lireBuilds().filter((k) => k.id !== b.id)); if (sien) garderEnCours(null); vueBuilds(vue); annoncer('Build supprimé.', { nom: 'Annuler', faire: () => { rangement.ecrire('builds', [...lireBuilds(), b]); if (sien) garderEnCours(E); vueBuilds(vue); } }); } }, 'Supprimer')); };
+  // Commencé ou modifié, mais pas encore enregistré.
+  const E = lireEnCours(), brouillon = E && (E.items.length || E.blason || E.augment || E.eternel) && !estEnregistre(E) && h('section', { id: 'en-cours' }, h('h2', 'Pas encore enregistré'),
+    h('div.carte-build', h('a', { href: versLien(E), tabindex: '-1', 'aria-hidden': 'true' }, imgHeros(D.heros.get(E.heros), 64)), h('div', h('a.nom', { href: versLien(E) }, nomBuild(E)), h('div.mini', E.items.map((i) => imgItem(D.items.get(i), 36, D.items.get(i).fr)))), h('a.bouton', { href: versLien(E) }, 'Reprendre')));
+  vue.replaceChildren(h('div', h('div.tete', h('h1', 'Builds'), h('button.bouton.or', { type: 'button', id: 'nouveau-build', onclick: () => choisirHeros((x) => { location.hash = `#/build/${x.id}`; }) }, 'Nouveau build')), brouillon,
     l.length ? [...parHeros].map(([id, bs]) => h('section.section', h('h2', D.heros.get(id).nom), bs.map(carte)))
-      : h('p.attente', "Tu n'as pas encore de build. Choisis un héros : l'app te propose les items un par un et t'explique pourquoi.")));
+      : !brouillon && h('p.attente', "Tu n'as pas encore de build. Choisis un héros : l'app te propose les items un par un et t'explique pourquoi.")));
 }
 
-export function choisirHeros(faire) {
+export function choisirHeros(faire, titre = 'Choisir un héros') {
   let q = ''; const zone = h('div');
   const tracer = () => { const l = [...app.D.heros.values()].filter((x) => x.cherche.includes(sansAccent(q))); zone.replaceChildren(l.length ? h('div.heros-grille', l.map((x) => tuileHeros(x, { clic: () => { d.close(); faire(x); } }))) : h('p.attente', 'Aucun héros ne correspond.')); };
   const champ = h('input', { type: 'search', placeholder: 'Nom du héros', 'aria-label': 'Chercher un héros', autocomplete: 'off', oninput: () => { q = champ.value; tracer(); } });
-  tracer(); const d = feuille('Choisir un héros', [h('div.recherche', champ), zone]);
+  tracer(); const d = feuille(titre, [h('div.recherche', champ), zone]);
 }
 
 const classerBlasons = (D, x) => {
   const p = new Set(x.classes.map((c) => PROFIL_CLASSE[c]));
-  return [...D.items.values()].filter((i) => i.genre === 'blason' && !i.vers.some((v) => D.items.has(v)))
+  return [...D.items.values()].filter((i) => blasonFinal(D, i))
     .map((i) => ({ i, s: compatibilite(D, x, i).score + (p.has(i.pour[0]) ? 40 : i.pour.some((k) => p.has(k)) ? 22 : 0) })).sort((a, b) => b.s - a.s).map((k) => k.i);
 };
 
@@ -41,12 +44,15 @@ export function vueBuild(vue, p) {
   const D = app.D, lu = depuisLien(D, p);
   if (!lu) { vue.replaceChildren(h('p.attente', "Ce lien de build n'est pas valable. ", h('a', { href: '#/builds' }, 'Voir mes builds'))); return; }
   const B = lu, lien0 = versLien(B);
-  B.id = lireBuilds().find((b) => versLien(b) === lien0)?.id || null;
+  // Un build enregistré puis modifié ailleurs reste le même build : « Enregistrer » le met à jour au lieu d'en créer un second.
+  const E = lireEnCours(), suite = E?.id && versLien(E) === lien0 && lireBuilds().some((b) => b.id === E.id);
+  B.id = lireBuilds().find((b) => versLien(b) === lien0)?.id || (suite ? E.id : null);
+  ouvrirEnCours(B);
   const x = () => D.heros.get(B.heros), items = () => B.items.map((i) => D.items.get(i)), blason = () => (B.blason ? D.items.get(B.blason) : null);
   const zones = { slots: h('div.emplacements', { 'aria-label': 'Blason et items' }), alertes: h('div'), avant: h('div.avant', { 'aria-label': 'Augment et Éternel' }), atouts: h('section.section', { id: 'atouts-build' }), sugg: h('section.section'), stats: h('div'), ordre: h('section.section'), autres: h('section.section') };
   zones.gauche = h('div', zones.sugg, zones.atouts, zones.ordre);
   const nom = h('input', { type: 'text', id: 'nom-build', maxlength: '60', placeholder: `Build ${x().nom}`, 'aria-label': 'Nom du build', value: B.nom, oninput: () => { B.nom = nom.value.trim(); garderLien(); } });
-  const garderLien = () => history.replaceState(null, '', versLien(B));
+  const garderLien = () => { history.replaceState(null, '', versLien(B)); garderEnCours(B); };
 
   const enlever = (id) => { B.items = B.items.filter((k) => k !== id); tout(); };
   const mettre = (i, place) => { if (place !== undefined && B.items[place]) B.items[place] = i.id; else if (B.items.length < EMPLACEMENTS) B.items.push(i.id); tout(); };
@@ -94,14 +100,14 @@ export function vueBuild(vue, p) {
       ...(pleins ? [h('p.discret', 'Touche un item pour le remplacer.')] : [h('div', { id: 'suggestions' }, s.map((k) => { const comp = x().competences.find((z) => z.id === k.comp); return h('div.suggestion', { 'data-suggestion': k.item.id }, h('a', { href: `#/items/${k.item.id}`, tabindex: '-1', 'aria-hidden': 'true' }, imgItem(k.item, 54)),
         h('div', h('p.haut', h('b', k.item.fr), ' ', k.note ? h(`span.note.note-${k.note}`, NOTES[k.note]) : h('span.note.note-1', 'Compatible')), comp && nomComp(comp), h('p', riche(k.raison)), detailItem(k.item), k.avec.length > 0 && h('p.discret', `Va bien avec ${enumerer(k.avec.map((a) => a.fr))}, déjà dans ton build.`)),
         h('button.bouton', { type: 'button', 'aria-label': `Ajouter ${k.item.fr}`, onclick: () => mettre(k.item) }, 'Ajouter')); })),
-      h('div.rang.section', h('button.bouton.nu', { type: 'button', id: 'remplir', onclick: () => { while (B.items.length < EMPLACEMENTS) { const n = suggerer(D, x(), items(), 1)[0]; if (!n) break; B.items.push(n.item.id); } if (!B.blason) B.blason = classerBlasons(D, x())[0]?.id || null; const c = x().eternels[0]; if (!B.augment) B.augment = x().augments[0]?.id || null; if (!B.eternel && c) { B.eternel = c.eternel.id; B.benedictions = c.benedictions.map((k) => k.id); } B.items = ordreConseille(x(), items()).map((i) => i.id); tout(); scrollTo(0, 0); } }, 'Compléter automatiquement'))]));
+      h('div.rang.section', h('button.bouton.nu', { type: 'button', id: 'remplir', onclick: () => { while (B.items.length < EMPLACEMENTS) { const n = suggerer(D, x(), items(), 1)[0]; if (!n) break; B.items.push(n.item.id); } if (!B.blason) B.blason = classerBlasons(D, x())[0]?.id || null; const c = x().eternels[0]; if (!B.augment) B.augment = x().augments[0]?.id || null; if (!B.eternel && c) { B.eternel = c.eternel.id; B.benedictions = c.benedictions.map((k) => k.id); } B.items = ordreConseille(x(), items()).map((i) => i.id); tout(); scrollTo(0, 0); } }, 'Compléter automatiquement'), h('a.bouton.nu', { href: '#/items', id: 'parcourir' }, 'Choisir dans tous les items'))]));
 
     dessinerStats();
     let cumul = 0;
     const bouger = (k, d) => { const t = B.items; [t[k], t[k + d]] = [t[k + d], t[k]]; tout(); };
     zones.ordre.replaceChildren(...(L.length ? [h('h2', "Ordre d'achat"), h('ol.achats', { id: 'achats' }, L.map((i, k) => { cumul += i.total; return h('li', imgItem(i, 44), h('span', h('b', i.fr), h('br'), h('span.discret.petit', `${nombre(i.total)} or, ${nombre(cumul)} au total`)),
       h('span.fleches', h('button', { type: 'button', 'aria-label': `Acheter ${i.fr} plus tôt`, disabled: k === 0, onclick: () => bouger(k, -1) }, '↑'), h('button', { type: 'button', 'aria-label': `Acheter ${i.fr} plus tard`, disabled: k === L.length - 1, onclick: () => bouger(k, 1) }, '↓'))); })),
-    L.length > 2 && h('button.bouton.nu', { type: 'button', id: 'ordre-conseille', onclick: () => { B.items = ordreConseille(x(), items()).map((i) => i.id); tout(); annoncer('Ordre conseillé appliqué.'); } }, "Appliquer l'ordre conseillé")] : []));
+    L.length > 2 && h('button.bouton.nu', { type: 'button', id: 'ordre-conseille', onclick: () => { B.items = ordreConseille(x(), items()).map((i) => i.id); tout(); annoncer('Ordre conseillé appliqué.'); } }, "Appliquer l'ordre conseillé")].filter(Boolean) : []));
 
     const o = autresHeros(D, x(), L);
     zones.autres.replaceChildren(...(L.length >= 2 ? [h('h2', "À qui d'autre convient ce build ?"), o.length ? h('div', { id: 'autres' }, o.map((k) => { const ex = k.raison.exemple; return h('div.synergie', { 'data-autre': k.heros.id }, h('a', { href: `#/heros/${k.heros.id}`, tabindex: '-1', 'aria-hidden': 'true' }, (() => { const m = imgHeros(k.heros, 54); m.classList.add('portrait'); return m; })()),
@@ -126,7 +132,7 @@ export function vueBuild(vue, p) {
     zones.stats.replaceChildren(h('section.section', h('h2', 'Statistiques du build'), h('p.discret', "Héros et items additionnés, sans les effets spéciaux, l'augment ni l'Éternel."), h('div.niveau', curseur, sortie), dl));
   }
 
-  const sauver = () => { const l = lireBuilds(), k = l.findIndex((b) => b.id === B.id), b = { id: B.id || `b${Date.now().toString(36)}`, heros: B.heros, blason: B.blason, items: B.items, nom: B.nom, augment: B.augment, eternel: B.eternel, benedictions: B.benedictions }; if (k >= 0) l[k] = b; else l.push(b); B.id = b.id; annoncer(rangement.ecrire('builds', l) ? 'Build enregistré sur cet appareil.' : "Impossible d'enregistrer : le stockage de l'appareil est plein ou bloqué."); };
+  const sauver = () => { const l = lireBuilds(), k = l.findIndex((b) => b.id === B.id), b = { id: B.id || `b${Date.now().toString(36)}`, heros: B.heros, blason: B.blason, items: B.items, nom: B.nom, augment: B.augment, eternel: B.eternel, benedictions: B.benedictions }; if (k >= 0) l[k] = b; else l.push(b); B.id = b.id; garderEnCours(B); annoncer(rangement.ecrire('builds', l) ? 'Build enregistré sur cet appareil.' : "Impossible d'enregistrer : le stockage de l'appareil est plein ou bloqué."); };
   const partager = async () => {
     const url = location.origin + location.pathname + versLien(B), titre = B.nom || `Build ${x().nom}`;
     try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: titre, url }); else { await navigator.clipboard.writeText(url); annoncer('Lien copié.'); } }

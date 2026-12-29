@@ -1,11 +1,12 @@
 import { app, rangement } from '../etat.js';
-import { h, imgItem, imgHeros, riche, feuille, puces, remplir } from '../dom.js';
+import { h, imgItem, imgHeros, riche, feuille, puces, segments, remplir } from '../dom.js';
 import { filtrer, FILTRES_VIDES, PRIX } from '../fusion.js';
 import { sansAccent, STATS, ORDRE_STATS, PROFILS, RARETES, GENRES, UTILITES, RENFORCE, NOTES, nombre, valeurStat, statsTriees, enumerer, ligneStats } from '../termes.js';
 import { statsListe } from './quiz.js';
 import { boutonNom } from './admin.js';
 import { detailItem, effetComp, nomComp } from './detail.js';
 import { rayons, ligneAtout } from './atouts.js';
+import { lireEnCours, boutonBuild, noteBuild, barreBuild } from './encours.js';
 
 let F = { ...FILTRES_VIDES };
 export const large = matchMedia('(min-width: 62rem)');
@@ -17,12 +18,23 @@ export const tuile = (i, { href = `#/items/${i.id}`, clic, actif, bloque, titre,
   return clic ? h('button.tuile', { ...a, type: 'button', 'aria-disabled': bloque ? 'true' : null, onclick: clic }, c) : h('a.tuile', { ...a, href, 'aria-current': actif ? 'true' : null }, c);
 };
 
-// « decrite » : une ligne par item, avec en une phrase ce qu'il fait.
-export function grilles(liste, options, decrite) {
+// Tout l'item d'un coup d'œil, sans ouvrir sa fiche.
+const blocItem = (i, B, actif) => {
+  return h('article.bloc', { vars: { '--rarete': `var(--r-${i.rarete})` }, 'data-item': i.id },
+    h('div.bloc-tete', h('a', { href: `#/items/${i.id}`, 'aria-current': actif ? 'true' : null }, imgItem(i, 58), h('div', h('h3', i.fr), h('p', h('span.rarete', RARETES[i.rarete]), ', ', i.total ? h('span.prix', `${nombre(i.total)} or`) : 'gratuit'))), boutonBuild(i, B)),
+    noteBuild(i, B),
+    // La phrase automatique d'un composant simple ne ferait que répéter ses statistiques.
+    (i.redige || i.aTraduire || !Object.keys(i.stats).length) && h('p.bloc-resume', riche(i.resume, { termes: false })), detailItem(i),
+    i.quand && h('p.bloc-quand', h('b', "Quand l'acheter : "), riche(i.quand, { termes: false })));
+};
+
+// Trois formes : images seules, « decrite » (une ligne par item, avec en une phrase ce qu'il fait), « blocs » (tout l'item).
+export function grilles(liste, options, forme) {
+  const B = forme === 'blocs' && lireEnCours();
   const o = [];
   for (const [g, nom] of Object.entries(GENRES)) {
     const l = liste.filter((i) => i.genre === g).sort((a, b) => a.fr.localeCompare(b.fr, 'fr'));
-    if (l.length) o.push(h('section.groupe', h('h2', `${nom} `, h('span', String(l.length))), h(`div.grille${decrite ? '.decrite' : ''}`, l.map((i) => tuile(i, { ...options?.(i), decrite })))));
+    if (l.length) o.push(h('section.groupe', h('h2', `${nom} `, h('span', String(l.length))), h(forme === 'blocs' ? 'div.blocs' : `div.grille${forme ? `.${forme}` : ''}`, l.map((i) => (forme === 'blocs' ? blocItem(i, B, options?.(i).actif) : tuile(i, { ...options?.(i), decrite: !!forme }))))));
   }
   return o;
 }
@@ -43,16 +55,17 @@ const resumeFiltres = () => {
 export function vueItems(vue, [id]) {
   const item = app.D.items.get(id);
   if (id && !item) { vue.replaceChildren(h('p.attente', "Cet item n'existe pas, ou plus, dans cette version du jeu. ", h('a', { href: '#/items' }, 'Voir tous les items'))); return; }
-  if (item && !large.matches) { vue.replaceChildren(h('div.fiche.scene', { vars: { '--teinte': item.teinte } }, h('a.retour', { href: '#/items' }, 'Tous les items'), fiche(item))); return; }
+  if (item && !large.matches) { vue.replaceChildren(h('div.fiche.scene', { vars: { '--teinte': item.teinte } }, h('a.retour', { href: '#/items' }, 'Tous les items'), fiche(item)), barreBuild()); return; }
 
-  const resultats = h('div', { id: 'resultats' }), ailleurs = h('div', { id: 'ailleurs' }), actifs = h('div.actifs'), compte = h('p.discret', { id: 'compte', role: 'status' });
+  const resultats = h('div', { id: 'resultats' }), ailleurs = h('div', { id: 'ailleurs' }), actifs = h('div.actifs'), compte = h('p.discret', { id: 'compte', role: 'status' }), affichage = h('div', { id: 'affichage' });
   const panneau = large.matches ? h('aside.fiche.scene', { 'aria-label': "Fiche de l'item" }) : null;
   const dessiner = () => {
-    const l = filtrer(app.D, F), r = resumeFiltres();
+    const l = filtrer(app.D, F), r = resumeFiltres(), detaille = rangement.lire('affichage', 'detaille') === 'detaille';
+    affichage.replaceChildren(segments('Affichage', [['detaille', 'Détaillé'], ['court', 'Court']], detaille ? 'detaille' : 'court', (v) => { rangement.ecrire('affichage', v); dessiner(); }));
     compte.textContent = l.length === app.D.items.size ? `${l.length} items` : `${l.length} item${l.length > 1 ? 's' : ''} sur ${app.D.items.size}`;
     actifs.replaceChildren(...r.map(([t, oter]) => h('button', { type: 'button', 'aria-label': `Retirer le filtre ${t}`, onclick: () => { oter(); dessiner(); } }, t)));
     bouton.textContent = r.length ? `Filtres (${r.length})` : 'Filtres';
-    resultats.replaceChildren(...(l.length ? grilles(l, (i) => ({ actif: i.id === id }), r.length > 0 || !!F.q.trim()) : [h('p.attente', 'Aucun item ne correspond. ', h('button.bouton', { type: 'button', onclick: () => { F = { ...FILTRES_VIDES }; champ.value = ''; dessiner(); } }, 'Tout effacer'))]));
+    resultats.replaceChildren(...(l.length ? grilles(l, (i) => ({ actif: i.id === id }), detaille ? 'blocs' : r.length > 0 || F.q.trim() ? 'decrite' : '') : [h('p.attente', 'Aucun item ne correspond. ', h('button.bouton', { type: 'button', onclick: () => { F = { ...FILTRES_VIDES }; champ.value = ''; dessiner(); } }, 'Tout effacer'))]));
     // Un nom d'Éternel, de bénédiction ou d'augment tapé ici se trouve aussi.
     const m0 = sansAccent(F.q), trouves = m0.length > 2 ? [...app.D.atouts.values()].filter((a) => a.cherche.includes(m0)).slice(0, 12) : [];
     ailleurs.replaceChildren(...(trouves.length ? [h('section.groupe', h('h2', 'Éternels, bénédictions et augments'), trouves.map((a) => ligneAtout(a, { lien: true, origine: true })))] : []));
@@ -60,7 +73,7 @@ export function vueItems(vue, [id]) {
   };
   const champ = h('input', { type: 'search', id: 'recherche', placeholder: 'Nom français ou anglais', 'aria-label': 'Chercher un item', autocomplete: 'off', value: F.q, oninput: () => { F.q = champ.value; dessiner(); } });
   const bouton = h('button.bouton', { type: 'button', id: 'filtres', onclick: () => ouvrirFiltres(dessiner) }, 'Filtres');
-  const liste = h('div', h('h1', 'Items'), rayons('items'), h('div.recherche', champ, bouton), actifs, compte, resultats, ailleurs);
+  const liste = h('div', h('h1', 'Items'), rayons('items'), h('div.recherche', champ, bouton), actifs, h('div.compte', compte, affichage), resultats, ailleurs, barreBuild());
   vue.replaceChildren(panneau ? h('div.volets', liste, panneau) : liste);
   dessiner();
 }
@@ -89,7 +102,7 @@ export function badges(i) {
   return h('p', h('span.rarete', { vars: { '--rarete': `var(--r-${i.rarete})` } }, RARETES[i.rarete]), ', ', GENRES[i.genre].toLowerCase().replace('items finis', 'item fini').replace('composants', 'composant').replace('blasons', 'blason').replace('consommables et balises', 'consommable'), i.total ? [', ', h('span.prix', `${nombre(i.total)} or`)] : ', gratuit');
 }
 
-export const fiche = (i) => [h('div.fiche-tete', imgItem(i, 122, '', false), h('div', h('h1', i.fr), h('p.nom-en', i.en), badges(i))), corpsFiche(i, { nom: boutonNom(i) })];
+export const fiche = (i) => [h('div.fiche-tete', imgItem(i, 122, '', false), h('div', h('h1', i.fr), h('p.nom-en', i.en), badges(i))), h('div.ajout-fiche', boutonBuild(i, undefined, true), noteBuild(i, lireEnCours())), corpsFiche(i, { nom: boutonNom(i) })];
 
 // Tout ce qui suit le nom. Le quiz l'affiche aussi, en commençant par ce qu'il vient de demander (« qui » ou « quand »).
 export function corpsFiche(i, { nom, premier } = {}) {

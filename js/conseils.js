@@ -187,8 +187,20 @@ export function autresHeros(D, h, items, n = 5) {
   return l.sort((a, b) => b.score - a.score).slice(0, n);
 }
 
-// ---------- Partage ----------
 export const EMPLACEMENTS = 6;
+// Ce que l'item peut faire dans ce build : y entrer (« libre »), y être déjà (« dedans »), ou seulement prendre la place d'un autre. Rien si ce n'est ni un item fini ni un blason final.
+export const blasonFinal = (D, i) => i.genre === 'blason' && !i.vers.some((v) => D.items.has(v));
+export function placeDansBuild(D, b, i) {
+  const blason = blasonFinal(D, i);
+  if (i.genre !== 'fini' && !blason) return null;
+  if (!b) return { etat: 'libre' };
+  if (blason) return { etat: b.blason === i.id ? 'dedans' : 'libre' };
+  if (b.items.includes(i.id)) return { etat: 'dedans' };
+  const l = b.items.map((id) => D.items.get(id)), gene = l.filter((a) => incompatibles(a, i));
+  return gene.length || l.length >= EMPLACEMENTS ? { etat: 'remplacer', contre: gene.length ? gene : l, gene } : { etat: 'libre' };
+}
+
+// ---------- Partage ----------
 // Augment, Éternel et bénédictions sont écrits par la fin de leur identifiant : « AmbushRange,Thraex,TheKing,GoldenMane ».
 const court = (id) => (!id ? '-' : id.startsWith('Perk_') ? id.split('_').slice(2).join('_') : id.split('_').at(-1));
 export function versLien(b) {

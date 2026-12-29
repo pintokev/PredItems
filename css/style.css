@@ -95,6 +95,7 @@ body:has(.scene) { overflow-x: clip; }
 .ligne-item { display: grid; grid-template-columns: 3.2rem 1fr auto; align-items: center; gap: .8rem; padding: .45rem 0; color: inherit; text-decoration: none; width: 100%; text-align: left; }
 .ligne-item + .ligne-item, li + li > .ligne-item { border-top: 1px solid #263e4a; }
 .ligne-item img { width: 3.2rem; height: 3.2rem; } .ligne-item .nom { font-weight: 650; line-height: 1.2; } .ligne-item .sous { color: var(--brume); font-size: .95rem; line-height: 1.3; }
+.ligne-item span > :is(.nom, .sous) { display: block; }
 .ligne-item:is(a,button):hover .nom { color: var(--or); }
 
 /* Encyclopédie */
@@ -109,6 +110,22 @@ body:has(.scene) { overflow-x: clip; }
 .tuile:hover img { transform: scale(1.09); }
 .tuile .filet { display: block; width: 1.7rem; height: 3px; border-radius: 3px; margin: 0 auto .35rem; background: var(--rarete); }
 .tuile[aria-disabled=true] { opacity: .38; } .tuile[aria-current] { color: var(--or); font-weight: 650; }
+/* Blocs : tout l'item, sans ouvrir sa fiche. */
+.compte { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .3rem; } .compte .segments button { min-height: 2.3rem; padding: .2rem .9rem; }
+.blocs { display: grid; gap: .7rem; } .groupe:has(.blocs) > h2 { margin-bottom: .6rem; }
+.bloc { padding: .6rem .8rem .7rem; border-radius: 4px 12px 12px 4px; background: #1a2b36; border-left: 3px solid var(--rarete); }
+.bloc-tete { display: flex; align-items: center; gap: .7rem; } .bloc-tete > a { flex: 1; min-width: 0; display: flex; align-items: center; gap: .75rem; color: inherit; text-decoration: none; } .bloc-tete img { width: 3.4rem; height: 3.4rem; flex: none; } .bloc-tete a > div { min-width: 0; }
+.bloc h3 { line-height: 1.12; } .bloc a:hover h3, .bloc a[aria-current] h3 { color: var(--or); } .bloc-tete p { font-size: .95rem; line-height: 1.3; color: var(--brume); }
+.bloc > .note { margin-top: .25rem; line-height: 1.3; } .bloc-resume { margin-top: .35rem; font-size: 1rem; line-height: 1.32; font-weight: 560; } .bloc .detail { margin-top: .25rem; } .bloc .chiffres { margin: 0 0 .25rem; font-size: .97rem; line-height: 1.32; font-weight: 600; } .bloc .effet { font-size: .97rem; line-height: 1.34; gap: .25rem; } .bloc .effet li { padding-left: .65rem; } .bloc-quand { margin-top: .35rem; font-size: .95rem; line-height: 1.32; color: var(--brume); } .bloc-quand b { font-weight: 600; color: #cfd9d9; }
+.ajout { flex: none; min-height: 2.6rem; padding: .3rem .85rem; } .ajout[aria-pressed=true] { background: none; box-shadow: inset 0 0 0 1.5px var(--or); color: var(--or); }
+.ajout-fiche { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem; } .ajout-fiche:not(:has(button)) { display: none; }
+
+/* Build en cours, toujours sous les yeux dans les pages d'items */
+.barre-build { position: sticky; bottom: calc(var(--nav) + var(--bas)); z-index: 9; display: flex; align-items: center; gap: .6rem; margin: 1.4rem -1.1rem -2.5rem; padding: .5rem 1.1rem; background: #111c24; border-top: 1px solid var(--trait); } .barre-build[hidden] { display: none; }
+.barre-build button img { width: 2.7rem; height: 2.7rem; border-radius: 9px; } .barre-build a { flex: 1; min-width: 0; display: flex; align-items: center; gap: .25rem; color: inherit; text-decoration: none; } .barre-build b { margin-left: auto; padding-left: .5rem; color: var(--or); font-weight: 700; }
+.case { flex: 0 1 2.4rem; aspect-ratio: 1; border-radius: 7px; background: var(--nuit); box-shadow: inset 0 0 0 1.5px var(--trait); display: grid; place-items: center; overflow: hidden; } .case.blason { border-radius: 50%; } .case img { width: 96%; height: auto; }
+body:has(.barre-build:not([hidden])) .annonces { bottom: calc(var(--nav) + var(--bas) + 4.6rem); }
+
 /* Liste filtrée : une ligne par item, avec ce qu'il fait. */
 .grille.decrite { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .2rem 1.6rem; }
 .decrite .tuile { display: grid; grid-template-columns: 3.8rem 3px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: .75rem; padding: .55rem 0; text-align: left; font-size: 1rem; }
@@ -218,6 +235,7 @@ details { margin-top: 1rem; } summary { cursor: pointer; color: var(--brume); pa
   .volets { display: grid; grid-template-columns: minmax(0, 1fr) 27rem; gap: 2.6rem; align-items: start; } .volets > .fiche { position: sticky; top: 1.2rem; max-height: calc(100dvh - 2.4rem); overflow: hidden auto; padding: .5rem .8rem 2rem 1.6rem; border-left: 1px solid var(--trait); }
   .volets .scene::before { inset: -7rem -10rem auto; }
   .acces { display: none; }
+  .barre-build { margin: 1.4rem 0 -4rem; border: 1px solid var(--trait); border-bottom: 0; border-radius: 12px 12px 0 0; }
   .deux { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
   .emplacements { position: static; max-width: 36rem; } .colle { bottom: 0; margin: .6rem 0 -1.5rem; padding: .9rem 0 1.5rem; }
   .build { grid-template-rows: auto 1fr; row-gap: 0; } .build > :nth-child(2) { grid-area: 1 / 2 / 3 / 3; }

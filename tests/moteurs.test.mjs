@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { chemin, lire } from '../scripts/commun.mjs';
 import { fusionner, filtrer, FILTRES_VIDES } from '../js/fusion.js';
 import { creerSeance, progresVide, typesPossibles, TYPES, SUJETS, ECART_RATE, DELAIS } from '../js/quiz-moteur.js';
-import { totaux, suggerer, alertes, autresHeros, ordreConseille, versLien, depuisLien, incompatibles } from '../js/conseils.js';
+import { totaux, suggerer, alertes, autresHeros, ordreConseille, versLien, depuisLien, incompatibles, placeDansBuild } from '../js/conseils.js';
 
 const src = Object.fromEntries(['jeu', 'textes', 'synergies', 'lexique', 'nouveautes', 'atouts'].map((f) => [f, lire(chemin(`data/${f}.json`))]));
 const D = fusionner({ ...src, corrections: { noms: {}, synergies: {} } });
@@ -96,6 +96,18 @@ test('filtre « ce que l’effet renforce » : juste, et jamais trompé par un e
   for (const id of ['Mesmer', 'Spellbreaker', 'Silentium']) assert.ok(!CP.includes(id), id);
   assert.deepEqual(ids('BA', 'CP'), BA.filter((x) => CP.includes(x))); assert.ok(ids('BA', 'CP').includes('Infernum'));
   assert.deepEqual(filtrer(D, { ...FILTRES_VIDES, renforce: ['UL'], stats: ['MAGICAL_POWER'] }).map((i) => i.id).sort(), ids('UL').filter((x) => src.jeu.items.find((i) => i.id === x).stats.MAGICAL_POWER));
+});
+test('ajouter un item à un build : libre, déjà dedans, ou à la place d’un autre', () => {
+  const b = (l, blason = null) => ({ heros: 'Khaimera', blason, items: l, nom: '', augment: null, eternel: null, benedictions: [null, null] }), six = ['Ashbringer', 'Draconum', 'SkySplitter', 'Viper', 'Rebirth', 'Citadel'];
+  const place = (l, id, c) => { const p = placeDansBuild(D, b(l, c), I(id)); return p && [p.etat, ...(p.contre || []).map((x) => x.id)]; };
+  assert.deepEqual(place([], 'Draconum'), ['libre']); assert.deepEqual(place(['Draconum'], 'Draconum'), ['dedans']);
+  assert.deepEqual(place(six, 'Mutilator'), ['remplacer', ...six]); assert.deepEqual(place(six, 'Viper'), ['dedans']);
+  assert.deepEqual(place(['Draconum', 'ThePerforator'], 'Demolisher'), ['remplacer', 'ThePerforator']); // même s'il reste de la place
+  assert.deepEqual(place(six, 'Judgement'), ['libre']); assert.deepEqual(place(six, 'Judgement', 'Judgement'), ['dedans']);
+  // Tout item fini et tout blason final peut entrer dans un build ; rien d'autre.
+  for (const i of items) { const final = i.genre === 'fini' || (i.type === 'CREST' && !src.jeu.items.find((x) => x.id === i.id).vers.length); assert.equal(!!placeDansBuild(D, null, i), final, i.id); }
+  // Tout ce qui est « libre » donne un build sans objets incompatibles.
+  for (const i of items.filter((x) => x.genre === 'fini')) for (const a of items.filter((x) => x.genre === 'fini' && x !== i)) assert.equal(place([a.id], i.id)[0], incompatibles(a, i) ? 'remplacer' : 'libre');
 });
 test("admin : nom, synergie modifiée, retirée, ajoutée ; la correction survit et n'est jamais « à revoir »", () => {
   const c = { noms: { Rebirth: 'Seconde chance' }, synergies: { Grux: { Rapture: { note: 1, comp: 'DoublePain', pourquoi: 'Mon explication à moi.', avec: [] }, Citadel: null, Rebirth: { note: 3, comp: 'Stampede', pourquoi: 'Ajout personnel.', avec: [] } } } };

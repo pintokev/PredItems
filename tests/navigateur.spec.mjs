@@ -32,7 +32,9 @@ async function ouvrir(taille, options = {}) {
   });
   p.aller = async (route) => { if (p.url().startsWith(URL_SITE)) await p.evaluate((r) => { location.hash = r; }, `#/${route}`); else await p.goto(`${URL_SITE}#/${route}`); await p.waitForSelector('html[data-pret]'); await p.waitForTimeout(60); };
   p.finir = async () => { for (const u of annulees) { const r = await c.request.get(u); if (!r.ok() || (await r.body()).length < 200) p.erreurs.push(`fichier absent : ${u} ${r.status()}`); } assert.deepEqual(p.erreurs, [], 'erreurs de console'); await c.close(); };
-  p.sansDebord = async (ou) => { const [a, b] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]); assert.ok(a <= b, `${ou} déborde : ${a} > ${b}`); };
+  p.sansDebord = async (ou) => { const [a, b] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]); assert.ok(a <= b, `${ou} déborde : ${a} > ${b}`); await p.sansCode(ou); };
+  // Aucun mot technique ne doit s'afficher à la place d'un texte.
+  p.sansCode = async (ou) => { const m = (await p.evaluate(() => document.body.innerText)).match(/.{0,30}(?:\b(?:false|true|undefined|null|NaN)\b|\[object).{0,30}/); assert.equal(m?.[0], undefined, `${ou} affiche un mot technique`); };
   return p;
 }
 const reponseJuste = async (p) => {
@@ -128,6 +130,14 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
   test('encyclopédie : recherche, filtres cumulés, fiche, retour', async () => {
     const p = await ouvrir(taille); await p.aller('items'); const ids = () => p.locator('#resultats [data-item]').evaluateAll((l) => l.map((e) => e.dataset.item));
     assert.equal((await ids()).length, jeu.items.length);
+    // Au départ, tout est écrit dans la liste : nom, rareté, prix, statistiques, description, effet complet et quand l'acheter.
+    const RARETES = { COMMON: 'Commun', UNCOMMON: 'Peu commun', RARE: 'Rare', EPIC: 'Épique', LEGENDARY: 'Légendaire' }, blocs = new Map((await p.locator('#resultats .bloc').evaluateAll((l) => l.map((e) => [e.dataset.item, e.textContent, e.scrollWidth <= e.clientWidth + 1])).then((l) => l.map(([id, t, tient]) => { assert.ok(tient, `${id} déborde`); return [id, net(t)]; }))));
+    assert.equal(blocs.size, jeu.items.length); await p.sansDebord('blocs');
+    for (const i of jeu.items) { const t = blocs.get(i.id), T = textes[i.id] || {}, voulus = [fr(i.id), RARETES[i.rarete], i.total ? `${net(i.total.toLocaleString('fr-FR'))} or` : 'gratuit', ...Object.values(i.stats).filter(Boolean).map((v) => `+${net(v.toLocaleString('fr-FR', { maximumFractionDigits: 2 }))}`), ...effetItem(i.id), ...(T.resume ? [brut(T.resume)] : []), ...(T.quand ? [brut(T.quand)] : [])]; for (const v of voulus) assert.ok(t.includes(v), `${i.id} : « ${v} » absent du bloc`); }
+    // Revenir d'une fiche ramène au même endroit.
+    if (taille === 'telephone') { const a = p.locator('[data-item=Rebirth] a'), y = () => a.evaluate((e) => Math.round(e.getBoundingClientRect().top)); await a.scrollIntoViewIfNeeded(); await p.waitForTimeout(80); const avant = await y(); await a.click(); await p.waitForSelector('.fiche h1'); await p.goBack(); await p.waitForSelector('.bloc'); await p.waitForTimeout(120); assert.ok(Math.abs(await y() - avant) <= 2, `${avant} puis ${await y()}`); }
+    // L'affichage court se choisit, et reste choisi.
+    await p.locator('#affichage').getByRole('radio', { name: 'Court' }).click(); assert.equal(await p.locator('#resultats .bloc').count(), 0); await p.reload(); await p.waitForSelector('html[data-pret]'); assert.equal(await p.locator('#affichage [aria-checked=true]').textContent(), 'Court'); assert.equal((await ids()).length, jeu.items.length);
     // Sans filtre : les images seules. Dès qu'on filtre ou qu'on cherche : une ligne par item, avec sa courte description.
     const decrits = async () => { const l = await p.locator('#resultats [data-item]').evaluateAll((e) => e.map((x) => [x.dataset.item, x.querySelector('.sous')?.textContent || '', x.scrollWidth <= x.clientWidth + 1])); for (const [id, t, tient] of l) { assert.ok(tient, `${id} déborde`); if (textes[id]?.resume) assert.equal(net(t), brut(textes[id].resume)); else assert.match(t, /^(Composant simple|Item sans)/, id); } return l.length; };
     assert.equal(await p.locator('#resultats .sous').count(), 0);
@@ -148,10 +158,9 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     await p.sansDebord('fiche'); await p.finir();
   });
 
-  // En trois parties qui peuvent tourner en même temps ; ensemble, elles voient tous les items et tous les héros.
-  const milieu = Math.ceil(jeu.items.length / 2);
-  for (const [partie, lot] of [['première moitié', jeu.items.slice(0, milieu)], ['seconde moitié', jeu.items.slice(milieu)]]) test(`toutes les fiches d’items, ${partie}`, async () => {
-    const p = await ouvrir(taille); assert.ok(lot.length > 100);
+  // En parties qui peuvent tourner en même temps ; ensemble, elles voient tous les items et tous les héros.
+  for (const n of [1, 2, 3, 4]) test(`toutes les fiches d’items, partie ${n} sur 4`, async () => {
+    const lot = jeu.items.filter((_, k) => k % 4 === n - 1), p = await ouvrir(taille); assert.ok(lot.length >= Math.floor(jeu.items.length / 4) && lot.length > 50);
     for (const i of lot) { await p.aller(`items/${i.id}`); assert.equal((await p.locator('.fiche h1').textContent()).replace(/\u00a0/g, ' '), fr(i.id)); assert.equal(await p.locator('.fiche .nom-en').first().textContent().then((t) => t.replace(/\u00a0/g, ' ')), i.en);
       // Chaque héros qui en profite est cité avec l'effet complet de la compétence concernée.
       const vus = (await p.locator('#heros-item .synergie').allTextContents()).map(net), voulus = Object.entries(syn).flatMap(([h, s]) => s.items.filter((x) => x.id === i.id).map((x) => [h, x.comp]));
@@ -216,6 +225,39 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     const q = await ouvrir(taille); await q.goto(lien); await q.waitForSelector('#achats'); assert.equal(await q.locator('#achats li').count(), 6); assert.equal(await q.locator('#nom-build').inputValue(), 'Mon Grux été'); await q.sansDebord('build'); await q.finir();
     await p.aller('builds'); await p.getByRole('button', { name: 'Supprimer' }).click(); assert.equal(await p.locator('[data-build]').count(), 0); await p.getByRole('button', { name: 'Annuler' }).click(); assert.equal(await p.locator('[data-build]').count(), 1);
     await p.finir();
+  });
+
+  test('build en cours : ajouter, remplacer et retirer des items depuis la page des items', async () => {
+    const p = await ouvrir(taille), fermee = () => p.waitForFunction(() => !document.querySelector('dialog')), bouton = (id) => p.locator(`#resultats [data-ajout=${id}]`), etat = async (id) => (await bouton(id).textContent());
+    const barre = () => p.evaluate(() => [...document.querySelectorAll('#voir-build .case img')].map((m) => m.src.match(/items\/(.+)\.webp/)[1])), images = (...l) => l.map((id) => parId.get(id).icone), annuler = () => p.locator('.annonce').getByRole('button', { name: 'Annuler' }).click();
+    await p.aller('items'); assert.ok(await p.locator('#barre-build').isHidden());
+    // Le bouton est sur tous les items finis et les blasons finaux, et seulement là.
+    const possibles = jeu.items.filter((i) => (i.type === 'CREST' ? !i.vers.length : i.rarete === 'EPIC' && !['ACTIVE', 'TRINKET'].includes(i.type))).map((i) => i.id).sort(); assert.deepEqual((await p.locator('#resultats [data-ajout]').evaluateAll((l) => l.map((e) => e.dataset.ajout))).sort(), possibles);
+    // Premier ajout : on choisit le héros, et la barre apparaît.
+    await bouton('Draconum').click(); await p.locator('dialog [data-heros=Khaimera]').click(); await fermee(); assert.ok(await p.locator('#barre-build').isVisible()); assert.deepEqual(await barre(), images('Draconum')); assert.equal(await etat('Draconum'), '✓ Ajouté');
+    const conseils = Object.fromEntries(syn.Khaimera.items.map((s) => [s.id, `${{ 3: 'Excellent', 2: 'Bon', 1: 'Selon la partie' }[s.note]} sur Khaimera`])); assert.deepEqual(Object.fromEntries(await p.locator('#resultats [data-note-build]:not([hidden])').evaluateAll((l) => l.map((e) => [e.dataset.noteBuild, e.textContent]))), conseils);
+    // Incompatible : seulement à la place de l'autre, et ça s'annule.
+    await bouton('ThePerforator').click(); assert.equal(await etat('Demolisher'), 'Remplacer'); await bouton('Demolisher').click(); assert.match(await p.locator('dialog').textContent(), /ne peut pas aller avec/); await p.getByRole('button', { name: 'Garder mon build' }).click(); await fermee(); assert.deepEqual(await barre(), images('Draconum', 'ThePerforator'));
+    await bouton('Demolisher').click(); await p.click('#confirmer-remplacement'); await fermee(); assert.deepEqual(await barre(), images('Draconum', 'Demolisher')); await annuler(); assert.deepEqual(await barre(), images('Draconum', 'ThePerforator'));
+    // Retirer d'un second appui, puis annuler.
+    await bouton('ThePerforator').click(); assert.deepEqual(await barre(), images('Draconum')); assert.equal(await etat('ThePerforator'), 'Ajouter'); await annuler(); assert.equal(await etat('ThePerforator'), '✓ Ajouté'); await bouton('ThePerforator').click();
+    // Build complet : on choisit lequel remplacer. Le blason a sa propre place.
+    for (const id of ['Ashbringer', 'SkySplitter', 'Viper', 'Rebirth', 'Citadel']) await bouton(id).click(); assert.equal(await etat('Mutilator'), 'Remplacer'); await bouton('Mutilator').click(); assert.deepEqual(await p.locator('dialog [data-remplacer]').evaluateAll((l) => l.map((e) => e.dataset.remplacer)), ['Draconum', 'Ashbringer', 'SkySplitter', 'Viper', 'Rebirth', 'Citadel']); await p.sansDebord('remplacer'); await p.locator('dialog [data-remplacer=Viper]').click(); await fermee();
+    await bouton('Judgement').click(); const final = ['Draconum', 'Ashbringer', 'SkySplitter', 'Mutilator', 'Rebirth', 'Citadel']; assert.deepEqual(await barre(), images('Judgement', ...final)); await p.sansDebord('barre du build');
+    // La barre survit à une fermeture de l'app, se voit sans défiler, et la fiche d'un item a aussi son bouton.
+    await p.reload(); await p.waitForSelector('#voir-build'); assert.deepEqual(await barre(), images('Judgement', ...final)); const boite = await p.locator('#barre-build').boundingBox(); assert.ok(boite.y > 0 && boite.y + boite.height <= TAILLES[taille].viewport.height + 1, `barre à ${boite.y}`);
+    await p.aller('items/Citadel'); assert.equal(await p.locator('.fiche [data-ajout=Citadel]').textContent(), '✓ Ajouté au build'); await p.aller('items/ChampionCrest'); assert.equal(await p.locator('.fiche [data-ajout]').count(), 0);
+    for (const l of ['-', 'Citadel', 'Citadel,Viper', 'Citadel,Viper,Rebirth']) for (const c of ['-', 'Judgement']) { const q = await ouvrir(taille); await q.aller(`build/Khaimera/${c}/${l}`); await q.sansDebord(`build ${c} ${l}`); await q.finir(); }
+    // Il attend dans « Builds », s'ouvre, s'enregistre ; modifié ensuite depuis les items, il reste le même build.
+    await p.aller('builds'); assert.equal(await p.locator('#en-cours').count(), 1); await p.getByRole('link', { name: 'Reprendre' }).click(); await p.waitForSelector('#achats'); assert.deepEqual(await p.locator('#achats b').allTextContents().then((l) => l.map(net)), final.map(fr)); await p.click('#enregistrer');
+    await p.aller('items'); await bouton('Citadel').click(); await p.aller('builds'); assert.equal(await p.locator('#en-cours .mini img').count(), 5); assert.equal(await p.locator('[data-build] .mini img').count(), 6);
+    await p.getByRole('link', { name: 'Reprendre' }).click(); await p.waitForSelector('#parcourir'); await p.click('#enregistrer'); await p.aller('builds'); assert.equal(await p.locator('#en-cours').count(), 0); assert.equal(await p.locator('[data-build]').count(), 1); assert.equal(await p.locator('[data-build] .mini img').count(), 5);
+    // Cacher la barre, puis reprendre un build enregistré au moment d'ajouter.
+    await p.aller('items'); await p.click('#changer-build'); await p.click('#ranger-build'); await fermee(); assert.ok(await p.locator('#barre-build').isHidden()); await bouton('Viper').click(); await p.locator('dialog [data-choix-build]').click(); await fermee(); assert.deepEqual(await barre(), images('Judgement', ...final.slice(0, 5), 'Viper'));
+    // Commencer un autre build ne fait pas perdre des changements non enregistrés.
+    await p.click('#changer-build'); await p.click('#commencer-build'); await p.locator('dialog [data-heros=Grux]').click(); await fermee(); assert.deepEqual(await barre(), []); await p.locator('.annonce').getByRole('button', { name: 'Le reprendre' }).click(); await p.waitForSelector('#achats'); assert.equal(await p.locator('#achats li').count(), 6);
+    // Supprimer le build le retire aussi de la barre.
+    await p.aller('builds'); await p.getByRole('button', { name: 'Supprimer' }).click(); assert.equal(await p.locator('#en-cours, [data-build]').count(), 0); await p.aller('items'); assert.ok(await p.locator('#barre-build').isHidden()); await p.finir();
   });
 
   test('Éternels et augments : pages complètes, recherche, liens', async () => {

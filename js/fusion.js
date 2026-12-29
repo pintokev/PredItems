@@ -9,7 +9,7 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
     const t = textes[b.id] || {};
     items.set(b.id, {
       ...b, genre: genre(b), fr: nomsAdmin[b.id] || t.fr || b.en, nomOfficiel: !!t.duJeu, nomCorrige: !!nomsAdmin[b.id], traduit: !!(nomsAdmin[b.id] || t.fr),
-      resume: t.resume, effet: t.effet || [], pour: t.pour || [], tags: t.tags || [], renforce: t.renforce || [], qui: t.qui, quand: t.quand,
+      resume: t.resume, redige: !!t.resume, effet: t.effet || [], pour: t.pour || [], tags: t.tags || [], renforce: t.renforce || [], qui: t.qui, quand: t.quand,
       aRevoir: !!(t.resume && t.emp && t.emp !== b.empEffet), aTraduire: !t.resume && b.effets.some((e) => e.texte), heros: [],
     });
   }
