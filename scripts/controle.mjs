@@ -16,7 +16,7 @@ const liens = (t, qui) => { for (const m of String(t).matchAll(/\[\[(.*?)\]\]/g)
 
 // ---------- Items ----------
 // « Ce que l'effet renforce » doit s'appuyer sur le texte du jeu, et être décidé dès que ce texte parle d'attaques ou de compétences.
-const PREUVES = { BA: /basic attack|on-hit|critical|attack/i, CP: /abilit|cooldown/i, AL: /alternat/i, UL: /ultimate/i }, EN_PARLE = /abilit|basic attack|on-hit|ultimate|critical|attack speed|cooldown/i;
+const PREUVES = { BA: /basic attack|on-hit|critical|attack/i, AC: /on ability cast.*basic attack/is, CP: /abilit|cooldown/i, AL: /alternat/i, UL: /ultimate/i }, EN_PARLE = /abilit|basic attack|on-hit|ultimate|critical|attack speed|cooldown/i;
 for (const i of D.items.values()) {
   image('items', i.icone, i.en);
   if (vide(i.en)) erreur(`${i.id} : nom anglais absent`);

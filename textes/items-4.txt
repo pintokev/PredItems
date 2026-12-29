@@ -327,7 +327,7 @@ Tes dégâts physiques réduisent de 35 % les soins de la cible pendant 3 s.
 #SoulChalice||T,A|EV
 Un composant de mana qui grandit à chaque unité tuée.
 Tuer donne du mana max : 4 par unité, 15 par chef de camp, jusqu'à 400. Au maximum, tu gagnes de la puissance physique égale à 2,5 % de ton mana.
-#SpellSlasher||C,M|IM|BA
+#SpellSlasher||C,M|IM|AC
 Après une compétence, ton attaque de base fait plus mal.
 Lancer une compétence renforce ta prochaine attaque de base dans les 4 s : +45 dégâts (recharge 1,5 s).
 #SpikedBirch||M|AS

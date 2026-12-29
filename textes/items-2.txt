@@ -73,7 +73,7 @@ Toucher avec deux sorts différents déclenche un gros bonus.
 Une compétence marque le héros touché pendant 3 s. Le toucher avec une autre compétence inflige 6 % de ses PV max en plus (recharge 8 s).
 Aux mages qui enchaînent facilement deux compétences différentes.
 Quand tu veux éliminer une cible précise avec un enchaînement.
-#Oathkeeper||M,S|IM,BU|BA
+#Oathkeeper||M,S|IM,BU|AC
 Après chaque sort, ton attaque de base frappe beaucoup plus fort.
 Lancer une compétence renforce ta prochaine attaque de base dans les 4 s : 65 dégâts, plus 35 % de ta puissance magique (recharge 1,5 s).
 Aux mages qui placent une attaque de base entre deux sorts.
@@ -243,7 +243,7 @@ Tes attaques retirent une part des PV actuels de la cible.
 Chaque attaque de base ajoute 5 % des PV actuels de la cible (3,5 % à distance), au moins 12 dégâts.
 Aux tireurs et combattants qui attaquent vite.
 Tôt dans la partie contre des ennemis avec beaucoup de PV : plus ils sont en bonne santé, plus tu fais mal.
-#Solaris||T,C|IM,CR,SO|BA
+#Solaris||T,C|IM,CR,SO|AC
 Après chaque compétence, une attaque renforcée qui te soigne.
 Lancer une compétence renforce ta prochaine attaque de base dans les 4 s : 45 dégâts, plus 35 % de ta puissance physique (recharge 1,5 s). Elle peut être critique et te rend 50 % des dégâts.
 Aux tireurs qui alternent compétence et tir.

@@ -111,6 +111,7 @@ body:has(.scene) { overflow-x: clip; }
 .tuile .filet { display: block; width: 1.7rem; height: 3px; border-radius: 3px; margin: 0 auto .35rem; background: var(--rarete); }
 .tuile[aria-disabled=true] { opacity: .38; } .tuile[aria-current] { color: var(--or); font-weight: 650; }
 /* Blocs : tout l'item, sans ouvrir sa fiche. */
+.lien { color: var(--or); text-decoration: underline; text-underline-offset: .18em; padding: .3rem 0; } #aussi { margin-top: .3rem; }
 .compte { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .3rem; } .compte .segments button { min-height: 2.3rem; padding: .2rem .9rem; }
 .blocs { display: grid; gap: .7rem; } .groupe:has(.blocs) > h2 { margin-bottom: .6rem; }
 .bloc { padding: .6rem .8rem .7rem; border-radius: 4px 12px 12px 4px; background: #1a2b36; border-left: 3px solid var(--rarete); }

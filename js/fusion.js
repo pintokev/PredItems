@@ -76,7 +76,10 @@ export const PRIX = { a: ['Moins de 1 000', 0, 999], b: ['1 000 à 2 000', 1000,
 
 // Les filtres se cumulent : un item doit respecter tous les groupes choisis.
 // Dans un groupe, les stats et les utilités s'additionnent (il faut tout avoir), les autres sont au choix.
+// « Attaques de base » seul écarte les items qui renforcent aussi les compétences, et inversement. Choisir les deux montre ceux qui font les deux.
+export const autreRenfort = (renforce) => (renforce.includes('BA') === renforce.includes('CP') ? null : renforce.includes('BA') ? 'CP' : 'BA');
 export function filtrer(D, f) {
+  const exclu = autreRenfort(f.renforce);
   const mots = sansAccent(f.q).split(/\s+/).filter(Boolean);
   const h = f.heros && D.heros.get(f.heros);
   const duHeros = h && new Set(h.items.map((x) => x.id));
@@ -85,7 +88,7 @@ export function filtrer(D, f) {
     && f.stats.every((s) => i.stats[s])
     && (!f.profils.length || f.profils.some((p) => i.pour.includes(p)))
     && (!duHeros || duHeros.has(i.id))
-    && f.renforce.every((r) => i.renforce.includes(r))
+    && f.renforce.every((r) => i.renforce.includes(r)) && !i.renforce.includes(exclu)
     && f.tags.every((t) => i.tags.includes(t))
     && (!f.prix || (i.total >= PRIX[f.prix][1] && i.total <= PRIX[f.prix][2]))
     && (!f.raretes.length || f.raretes.includes(i.rarete))

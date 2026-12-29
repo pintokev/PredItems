@@ -37,7 +37,7 @@ export const UTILITES = {
   EV: 'Grandir avec la partie', FA: 'Farm et or',
 };
 // Ce que l'effet d'un item rend plus fort, plus rapide, ou complète d'un bonus. Aucun item du jeu ne vise la compétence principale ou secondaire.
-export const RENFORCE = { BA: 'Attaques de base', CP: 'Compétences', AL: 'Compétence alternative', UL: 'Ultime' };
+export const RENFORCE = { BA: 'Attaques de base', CP: 'Compétences', AC: 'Attaque après une compétence', AL: 'Compétence alternative', UL: 'Ultime' };
 export const NOTES = { 3: 'Excellent', 2: 'Bon', 1: 'Selon la partie' };
 export const TOUCHES = { BASIC: 'Attaque de base', PRIMARY: 'Principale', SECONDARY: 'Secondaire', ALTERNATE: 'Alternative', ULTIMATE: 'Ultime', PASSIVE: 'Passif' };
 

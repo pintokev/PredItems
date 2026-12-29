@@ -88,13 +88,19 @@ test('filtre « ce que l’effet renforce » : juste, et jamais trompé par un e
   const ids = (...renforce) => filtrer(D, { ...FILTRES_VIDES, renforce }).map((i) => i.id).sort();
   assert.deepEqual(ids('UL'), ['AstralCatalyst', 'Elysia', 'GiantsRing', 'Necrosis', 'Overseer', 'QuantumCore', 'SpearOfDesolation', 'TruesilverBracelet', 'Tyranny']);
   assert.deepEqual(ids('AL'), ['Alternata', 'Alternator']); assert.deepEqual(ids('AL', 'UL'), []);
+  // Strict : « Attaques de base » n'a aucun item qui renforce aussi les compétences, ni d'attaque qui demande d'abord une compétence.
+  const code = (id) => src.textes[id].renforce || [], tous = (r) => src.jeu.items.map((i) => i.id).filter((id) => src.textes[id]?.renforce?.includes(r)).sort();
+  assert.deepEqual(ids('AC'), ['Augmentation', 'Crescelia', 'Elafrost', 'Oathkeeper', 'Solaris', 'SpellSlasher', 'SyonicEcho']); assert.deepEqual(ids('BA', 'CP'), ['ClawOfHermes', 'Infernum', 'Mutilator', 'Omen', 'ReinforcedCarapace', 'Viper']);
+  for (const id of ids('BA')) { assert.ok(!code(id).includes('CP') && !code(id).includes('AC'), id); assert.doesNotMatch(src.textes[id].effet.join(' '), /[Tt]es compétences (font|infligent|te rendent)|[Aa]près une compétence|[Ll]ancer une compétence/, id); } for (const id of ids('CP')) assert.ok(!code(id).includes('BA'), id);
+  // Rien ne se perd : seuls, à deux, ou après une compétence, tout item classé se retrouve.
+  assert.deepEqual([...ids('BA'), ...ids('BA', 'CP')].sort(), tous('BA')); assert.deepEqual([...ids('CP'), ...ids('BA', 'CP')].sort(), tous('CP'));
   // Tout item dont une attaque de base réussie déclenche l'effet y est ; ceux qui réagissent aux coups reçus ou bloquent un sort n'y sont pas.
-  const BA = ids('BA'), CP = ids('CP'), texte = (i) => i.effets.map((e) => [e.condition, e.texte].join(' ')).join(' ');
-  for (const i of src.jeu.items) if (/empower your next basic attack|on successful basic attacks?:[^/]*deal/i.test(texte(i))) assert.ok(BA.includes(i.id), i.id);
+  const BA = tous('BA'), CP = tous('CP'), texte = (i) => i.effets.map((e) => [e.condition, e.texte].join(' ')).join(' ');
+  for (const i of src.jeu.items) if (/empower your next basic attack|on successful basic attacks?:[^/]*deal/i.test(texte(i))) assert.ok(/^on ability cast/i.test(texte(i)) ? ids('AC').includes(i.id) : BA.includes(i.id), i.id);
   for (const i of src.jeu.items) if (/abilities deal|reduce your (other current |non-ultimate |basic ability )/i.test(texte(i))) assert.ok(CP.includes(i.id), i.id);
   for (const id of ['BarbedPauldron', 'HornedPlate', 'TaintedGuard', 'Frostguard', 'HexboundBracers', 'WardensFaith']) assert.ok(!BA.includes(id), id);
   for (const id of ['Mesmer', 'Spellbreaker', 'Silentium']) assert.ok(!CP.includes(id), id);
-  assert.deepEqual(ids('BA', 'CP'), BA.filter((x) => CP.includes(x))); assert.ok(ids('BA', 'CP').includes('Infernum'));
+  assert.deepEqual(ids('BA', 'CP'), BA.filter((x) => CP.includes(x)));
   assert.deepEqual(filtrer(D, { ...FILTRES_VIDES, renforce: ['UL'], stats: ['MAGICAL_POWER'] }).map((i) => i.id).sort(), ids('UL').filter((x) => src.jeu.items.find((i) => i.id === x).stats.MAGICAL_POWER));
 });
 test('ajouter un item à un build : libre, déjà dedans, ou à la place d’un autre', () => {

@@ -1,5 +1,5 @@
 // Format : #Identifiant|nom français (vide = nom de predforge)|profils|utilités|ce que l'effet renforce
-// Renforce : BA attaques de base, CP compétences, AL compétence alternative, UL ultime, « - » si l'effet en parle sans rien renforcer.
+// Renforce : BA attaques de base, AC attaque qui suit une compétence, CP compétences, AL compétence alternative, UL ultime, « - » si l'effet en parle sans rien renforcer.
 // puis 4 lignes : résumé, effet complet, à qui il sert, quand l'acheter. « / » = retour à la ligne.
 #Alternata||A,C|EV,RE,BU|CP,AL
 Renforce ta compétence alternative et accélère les autres quand tu l'utilises.
@@ -91,7 +91,7 @@ Ton ultime revient plus vite et te fait frapper plus fort après l'avoir lancé.
 Lancer ton ultime augmente tous tes dégâts de 10 % pendant 6 s. / Tu gagnes 25 d'accélération d'ultime.
 Aux héros physiques dont l'ultime lance le combat ou décide de son issue.
 Quand tes victoires dépendent surtout du moment où ton ultime est prêt.
-#SyonicEcho||A,C|IM,SO|BA
+#SyonicEcho||A,C|IM,SO|AC
 Lancer une compétence accélère tes trois attaques suivantes.
 Après une compétence, tes 3 prochaines attaques de base dans les 3 s gagnent 30 % de vitesse d'attaque totale. / Au corps à corps, la compétence permet aussi de frapper à nouveau tout de suite.
 Aux héros de mêlée qui glissent une attaque de base entre chaque compétence.
@@ -116,7 +116,7 @@ Transforme tes PV en dégâts et te rend plus dur à tuer quand tu es blessé.
 Tu gagnes de la puissance physique égale à 2 % de tes PV. / Tes armures physique et magique augmentent de 10 %, ou de 20 % quand tu es sous 40 % de PV.
 Aux combattants et tanks qui empilent les PV mais veulent quand même faire mal.
 Quand tu as déjà des items de PV et d'armure, pour profiter des deux bonus.
-#Augmentation||C,T|IM|BA
+#Augmentation||C,T|IM|AC
 Après chaque compétence, ta prochaine attaque de base frappe beaucoup plus fort.
 Lancer une compétence renforce ta prochaine attaque de base dans les 4 s : elle ajoute 90 % de ta puissance physique de base (recharge 1,5 s).
 Aux héros qui alternent compétence, attaque, compétence, attaque.

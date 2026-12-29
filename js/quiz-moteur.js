@@ -104,8 +104,8 @@ export function creerSeance({ items, tous, imposees = [], progres, types = Objec
   };
 }
 
-// Deux items qui renforcent l'ultime, ou la compétence alternative, répondent au même besoin.
-const besoins = (i) => [...i.tags, ...i.renforce.filter((r) => r === 'UL' || r === 'AL')];
+// Deux items qui renforcent l'ultime, la compétence alternative ou l'attaque qui suit une compétence répondent au même besoin.
+const besoins = (i) => [...i.tags, ...i.renforce.filter((r) => ['UL', 'AL', 'AC'].includes(r))];
 const partage = (a, b) => besoins(a).filter((t) => besoins(b).includes(t)).length + (a.pour[0] === b.pour[0] ? 1.5 : 0) + Object.keys(a.stats).filter((s) => b.stats[s]).length * 0.4 + (a.genre === b.genre ? 1 : 0) + (a.eternel && a.eternel === b.eternel ? 2 : 0);
 
 // Mauvaises réponses : au début elles n'ont rien à voir, puis elles se ressemblent de plus en plus.

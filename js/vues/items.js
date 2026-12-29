@@ -1,6 +1,6 @@
 import { app, rangement } from '../etat.js';
 import { h, imgItem, imgHeros, riche, feuille, puces, segments, remplir } from '../dom.js';
-import { filtrer, FILTRES_VIDES, PRIX } from '../fusion.js';
+import { filtrer, autreRenfort, FILTRES_VIDES, PRIX } from '../fusion.js';
 import { sansAccent, STATS, ORDRE_STATS, PROFILS, RARETES, GENRES, UTILITES, RENFORCE, NOTES, nombre, valeurStat, statsTriees, enumerer, ligneStats } from '../termes.js';
 import { statsListe } from './quiz.js';
 import { boutonNom } from './admin.js';
@@ -57,12 +57,15 @@ export function vueItems(vue, [id]) {
   if (id && !item) { vue.replaceChildren(h('p.attente', "Cet item n'existe pas, ou plus, dans cette version du jeu. ", h('a', { href: '#/items' }, 'Voir tous les items'))); return; }
   if (item && !large.matches) { vue.replaceChildren(h('div.fiche.scene', { vars: { '--teinte': item.teinte } }, h('a.retour', { href: '#/items' }, 'Tous les items'), fiche(item)), barreBuild()); return; }
 
-  const resultats = h('div', { id: 'resultats' }), ailleurs = h('div', { id: 'ailleurs' }), actifs = h('div.actifs'), compte = h('p.discret', { id: 'compte', role: 'status' }), affichage = h('div', { id: 'affichage' });
+  const resultats = h('div', { id: 'resultats' }), ailleurs = h('div', { id: 'ailleurs' }), actifs = h('div.actifs'), compte = h('p.discret', { id: 'compte', role: 'status' }), affichage = h('div', { id: 'affichage' }), aussi = h('p.discret', { id: 'aussi' });
   const panneau = large.matches ? h('aside.fiche.scene', { 'aria-label': "Fiche de l'item" }) : null;
   const dessiner = () => {
     const l = filtrer(app.D, F), r = resumeFiltres(), detaille = rangement.lire('affichage', 'detaille') === 'detaille';
     affichage.replaceChildren(segments('Affichage', [['detaille', 'Détaillé'], ['court', 'Court']], detaille ? 'detaille' : 'court', (v) => { rangement.ecrire('affichage', v); dessiner(); }));
     compte.textContent = l.length === app.D.items.size ? `${l.length} items` : `${l.length} item${l.length > 1 ? 's' : ''} sur ${app.D.items.size}`;
+    // Ceux qui renforcent les attaques et les compétences ne sont pas dans la liste, mais on dit qu'ils existent.
+    const autre = autreRenfort(F.renforce), deux = autre ? { ...F, renforce: [...F.renforce, autre] } : null, n = deux ? filtrer(app.D, deux).length : 0; aussi.hidden = !n;
+    aussi.replaceChildren(...(n ? [`${n} autre${n > 1 ? 's' : ''} renforce${n > 1 ? 'nt' : ''} aussi les ${RENFORCE[autre].toLowerCase()}. `, h('button.lien', { type: 'button', onclick: () => { F = deux; dessiner(); } }, n > 1 ? 'Les voir' : 'Le voir')] : []));
     actifs.replaceChildren(...r.map(([t, oter]) => h('button', { type: 'button', 'aria-label': `Retirer le filtre ${t}`, onclick: () => { oter(); dessiner(); } }, t)));
     bouton.textContent = r.length ? `Filtres (${r.length})` : 'Filtres';
     resultats.replaceChildren(...(l.length ? grilles(l, (i) => ({ actif: i.id === id }), detaille ? 'blocs' : r.length > 0 || F.q.trim() ? 'decrite' : '') : [h('p.attente', 'Aucun item ne correspond. ', h('button.bouton', { type: 'button', onclick: () => { F = { ...FILTRES_VIDES }; champ.value = ''; dessiner(); } }, 'Tout effacer'))]));
@@ -73,7 +76,7 @@ export function vueItems(vue, [id]) {
   };
   const champ = h('input', { type: 'search', id: 'recherche', placeholder: 'Nom français ou anglais', 'aria-label': 'Chercher un item', autocomplete: 'off', value: F.q, oninput: () => { F.q = champ.value; dessiner(); } });
   const bouton = h('button.bouton', { type: 'button', id: 'filtres', onclick: () => ouvrirFiltres(dessiner) }, 'Filtres');
-  const liste = h('div', h('h1', 'Items'), rayons('items'), h('div.recherche', champ, bouton), actifs, h('div.compte', compte, affichage), resultats, ailleurs, barreBuild());
+  const liste = h('div', h('h1', 'Items'), rayons('items'), h('div.recherche', champ, bouton), actifs, h('div.compte', compte, affichage), aussi, resultats, ailleurs, barreBuild());
   vue.replaceChildren(panneau ? h('div.volets', liste, panneau) : liste);
   dessiner();
 }

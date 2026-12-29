@@ -1,4 +1,4 @@
-#Crescelia||S,M|FA,IM|BA
+#Crescelia||S,M|FA,IM|AC
 Harceler l'ennemi te rapporte de l'or.
 Après une compétence, ta prochaine attaque de base dans les 4 s ajoute 50 dégâts, plus 20 % de ta puissance magique (recharge 1,5 s). Si elle touche un héros, tu gagnes 12 pièces d'or.
 Aux supports magiques agressifs sur leur voie.
@@ -133,7 +133,7 @@ La version évoluée, qui augmente toutes tes armures.
 Tes armures physique et magique augmentent de 12 %. / Toutes les 15 s, ton attaque de base exécute un sbire ou petit monstre, inflige autour 80 dégâts plus 5 % de tes PV et te rend 30 PV plus 3 % de tes PV.
 Aux tanks et combattants qui empilent les armures.
 C'est la version évoluée de l'item [[CatalyticDrive]], après 20 exécutions.
-#Elafrost||K,S|CO,ZO,RP|BA
+#Elafrost||K,S|CO,ZO,RP|AC
 Après une compétence, ton attaque frappe et ralentit toute une zone.
 Après une compétence, ta prochaine attaque de base dans les 4 s inflige 50 dégâts, plus 2 % de tes PV, autour de la cible et ralentit de 35 % pendant 1,5 s (recharge 1,5 s). 60 % de dégâts en plus aux monstres.
 Aux tanks qui doivent garder les ennemis près d'eux.
