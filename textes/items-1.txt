@@ -1,16 +1,17 @@
-// Format : #Identifiant|nom français (vide = nom de predforge)|profils|utilités
+// Format : #Identifiant|nom français (vide = nom de predforge)|profils|utilités|ce que l'effet renforce
+// Renforce : BA attaques de base, CP compétences, AL compétence alternative, UL ultime, « - » si l'effet en parle sans rien renforcer.
 // puis 4 lignes : résumé, effet complet, à qui il sert, quand l'acheter. « / » = retour à la ligne.
-#Alternata||A,C|EV,RE,BU
+#Alternata||A,C|EV,RE,BU|CP,AL
 Renforce ta compétence alternative et accélère les autres quand tu l'utilises.
 Ta compétence alternative inflige 15 % de dégâts en plus. / Quand tu l'utilises, le temps de recharge en cours de tes autres compétences de base baisse de 12 %.
 Aux héros dont la compétence alternative est l'attaque principale, celle qu'ils lancent le plus souvent.
 C'est la version évoluée de l'item [[Alternator]] : tu ne l'achètes pas directement, tu l'obtiens en remplissant ses 15 charges.
-#Alternator||A,C|EV,BU
+#Alternator||A,C|EV,BU|CP,AL
 Ta compétence alternative fait plus mal, et l'item évolue si tu touches souvent des héros avec.
 Ta compétence alternative inflige 15 % de dégâts en plus. / Chaque utilisation qui blesse un héros donne une charge. À 15 charges, retourne à la base : l'item devient [[Alternata]].
 Aux assassins et combattants qui harcèlent avec leur compétence alternative.
 En tout début de partie, pour avoir le temps de remplir les 15 charges et de le faire évoluer.
-#Deathstalker||A,T|AT,IM
+#Deathstalker||A,T|AT,IM|BA
 Tes attaques de base rongent l'armure physique de la cible.
 Chaque attaque de base sur un héros lui retire 3 d'armure physique pendant 3 s, jusqu'à 4 fois. / Tu gagnes de la vitesse d'attaque égale à 100 % de ta pénétration physique.
 Aux assassins et tireurs qui enchaînent les attaques de base plutôt que les compétences.
@@ -25,82 +26,82 @@ Un assassin plus solide face aux mages : bloque une partie de leurs dégâts.
 Quand un héros te touche avec des dégâts magiques, 25 % des dégâts magiques sont bloqués pendant 3 s. / L'effet revient après 15 s sans dégâts de héros.
 Aux assassins et combattants physiques qui plongent sur un mage.
 Quand l'ennemi le plus dangereux pour toi est un mage qui te tue en un seul enchaînement.
-#EchelonCloak||A,T|SU
+#EchelonCloak||A,T|SU|-
 Te rend camouflé quand tu restes immobile, puis renforce ta sortie de l'ombre.
 Reste immobile et sans prendre de dégâts pendant 2 s pour te camoufler (recharge 10 s). S'éloigner de 800 unités, lancer une compétence ou être blessé y met fin. / Camouflé, tu regagnes 1 % de tes PV et de ton mana manquants par seconde et infliges 8 % de dégâts en plus. Le bonus dure encore 3 s après.
 Aux assassins et tireurs patients, qui tendent des embuscades au lieu de foncer.
 Quand tu veux surprendre un ennemi isolé, ou récupérer entre deux combats sans rentrer à la base.
-#Envy||A|BU,CO
+#Envy||A|BU,CO|BA
 Après une ruée, ton attaque de base est un coup critique et peut réduire la cible au silence.
 Après une ruée, un bond ou une sortie de camouflage, ta prochaine attaque de base dans les 2,5 s est un coup critique. / Si elle touche un héros, il est réduit au silence pendant 0,8 s (recharge 60 s).
 Aux assassins qui ont une ruée ou un camouflage pour ouvrir le combat.
 Quand tu dois tuer une cible avant qu'elle ne lance sa compétence de fuite ou de contrôle.
-#HelixTreads|Bottes hélicoïdales|A,C|MO,RE
+#HelixTreads|Bottes hélicoïdales|A,C|MO,RE|CP
 Rembourse la moitié de la recharge de ta ruée.
 Quand tu fais une ruée, un bond ou une téléportation avec une compétence de base, 50 % de son temps de recharge est remboursé et tu gagnes 8 de pénétration physique pendant 5 s (recharge 15 s).
 Aux assassins et combattants très mobiles, qui entrent dans le combat puis ressortent.
 Quand ta ruée te sert à la fois à attaquer et à fuir, et que tu meurs faute de l'avoir une seconde fois.
-#Infernum||A,C|AT,DP
+#Infernum||A,C|AT,DP|BA,CP
 Enflamme la cible après 4 coups, et brûle encore plus fort ceux qui ont de l'armure.
 Compétences et attaques de base posent des charges pendant 2,5 s. À 4 charges, la cible brûle : 4 % de ses PV max (plus un bonus selon ta puissance physique) en 2 s. / Chaque point d'armure bonus de l'ennemi augmente cette brûlure de 0,8 %.
 Aux héros physiques qui touchent vite plusieurs fois de suite.
 Quand les ennemis ont beaucoup de PV et d'armure, mais que tu veux garder un build d'assassin.
-#Malady||A|BU,EV
+#Malady||A|BU,EV|-
 Achève les ennemis affaiblis, et devient plus fort à chaque fois.
 Tuer une unité la fait exploser : dégâts autour, selon ses PV max (recharge 2 s). / Blesser un héros sous 40 % de PV ajoute 20 dégâts, plus 15 % de ta puissance physique, et donne une charge permanente de +4 dégâts (recharge 45 s). Participer à une élimination remet la recharge à zéro.
 Aux assassins qui enchaînent les éliminations en combat d'équipe.
 Quand tes cibles s'échappent souvent avec très peu de vie, et assez tôt pour accumuler des charges.
-#MantaScythe||A,T|FA,EV,SO
+#MantaScythe||A,T|FA,EV,SO|BA
 Aide à tuer sbires et monstres vite, et punit les ennemis isolés.
 Tes attaques de base font 1,5 fois plus de dégâts aux sbires et petits monstres. Tuer un sbire de siège ou un chef de camp donne +0,5 puissance physique pour toujours. / Tu infliges 8 % de dégâts en plus à un ennemi qui n'a aucun allié à moins de 1000 unités.
 Aux junglers et aux héros qui se battent seuls sur une voie.
 En premier item si tu joues jungle ou si tu veux pousser une voie en solo.
-#Mesmer||A,C|PU,RM,SU
+#Mesmer||A,C|PU,RM,SU|-
 Un bouclier anti-sort qui annule la prochaine compétence ennemie.
 Tu portes un bouclier qui bloque la prochaine compétence adverse, puis se recharge en 60 s.
 Aux assassins qui se font arrêter net dès qu'ils approchent.
 Quand un seul contrôle adverse (étourdissement, saisie) suffit à te faire tuer.
-#Mindrazor||A,C|ZO
+#Mindrazor||A,C|ZO|BA
 Tes attaques de base touchent aussi les ennemis autour de ta cible.
 Chaque attaque de base inflige 40 % de ta puissance physique autour de la cible, moins à mesure qu'on s'éloigne. / Tu gagnes de la puissance physique égale à 2 % de ton mana.
 Aux héros physiques au corps à corps qui ont du mana et veulent nettoyer des groupes.
 Pour vider plus vite les vagues de sbires et les camps de jungle.
-#Nightfall||A,C|SO,SU
+#Nightfall||A,C|SO,SU|CP
 Tes compétences te soignent, et chaque élimination te donne un bouclier.
 Tes compétences te rendent 6 % des dégâts infligés aux héros. / Participer à une élimination donne un bouclier de 200 à 400 selon ton niveau, pendant 3,5 s.
 Aux assassins et combattants qui restent dans la mêlée après leur première victime.
 Quand tu tues ta cible mais que tu meurs juste après.
-#Omen||A,C|RE,IM
+#Omen||A,C|RE,IM|BA,CP
 Bouger et frapper charge une attaque qui réduit tes temps de recharge.
 Te déplacer et attaquer remplit une jauge. À 100, ta prochaine attaque de base inflige 30 dégâts, plus 20 % de ta puissance physique, et réduit de 20 % la recharge de tes compétences hors ultime.
 Aux héros physiques qui alternent compétences et attaques de base.
 Quand tu te retrouves souvent sans compétence au milieu d'un combat.
-#Painweaver||A|BU,MO
+#Painweaver||A|BU,MO|CP
 Chaque compétence lancée te rend plus rapide et plus perçant.
 Lancer une compétence donne 2 de pénétration physique et 2 % de vitesse de déplacement pendant 4 s, jusqu'à 4 fois.
 Aux assassins qui enchaînent toutes leurs compétences d'un coup.
 Quand tes cibles sont fragiles et que tu veux un maximum de dégâts en un seul enchaînement.
-#Penumbra||A,C|RE
+#Penumbra||A,C|RE|CP
 Chaque élimination te rend tes compétences plus vite.
 Participer à une élimination réduit de 4 s la recharge de tes compétences hors ultime.
 Aux assassins dont toute la force vient de leurs compétences, pas de leurs attaques de base.
 Quand ton équipe se bat souvent à plusieurs et que tu veux enchaîner sur une deuxième cible.
-#SpearOfDesolation||A,C|UL,BU
+#SpearOfDesolation||A,C|BU|UL
 Ton ultime revient plus vite et te fait frapper plus fort après l'avoir lancé.
 Lancer ton ultime augmente tous tes dégâts de 10 % pendant 6 s. / Tu gagnes 25 d'accélération d'ultime.
 Aux héros physiques dont l'ultime lance le combat ou décide de son issue.
 Quand tes victoires dépendent surtout du moment où ton ultime est prêt.
-#SyonicEcho||A,C|IM,SO
+#SyonicEcho||A,C|IM,SO|BA
 Lancer une compétence accélère tes trois attaques suivantes.
 Après une compétence, tes 3 prochaines attaques de base dans les 3 s gagnent 30 % de vitesse d'attaque totale. / Au corps à corps, la compétence permet aussi de frapper à nouveau tout de suite.
 Aux héros de mêlée qui glissent une attaque de base entre chaque compétence.
 Quand tu gagnes tes duels en alternant compétences et coups, et que le vol de vie t'aide à tenir.
-#TaintedTrident||A,C|AS
+#TaintedTrident||A,C|AS|CP
 Réduit les soins de ta cible et fait plus mal avec tes compétences.
 Tes dégâts physiques réduisent de 45 % les soins reçus par la cible pendant 3 s. / Tes compétences infligent alors au moins 3 % de dégâts en plus, et davantage selon ta pénétration physique.
 Aux assassins et combattants qui blessent surtout avec leurs compétences.
 Quand l'ennemi a un soigneur ou beaucoup de vol de vie, et que tu joues un assassin.
-#ThePerforator|Le Perforateur|A,C|AT,CO
+#ThePerforator|Le Perforateur|A,C|AT,CO|CP
 Ignore une grande partie de l'armure et ralentit avec tes compétences.
 Tu ignores 30 % de l'armure physique des ennemis. / Les dégâts de tes compétences ralentissent de 10 % pendant 1 s.
 Aux assassins et combattants dont les dégâts viennent des compétences.
@@ -115,12 +116,12 @@ Transforme tes PV en dégâts et te rend plus dur à tuer quand tu es blessé.
 Tu gagnes de la puissance physique égale à 2 % de tes PV. / Tes armures physique et magique augmentent de 10 %, ou de 20 % quand tu es sous 40 % de PV.
 Aux combattants et tanks qui empilent les PV mais veulent quand même faire mal.
 Quand tu as déjà des items de PV et d'armure, pour profiter des deux bonus.
-#Augmentation||C,T|IM
+#Augmentation||C,T|IM|BA
 Après chaque compétence, ta prochaine attaque de base frappe beaucoup plus fort.
 Lancer une compétence renforce ta prochaine attaque de base dans les 4 s : elle ajoute 90 % de ta puissance physique de base (recharge 1,5 s).
 Aux héros qui alternent compétence, attaque, compétence, attaque.
 Tôt dans la partie : le bonus dépend de ta puissance de base, donc il est fort sans autre item.
-#BanditsToll|Péage du bandit|C,T|IM,MO
+#BanditsToll|Péage du bandit|C,T|IM,MO|BA
 Tes attaques font plus mal pendant que tes compétences se rechargent.
 Chaque attaque de base ajoute 15 dégâts, plus 4 % de ta puissance physique par compétence de base en recharge. / Tu es moins ralenti en attaquant : de moitié au corps à corps, de 20 % à distance.
 Aux combattants qui vident leurs compétences puis continuent à frapper.
@@ -130,7 +131,7 @@ Chaque coup ronge l'armure de l'ennemi, pour toi et pour ton équipe.
 Blesser un héros réduit son armure physique de 4,5 % pendant 3 s, jusqu'à 6 fois. / Une fois au maximum, le blesser te donne 8 % de vitesse de déplacement pendant 2 s.
 Aux combattants qui touchent souvent, avec des alliés physiques pour en profiter aussi.
 Quand un tank ennemi encaisse tout et que ton équipe a plusieurs héros physiques.
-#BerserkersAxe|Hache du berserker|C,A|MO,CO
+#BerserkersAxe|Hache du berserker|C,A|MO,CO|BA
 Après une ruée, ton attaque frappe fort et ralentit énormément.
 Après une ruée ou un bond, ta prochaine attaque de base dans les 3 s inflige 50 dégâts, plus 35 % de ta puissance physique, et ralentit de 55 % pendant 1 s (recharge 8 s). / Traverser un mur de brume donne 15 % de vitesse de déplacement pendant 1,5 s.
 Aux combattants et junglers qui ont une ruée pour attraper leur cible.
@@ -145,17 +146,17 @@ Plus le combat dure, plus tu te soignes.
 Blesser des héros ou des monstres augmente tes soins de 2 % pendant 5 s, jusqu'à 10 fois. / Participer à une élimination te rend des PV : 120 % de ta puissance physique, plus 6 % de tes PV.
 Aux combattants qui se soignent déjà avec leurs compétences ou leur vol de vie.
 Quand tu affrontes surtout des héros physiques dans de longs combats.
-#Earthshaker||C|SU
+#Earthshaker||C|SU|CP
 Tes compétences font de plus en plus mal pendant le combat.
 Blesser des héros ou des monstres augmente les dégâts de tes compétences de 1,25 % pendant 3 s, jusqu'à 10 fois. / Au corps à corps, les charges montent deux fois plus vite.
 Aux combattants qui utilisent leurs compétences en boucle.
 Quand tes combats durent longtemps au lieu de se finir en deux secondes.
-#GaiaGreaves||C,K|MO,RP
+#GaiaGreaves||C,K|MO,RP|BA
 Te fait courir de plus en plus vite, puis libère un gros coup.
 Te déplacer donne jusqu'à 100 charges et 40 de vitesse de déplacement. / Ton attaque de base dépense les charges : jusqu'à 40 dégâts, plus 60 % de ta puissance physique et 4 % de tes PV. / Être ralenti ou immobilisé fait perdre 50 charges par seconde. Tu sautes 50 % plus haut.
 Aux combattants et tanks qui doivent courir après leurs cibles ou changer souvent de voie.
 Quand tu arrives toujours trop tard dans les combats.
-#HereticsBlade|Lame de l'hérétique|C,K|IM,CO,RP
+#HereticsBlade|Lame de l'hérétique|C,K|IM,CO,RP|BA
 Tes attaques frappent plus fort les ennemis ralentis ou immobilisés.
 Chaque attaque de base ajoute 20 dégâts, plus 1 par niveau, et 1,5 fois plus si la cible est ralentie ou immobilisée. / Pendant 7 s après ton ultime, tes attaques ralentissent de 25 % pendant 1,25 s (moitié moins à distance, recharge 30 s).
 Aux combattants résistants qui attaquent vite et ont un ralentissement dans leurs compétences.
@@ -170,17 +171,17 @@ Des charges qui absorbent une partie des dégâts magiques.
 Tu as 100 charges, et tu en regagnes 5 par seconde. Au maximum, elles donnent 15 d'armure magique. / Quand tu subis des dégâts magiques, chaque charge bloque 1 dégât, jusqu'à la moitié du coup.
 Aux combattants qui affrontent un mage sur leur voie.
 Quand un mage te harcèle à distance et te vide de tes PV peu à peu.
-#Mutilator||C|AT,SO
+#Mutilator||C|AT,SO|BA,CP
 Tes coups retirent une part des PV max, donc les tanks fondent.
 Chaque attaque de base ajoute 1 % des PV max de la cible. / Une compétence qui touche un héros applique cet effet 3,5 fois, une seule fois par compétence.
 Aux combattants qui touchent souvent avec leurs compétences et leurs attaques.
 Quand les ennemis ont énormément de PV et peu d'armure.
-#Overlord||C,K|ZO,EV
+#Overlord||C,K|ZO,EV|BA
 Tes attaques frappent toute une zone, grâce à tes PV.
 Chaque attaque de base ajoute 1 % de tes PV, et inflige autour de la cible 30 % de ta puissance physique plus 2,5 % de tes PV, moins à mesure qu'on s'éloigne. / Tuer donne des PV pour toujours : 1 par unité, 3 par chef de camp, 5 par héros. À 100 charges, tu gagnes 125 PV de plus.
 Aux combattants et tanks qui ont beaucoup de PV et attaquent au corps à corps.
 Tôt, pour accumuler les PV et nettoyer vite vagues de sbires et camps.
-#Rapture||C,K|IM,SO
+#Rapture||C,K|IM,SO|BA
 Au contact, chaque attaque de base ajoute des dégâts selon tes PV.
 À moins de 475 unités d'un ennemi, tes attaques de base ajoutent 20 dégâts, plus 2,5 % de tes PV et 15 % de ta puissance physique.
 Aux combattants et tanks qui frappent vite et collent leur cible.
@@ -190,7 +191,7 @@ Te ressuscite quand tu meurs, au plus une fois toutes les 5 minutes.
 Après ta mort, tu reviens au bout de 3 s avec 50 % de tes PV de base et de ton mana max (recharge 300 s).
 Aux combattants et assassins qui plongent dans l'équipe adverse.
 En fin de partie, quand une seule mort peut faire perdre un objectif ou la partie.
-#ReinforcedCarapace|Carapace de Vyzar|C|SU,BU
+#ReinforcedCarapace|Carapace de Vyzar|C|SU,BU|BA,CP
 Trois coups sur un héros donnent des dégâts bonus et un bouclier.
 Attaques de base et compétences posent une charge sur le héros touché (une seule par compétence). À 3 charges : 60 à 170 dégâts selon ton niveau, et un bouclier de 50 plus 10 % de tes PV pendant 3 s (recharge 15 s).
 Aux combattants qui gagnent leur voie par de courts échanges de coups.
@@ -200,22 +201,22 @@ Un gros bouclier de secours quand tu vas mourir.
 Sous 30 % de PV, tu gagnes un bouclier de 25 % de tes PV et 10 % d'omnivampirisme pendant 6 s (recharge 60 s). Le bouclier est réduit de moitié à distance.
 Aux combattants avec beaucoup de PV, qui se soignent en frappant.
 Quand les ennemis te font tomber d'un coup, avant que tu puisses te soigner.
-#Solstice||C,A|BU,SO
+#Solstice||C,A|BU,SO|BA
 Une attaque chargée qui frappe fort et te soigne.
 Tu gagnes 25 charges par seconde, jusqu'à 100. Une élimination les remplit. / Ton attaque de base les dépense : 10 dégâts, plus jusqu'à 35 % de ta puissance physique, le tout doublé au maximum. Tu récupères 135 % des dégâts infligés à un héros.
 Aux combattants qui attaquent, reculent, puis reviennent.
 Quand tu affrontes à la fois des dégâts physiques et magiques et que tu fais de courts échanges.
-#TaintedBlade||C|AS
+#TaintedBlade||C|AS|CP
 Réduit les soins et fait subir plus de dégâts à la cible.
 Tes dégâts physiques réduisent de 45 % les soins reçus par la cible pendant 3 s. / Une compétence sur cette cible lui fait subir 5 % de dégâts en plus pendant 3 s.
 Aux combattants physiques qui veulent rester solides.
 Quand un ennemi se soigne beaucoup et que tu joues un combattant avec des PV.
-#Tyranny||C,A|UL,MO,RE
+#Tyranny||C,A|MO,RE|CP,UL
 Ton ultime te fait courir vite et recharge mieux tes compétences.
 Lancer ton ultime donne 30 % de vitesse de déplacement qui diminue en 4 s, et 20 d'accélération de compétences pendant 8 s (recharge 45 s). Une élimination pendant ce temps relance l'effet. / Tu gagnes 20 d'accélération d'ultime.
 Aux combattants qui se servent de leur ultime pour lancer le combat.
 Quand ton ultime sert à engager et que tu dois ensuite rattraper les fuyards.
-#Volcanica||C,K|RE
+#Volcanica||C,K|RE|CP
 Chaque compétence lancée accélère le retour des autres.
 Lancer une compétence retire 0,5 s aux recharges en cours de tes autres compétences, sauf l'ultime. C'est 1,5 s si tu lances ton ultime. / L'effet est réduit à 40 % pour les héros qui changent de posture.
 Aux combattants dont les compétences sont courtes et souvent utilisées.

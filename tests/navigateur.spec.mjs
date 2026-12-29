@@ -137,6 +137,10 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     const attendu = syn.Steel.items.map((s) => s.id).filter((id) => { const i = parId.get(id); return i.stats.HEALTH && i.stats.PHYSICAL_ARMOR && i.rarete === 'EPIC' && textes[id].pour.includes('TANK'); }).sort();
     assert.ok(attendu.length); assert.deepEqual((await ids()).sort(), attendu); assert.equal(await p.locator('.actifs button').count(), 5); assert.equal(await decrits(), attendu.length); await p.sansDebord('liste filtrée');
     for (let k = 0; k < 5; k++) await p.locator('.actifs button').first().click(); assert.equal((await ids()).length, jeu.items.length); assert.equal(await p.locator('#resultats .sous').count(), 0);
+    // Ce que l'effet renforce : seul, puis à deux.
+    const choisir = async (...noms) => { await p.click('#filtres'); for (const n of noms) await p.locator('dialog').getByRole('button', { name: n, exact: true }).click(); await p.sansDebord('filtres'); await p.click('#voir'); await p.waitForFunction(() => !document.querySelector('dialog')); }, avec = (...r) => jeu.items.filter((i) => r.every((x) => textes[i.id]?.renforce?.includes(x))).map((i) => i.id).sort();
+    for (const [nom, r, mini] of [['Attaques de base', 'BA', 50], ['Compétences', 'CP', 45], ['Compétence alternative', 'AL', 2], ['Ultime', 'UL', 9]]) { await choisir(nom); assert.deepEqual((await ids()).sort(), avec(r)); assert.ok((await ids()).length >= mini, nom); assert.equal(await p.locator('.actifs button').textContent(), nom); await p.locator('.actifs button').click(); assert.equal((await ids()).length, jeu.items.length); }
+    await choisir('Compétences', 'Ultime'); assert.deepEqual((await ids()).sort(), avec('CP', 'UL')); assert.ok(avec('CP', 'UL').includes('Elysia')); await p.click('#filtres'); await p.locator('dialog').getByRole('button', { name: 'Effacer' }).click(); await p.click('#voir'); await p.waitForFunction(() => !document.querySelector('dialog')); assert.equal((await ids()).length, jeu.items.length);
     await p.fill('#recherche', 'e'); assert.ok(await decrits() > 200); await p.sansDebord('recherche'); // presque tous les items, donc tous les textes longs
     await p.fill('#recherche', 'brise-ciel'); await p.locator('[data-item=SkySplitter]').click(); await p.waitForTimeout(150);
     const f = await p.locator('.fiche').textContent(); for (const t of ['Brise-ciel', 'Sky Splitter', '3 100', 'À qui il sert', "Quand l'acheter", 'Effet complet', 'Grux', 'Texte original']) assert.ok(f.replace(/[\u00a0\u202f]/g, ' ').includes(t), t);
@@ -144,12 +148,19 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     await p.sansDebord('fiche'); await p.finir();
   });
 
-  test('toutes les fiches et tous les héros s’affichent, images comprises', async () => {
-    const p = await ouvrir(taille);
-    for (const i of jeu.items) { await p.aller(`items/${i.id}`); assert.equal((await p.locator('.fiche h1').textContent()).replace(/\u00a0/g, ' '), fr(i.id)); assert.equal(await p.locator('.fiche .nom-en').first().textContent().then((t) => t.replace(/\u00a0/g, ' ')), i.en);
+  // En trois parties qui peuvent tourner en même temps ; ensemble, elles voient tous les items et tous les héros.
+  const milieu = Math.ceil(jeu.items.length / 2);
+  for (const [partie, lot] of [['première moitié', jeu.items.slice(0, milieu)], ['seconde moitié', jeu.items.slice(milieu)]]) test(`toutes les fiches d’items, ${partie}`, async () => {
+    const p = await ouvrir(taille); assert.ok(lot.length > 100);
+    for (const i of lot) { await p.aller(`items/${i.id}`); assert.equal((await p.locator('.fiche h1').textContent()).replace(/\u00a0/g, ' '), fr(i.id)); assert.equal(await p.locator('.fiche .nom-en').first().textContent().then((t) => t.replace(/\u00a0/g, ' ')), i.en);
       // Chaque héros qui en profite est cité avec l'effet complet de la compétence concernée.
       const vus = (await p.locator('#heros-item .synergie').allTextContents()).map(net), voulus = Object.entries(syn).flatMap(([h, s]) => s.items.filter((x) => x.id === i.id).map((x) => [h, x.comp]));
       assert.equal(vus.length, voulus.length, i.id); for (const [h, c] of voulus) assert.ok(vus.some((t) => effetComp(h, c).every((e) => t.includes(e))), `${i.id} : détail de ${h}/${c} absent`); }
+    await p.finir();
+  });
+
+  test('tous les héros s’affichent, et toutes les images existent', async () => {
+    const p = await ouvrir(taille);
     for (const h of jeu.heros) { await p.aller(`heros/${h.id}`); assert.equal(await p.locator('h1').textContent(), h.nom); assert.equal(await p.locator('[data-synergie]').count(), 10); await p.sansDebord(h.nom);
       const vues = await p.locator('[data-competence]').evaluateAll((l) => l.map((e) => [e.dataset.competence, e.textContent])); assert.deepEqual(vues.map((v) => v[0]), h.competences.map((c) => c.id));
       for (const [k, brutVu] of vues) {

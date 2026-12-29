@@ -1,9 +1,9 @@
-#AmuletOfChaos||M|RE,BU
+#AmuletOfChaos||M|RE,BU|CP
 Chaque élimination te rend une grande partie de tes compétences.
 Participer à une élimination réduit de 65 % la recharge en cours de tes compétences de base et te rend 35 % de ton mana manquant.
 Aux mages qui tuent d'un seul enchaînement et veulent recommencer aussitôt.
 Quand tu es en avance et que tu enchaînes les éliminations en combat d'équipe.
-#AstralCatalyst||M|UL,AB
+#AstralCatalyst||M|AB|UL
 Chaque élimination accélère ton ultime, et tu frappes plus fort les cibles protégées par un bouclier.
 Tuer un héros réduit de 25 % la recharge de ton ultime, une assistance de 15 %. / Tu infliges 40 % de dégâts en plus aux cibles avec un bouclier, sans dépasser la taille du bouclier.
 Aux mages dont l'ultime fait basculer les combats.
@@ -13,37 +13,37 @@ Tuer des unités augmente ton mana, qui devient de la puissance et un bouclier.
 Chaque unité tuée donne 4 de mana max, un chef de camp 15, jusqu'à 400. Au maximum, tu gagnes de la puissance magique égale à 3 % de ton mana. / Sous 40 % de PV, tu reçois un bouclier de 100 plus 10 % de ton mana pendant 5 s (recharge 90 s).
 Aux mages qui lancent sans cesse des sorts et tombent à court de mana.
 En premier item, pour avoir le temps d'accumuler les 400 points de mana.
-#Caustica||M|AT
+#Caustica||M|AT|CP
 Ignore une grande partie de l'armure magique des ennemis.
 Tu ignores 35 % de l'armure magique. / Contre un héros au-dessus de 50 % de PV, tes compétences font 0,2 % de dégâts en plus par point d'armure magique bonus qu'il possède.
 À tous les mages dont les cibles achètent de l'armure magique.
 Quand les ennemis ont de l'armure magique, surtout leurs tanks.
-#ClawOfHermes||M,S|IM
+#ClawOfHermes||M,S|IM|BA,CP
 Tes attaques de base brûlent le mana des ennemis.
 Chaque attaque de base vide 2,5 % du mana max d'un héros de mêlée, ou 4 % d'un héros à distance, et inflige en dégâts bruts 75 % du mana vidé. L'effet est réduit de moitié si tu es à distance. / Tes compétences font jusqu'à 12 % de dégâts en plus selon le mana qui manque à la cible.
 Aux héros magiques qui attaquent beaucoup à la main, surtout au corps à corps.
 Quand tu affrontes des héros très dépendants de leur mana.
-#Combustion||M|BU,ZO
+#Combustion||M|BU,ZO|CP
 Tes sorts déclenchent une petite explosion autour de la cible.
 Une compétence qui blesse ajoute 50 dégâts, plus 18 % de ta puissance magique, à la cible et autour d'elle (recharge 15 s). / Blesser des héros réduit cette recharge de 0,5 s.
 Aux mages qui veulent un gros premier enchaînement.
 En premier ou deuxième item, contre des ennemis fragiles.
-#Dreambinder||M,S|CO
+#Dreambinder||M,S|CO|CP
 Tous tes sorts ralentissent.
 Les dégâts de tes compétences ralentissent de 30 % pendant 1 s, ou de 20 % pour les dégâts sur la durée. Les dégâts ajoutés par d'autres items ne ralentissent pas.
 Aux mages qui doivent garder leurs distances, ou empêcher une cible de fuir.
 Quand des ennemis de mêlée te sautent dessus, ou quand tes sorts sont difficiles à placer.
-#Entropy||M|DP
+#Entropy||M|DP|CP
 Chaque touche de sort ajoute un petit bonus de dégâts.
 Chaque fois qu'une compétence blesse, elle ajoute 3 dégâts, plus 3,5 % de ta puissance magique (au plus toutes les 0,2 s par cible).
 Aux mages dont les sorts touchent plusieurs fois : rayons, zones, projectiles répétés.
 En deuxième item, quand tu as déjà de la puissance magique et des sorts qui touchent en continu.
-#GaussianGreaves||M|MO,CO,RP
+#GaussianGreaves||M|MO,CO,RP|-
 Un double saut avec une onde de choc à l'atterrissage.
 Tu peux sauter une seconde fois en l'air (recharge 15 s). À l'atterrissage : 120 dégâts, plus 70 % de ta puissance magique, et un ralentissement de 50 % pendant 1,75 s. / Hors combat, tu te déplaces 7 % plus vite.
 Aux mages sans compétence de fuite, ou aux mages de mêlée qui plongent.
 Quand des assassins physiques te sautent dessus et que tu n'as rien pour t'échapper.
-#GolemsGift|Don du golem|M|RP,RE
+#GolemsGift|Don du golem|M|RP,RE|-
 Armure physique et puissance magique dans le même item.
 Hors combat, tu gagnes 5 charges qui donnent chacune 4 de puissance magique et 4 d'armure physique. / Un coup physique d'un héros retire une charge, lancer une compétence en rend une.
 Aux mages que les tireurs et assassins physiques prennent pour cible.
@@ -58,22 +58,22 @@ Tes dégâts soignent automatiquement l'allié le plus blessé.
 Tu gagnes des charges égales à 15 % des dégâts infligés aux héros. À 100, le prochain coup envoie un soin à l'allié le plus blessé à moins de 1000 unités : 100 PV, plus 40 % de ta puissance magique.
 Aux mages et supports offensifs qui blessent souvent plusieurs ennemis.
 Quand ton équipe manque de soins mais que tu veux garder tes dégâts.
-#Magnify||M|AT,SO
+#Magnify||M|AT,SO|CP
 Chaque sort réduit l'armure magique de la cible.
 Blesser un héros avec une compétence réduit son armure magique de 6 % pendant 3,5 s, jusqu'à 5 fois.
 Aux mages de mêlée ou à dégâts continus, qui touchent la même cible plusieurs fois.
 Quand un ennemi résistant reste longtemps au combat et que tu veux aussi être solide.
-#Megacosm||M|AT,DP
+#Megacosm||M|AT,DP|CP
 Tes sorts brûlent une part des PV de la cible.
 Une compétence qui blesse inflige aussi 2,5 % des PV max de la cible en 3 s, plus 6 % de ses PV bonus si c'est un héros.
 Aux mages qui affrontent des tanks et des combattants gonflés aux PV.
 Quand plusieurs ennemis achètent beaucoup de PV.
-#Noxia||M|BU
+#Noxia||M|BU|CP
 Toucher avec deux sorts différents déclenche un gros bonus.
 Une compétence marque le héros touché pendant 3 s. Le toucher avec une autre compétence inflige 6 % de ses PV max en plus (recharge 8 s).
 Aux mages qui enchaînent facilement deux compétences différentes.
 Quand tu veux éliminer une cible précise avec un enchaînement.
-#Oathkeeper||M,S|IM,BU
+#Oathkeeper||M,S|IM,BU|BA
 Après chaque sort, ton attaque de base frappe beaucoup plus fort.
 Lancer une compétence renforce ta prochaine attaque de base dans les 4 s : 65 dégâts, plus 35 % de ta puissance magique (recharge 1,5 s).
 Aux mages qui placent une attaque de base entre deux sorts.
@@ -83,37 +83,37 @@ Augmente fortement toute ta puissance magique.
 Ta puissance magique totale augmente de 25 %.
 À tous les mages de dégâts qui ont déjà deux ou trois items.
 En troisième item ou plus tard : plus tu as de puissance magique, plus il rapporte. Trop cher pour débuter.
-#OrbOfEnlightenment|Orbe d'illumination|M|EV,SU
+#OrbOfEnlightenment|Orbe d'illumination|M|EV,SU|CP
 Donne de la puissance et des PV à chaque niveau de ton héros.
 Pour chaque niveau, tu gagnes 3 de puissance magique et 12 PV. / Lancer une compétence te rend 3 % de tes PV manquants en 5 s.
 Aux mages qui veulent être solides et forts en fin de partie.
 C'est la version évoluée de l'item [[OrbOfGrowth]] : tu l'obtiens après 500 points d'expérience bonus.
-#OrbOfGrowth||M|EV,FA,SU
+#OrbOfGrowth||M|EV,FA,SU|CP
 Te fait gagner des niveaux plus vite, puis évolue.
 Tuer donne de l'expérience en plus : 6 par sbire ou monstre, 15 par chef de camp, 50 par élimination. À 500, retourne à la base : l'item devient [[OrbOfEnlightenment]]. / Lancer une compétence te rend 3 % de tes PV manquants en 5 s.
 Aux mages qui veulent monter en niveau vite et tenir longtemps sur leur voie.
 En tout premier item, sinon l'expérience bonus arrive trop tard.
-#Orion||M,T|IM
+#Orion||M,T|IM|BA
 Plus tu attaques la même cible, plus tu lui fais mal.
 Tu gagnes de la vitesse d'attaque égale à 80 % de l'accélération de compétences de tes items. / Chaque attaque augmente tes dégâts sur la cible de 2 % pendant 3,5 s, jusqu'à 16 %.
 Aux héros magiques qui mélangent sorts et attaques de base.
 Quand tu te bats longtemps contre la même cible, avec d'autres items d'accélération.
-#Overseer||M|UL,SO
+#Overseer||M|SO|UL
 Ton ultime fait plus mal et te soigne.
 Ton ultime inflige 15 % de dégâts en plus et te rend 25 % des dégâts infligés aux héros.
 Aux mages dont l'ultime touche plusieurs ennemis à la fois.
 Quand ton ultime est ta principale source de dégâts en combat d'équipe.
-#Prophecy||M|IM
+#Prophecy||M|IM|BA
 Des attaques de base qui font des dégâts magiques.
 Chaque attaque de base ajoute 20 dégâts, plus 15 % de ta puissance magique.
 Aux rares héros magiques qui attaquent vite à la main.
 Quand tes attaques de base comptent autant que tes sorts, dès le premier item.
-#Shadebinder|Lie-ombre|M|IM,ZO
+#Shadebinder|Lie-ombre|M|IM,ZO|BA
 Toutes les trois attaques, une explosion magique autour de la cible.
 Toutes les 3 attaques de base en 3 s : 25 dégâts, plus 25 % de ta puissance magique et la valeur de ton accélération de compétences, autour de la cible.
 Aux héros magiques qui misent sur la vitesse d'attaque.
 Quand tu affrontes des ennemis groupés avec un build d'attaques de base magiques.
-#Soulbinder||M|PO,EV
+#Soulbinder||M|PO,EV|CP
 Tes sorts font plus mal quand ils touchent un héros de très loin.
 Blesser un héros à 1450 unités ou plus avec une compétence ajoute 8 % de dégâts. / Chaque déclenchement donne +1 de puissance magique pour toujours (recharge 8 s).
 Aux mages à très longue portée, qui harcèlent sans s'exposer.
@@ -123,27 +123,27 @@ Immobiliser un ennemi lui inflige des dégâts en plus.
 Immobiliser une cible ajoute 40 dégâts, plus 5 % de ses PV actuels.
 Aux mages et supports qui ont un étourdissement ou un enracinement fiable.
 Quand tes enchaînements commencent par un contrôle, contre des ennemis encore pleins de vie.
-#Spellbreaker||M|PU,RM,SU
+#Spellbreaker||M|PU,RM,SU|-
 Un bouclier anti-sort, avec plus de puissance tant qu'il est là.
 Un bouclier bloque la prochaine compétence ennemie, puis se recharge en 60 s. / Tant qu'il est actif, ta puissance magique augmente de 15 %.
 Aux mages fragiles qui meurent dès qu'un contrôle les touche.
 Quand un mage ou un contrôle adverse te vise en premier.
-#SpiritOfAmir||M|FA,SO
+#SpiritOfAmir||M|FA,SO|CP
 Fait pour la jungle : se soigner dedans, frapper fort dehors.
 Dans la jungle, tu gagnes 8 % de vol de vie magique. Hors de la jungle, 8 % de puissance magique. / Tes compétences font 12 % de dégâts en plus aux monstres.
 Aux junglers magiques.
 En premier item si tu joues un héros magique en jungle.
-#TaintedScepter||M|AS,DP
+#TaintedScepter||M|AS,DP|CP
 Réduit les soins de tous ceux que tes sorts touchent.
 Tes dégâts magiques réduisent de 45 % les soins de la cible pendant 4 s. / Tu gagnes une charge par seconde, jusqu'à 15 ; une élimination les remplit. Toucher un héros avec une compétence ajoute 1,5 dégât, plus 1 % de ta puissance magique, par charge.
 Aux mages, surtout ceux dont les sorts touchent plusieurs ennemis.
 Quand l'équipe adverse a un soigneur ou des combattants qui se soignent.
-#Timewarp||M,S|RE
+#Timewarp||M,S|RE|CP
 Réduit tes temps de recharge régulièrement, sans rien faire.
 Toutes les 8 s, la recharge de tes compétences hors ultime baisse d'une seconde.
 Aux mages qui veulent lancer leurs sorts le plus souvent possible.
 Quand ton héros a de longues recharges et manque de mana.
-#Voidbinder|Lieur du vide|M|DP
+#Voidbinder|Lieur du vide|M|DP|CP
 Tes sorts brûlent la cible, de plus en plus fort quand elle est blessée.
 Une compétence qui blesse ajoute 30 dégâts, plus 6 % de ta puissance magique, en 3 s (65 % de plus aux monstres). / Contre un héros, cette brûlure peut doubler selon les PV qui lui manquent.
 Aux mages à dégâts continus, et aux junglers magiques.
@@ -153,7 +153,7 @@ Des PV, de la ténacité et des dégâts magiques qui montent pendant le combat.
 Blesser un héros avec des dégâts magiques augmente tes dégâts magiques de 2 % pendant 4,5 s, jusqu'à 6 fois, mais une seule fois par seconde. / Tu gagnes de la puissance magique égale à 5 % de tes PV.
 Aux mages de mêlée et aux tanks magiques.
 Quand tu dois rester au milieu du combat et que les contrôles te gênent.
-#WraithLeggings||M|BU,MO
+#WraithLeggings||M|BU,MO|CP
 Achève les ennemis blessés, et te fait courir plus vite.
 Contre un héros sous 40 % de PV, tes compétences infligent 12 % de dégâts magiques en plus.
 Aux mages qui tuent vite des cibles fragiles.
@@ -163,22 +163,22 @@ Rapporte plus d'or, mais se casse si tu meurs.
 Tu infliges 5 % de dégâts en plus aux monstres et sbires. / Tuer rapporte de l'or en plus : 5 par unité, 15 par chef de camp ou sbire de siège, 40 par héros. / L'item est détruit si tu meurs, et se revend 450 pièces d'or.
 Aux carrys et junglers sûrs de ne pas mourir.
 Très tôt, si ta voie est calme. À éviter si tu risques de mourir.
-#Ashbringer||T,C|RE,CR
+#Ashbringer||T,C|RE,CR|CP
 Tes attaques de base rechargent tes compétences.
 Chaque attaque de base réduit de 8 % la recharge en cours de tes compétences hors ultime (4 % si la cible n'est pas un héros). Un coup critique réduit 1,5 fois plus. Une compétence ne peut déclencher l'effet qu'une fois.
 Aux tireurs et combattants qui ont besoin de leurs compétences autant que de leurs attaques.
 Quand tes compétences sont fortes mais longues à revenir.
-#CursedRing||T,M|IM
+#CursedRing||T,M|IM|BA
 Énormément de vitesse d'attaque, mais des coups plus faibles.
 Ta vitesse d'attaque totale est multipliée par 1,2, et tes attaques de base font 25 % de dégâts en moins. / Ta limite passe de 3 à 4 attaques par seconde. / Un seul item maudit à la fois.
 Aux héros qui empilent les effets « à l'impact », déclenchés à chaque coup.
 Quand tu as déjà deux ou trois items à l'impact. Mauvais avec un build de coups critiques.
-#Demolisher||T|AT,CR
+#Demolisher||T|AT,CR|BA
 Fait passer tes attaques à travers l'armure.
 Tu ignores 25 % de l'armure physique. / Tes attaques de base et coups critiques ignorent en plus 30 % de l'armure physique bonus.
 Aux tireurs, dont les dégâts viennent des attaques de base.
 Dès qu'un ou deux ennemis ont acheté beaucoup d'armure physique.
-#DustDevil||T|MO,CR
+#DustDevil||T|MO,CR|BA
 Attaquer un héros te rend de plus en plus rapide.
 Chaque attaque sur un héros donne 3 % de vitesse d'attaque pendant 3 s, jusqu'à 5 fois. À 5 charges, tu gagnes 12 % de vitesse de déplacement. Un coup critique compte double.
 Aux tireurs qui bougent sans arrêt en tirant.
@@ -188,77 +188,77 @@ Un bouclier de secours pour les tireurs.
 Sous 40 % de PV, tu gagnes un bouclier de 350 à 750 selon ton niveau pendant 4 s (recharge 90 s).
 Aux tireurs que les assassins prennent pour cible.
 Quand tu meurs avant d'avoir pu tirer, ou que les contrôles t'attrapent.
-#Imperator||T|CR
+#Imperator||T|CR|BA
 Tes coups critiques font beaucoup plus mal.
 Tes coups critiques infligent 30 % de dégâts en plus.
 Aux tireurs qui ont déjà plusieurs items de coup critique.
 En troisième item ou plus tard, quand tu as déjà au moins 40 % de chance de coup critique.
-#Kingsbane||T,C|IM
+#Kingsbane||T,C|IM|BA
 Chaque attaque ajoute des dégâts, et le bonus grandit tant que tu touches.
 Chaque attaque de base ajoute 25 dégâts, +4 à chaque héros touché, jusqu'à 80. Le bonus retombe après 2,5 s sans toucher de héros.
 Aux héros qui attaquent très vite, tireurs comme combattants.
 Quand tu peux frapper longtemps sans t'arrêter, en début de build à l'impact.
-#LightningHawk||T|PO,CO,CR
+#LightningHawk||T|PO,CO,CR|BA
 Un tir chargé qui fait mal et ralentit.
 Te déplacer et attaquer remplit une jauge. À 100, ta prochaine attaque de base inflige 40 dégâts, plus 20 % de ta puissance physique, et ralentit de 20 % pendant 0,75 s.
 Aux tireurs qui harcèlent, se replacent, puis tirent à nouveau.
 Quand tu veux gagner les petits échanges sur ta voie.
-#Necrosis||T|UL,CR
+#Necrosis||T|CR|UL
 Ton ultime revient plus vite et fait plus mal.
 Tu gagnes 25 d'accélération d'ultime. / Ton ultime inflige 15 % de dégâts en plus.
 Aux tireurs dont l'ultime fait de gros dégâts.
 Quand ton ultime décide de tes combats.
-#NuclearRounds||T|CR,BU
+#NuclearRounds||T|CR,BU|CP
 Tes chances de coup critique renforcent aussi tes compétences.
 Tes compétences infligent 10 à 20 % de dégâts en plus, selon ta chance de coup critique.
 Aux tireurs qui font mal aussi avec leurs compétences.
 En premier item, si tu utilises beaucoup tes compétences entre les tirs.
-#OnixianQuiver||T,C|ZO,CR
+#OnixianQuiver||T,C|ZO,CR|BA
 À distance, chaque attaque lance deux petits projectiles en plus.
 À distance, chaque attaque lance 2 projectiles de plus, qui infligent 10 à 35 % de ta puissance physique selon la distance. Ils peuvent être critiques et te soigner. / Au corps à corps, à la place : ta chance de coup critique totale augmente de 25 % de sa valeur, et tu subis 1 % de dégâts en moins par tranche de 10 % de PV manquants.
 Aux tireurs qui affrontent des groupes, et à quelques combattants de coup critique.
 Quand les ennemis se battent collés les uns aux autres.
-#PlasmaBlade||T,M|CR,IM
+#PlasmaBlade||T,M|CR,IM|BA
 Pour les héros qui font des dégâts physiques et magiques à la fois.
 Chaque attaque de base sur un héros donne 4 % de chance de coup critique pendant 3 s, jusqu'à 5 fois.
 Aux héros hybrides, dont les attaques ou compétences utilisent les deux puissances.
 Quand ton héros profite vraiment des deux puissances. Sinon, la moitié de l'item est perdue.
-#Resolution||T,A|EV,IM
+#Resolution||T,A|EV,IM|BA
 Transforme ton mana en dégâts d'attaque.
 Chaque attaque de base ajoute 2,5 % de ton mana en dégâts. / Tuer donne du mana max : 4 par unité, 15 par chef de camp, jusqu'à 400. Au maximum, tu gagnes de la puissance physique égale à 2,5 % de ton mana.
 Aux héros physiques qui lancent beaucoup de compétences et manquent de mana.
 En premier item, pour accumuler le mana dès le début.
-#Ruination||T|DP,CR
+#Ruination||T|DP,CR|BA
 Un saignement qui vide le mana et fait des dégâts bruts.
 Une attaque pose un saignement : il vide 30 de mana, plus 8 % du mana max, en 4 s, et inflige en dégâts bruts 80 % du mana vidé (recharge 15 s). / Blesser la cible avec une compétence prolonge le saignement.
 Aux tireurs qui touchent avec leurs compétences juste après un tir.
 Contre des mages ou des supports qui vivent de leur mana. Inutile contre un héros sans mana.
-#Scattershot||T|ZO,CR
+#Scattershot||T|ZO,CR|BA
 Tes tirs rebondissent vers d'autres ennemis.
 Une attaque fait partir 2 projectiles de la cible vers les ennemis les plus proches (recharge 0,65 s). Chacun inflige 40 % de ta puissance physique, applique à moitié les effets à l'impact et peut être critique. Ils font 1,7 fois plus de dégâts aux sbires.
 Aux tireurs qui veulent toucher toute l'équipe adverse.
 Pour nettoyer vite les vagues de sbires et peser dans les combats d'équipe.
-#SkySplitter||T,C|AT,IM,SO
+#SkySplitter||T,C|AT,IM,SO|BA
 Tes attaques retirent une part des PV actuels de la cible.
 Chaque attaque de base ajoute 5 % des PV actuels de la cible (3,5 % à distance), au moins 12 dégâts.
 Aux tireurs et combattants qui attaquent vite.
 Tôt dans la partie contre des ennemis avec beaucoup de PV : plus ils sont en bonne santé, plus tu fais mal.
-#Solaris||T,C|IM,CR,SO
+#Solaris||T,C|IM,CR,SO|BA
 Après chaque compétence, une attaque renforcée qui te soigne.
 Lancer une compétence renforce ta prochaine attaque de base dans les 4 s : 45 dégâts, plus 35 % de ta puissance physique (recharge 1,5 s). Elle peut être critique et te rend 50 % des dégâts.
 Aux tireurs qui alternent compétence et tir.
 Quand ton héros a des compétences courtes et que tu veux tenir sur ta voie.
-#Spectra||T,C|IM
+#Spectra||T,C|IM|BA
 Toutes les trois attaques, un gros coup en plus.
 Toutes les 3 attaques en 3 s : 60 dégâts, plus 3 par niveau, jusqu'à 1,75 fois plus si la cible est blessée.
 Aux héros très rapides à l'attaque.
 En premier item d'un build à l'impact, pour des dégâts immédiats.
-#StormBreaker|Brise-tempête|T,M|ZO,IM
+#StormBreaker|Brise-tempête|T,M|ZO,IM|BA
 Un éclair chargé qui saute d'ennemi en ennemi.
 Te déplacer et attaquer remplit une jauge. À 100, ta prochaine attaque lance un éclair qui touche jusqu'à 7 cibles : 70 dégâts, plus 20 % de ta puissance physique, et il applique les effets à l'impact.
 Aux héros à l'impact ou hybrides qui veulent toucher plusieurs cibles.
 Pour nettoyer les vagues et blesser les ennemis cachés derrière leurs sbires.
-#TaintedRounds||T|AS,CR
+#TaintedRounds||T|AS,CR|BA
 Tes tirs réduisent les soins de la cible.
 Tes attaques de base réduisent de 45 % les soins de la cible pendant 3 s. / Elles ajoutent 10 % de ta puissance physique, plus 20 % de tes dégâts bonus, et jusqu'à deux fois plus quand la cible est presque morte.
 Aux tireurs, sur leurs attaques de base.
@@ -273,7 +273,7 @@ Exécute les héros presque morts.
 Faire passer un héros sous 5 % de PV le tue aussitôt.
 Aux tireurs et assassins qui veulent être sûrs de finir leur cible.
 Quand tes cibles s'échappent ou sont sauvées de justesse par un soin.
-#Viper||T,A|AT,IM
+#Viper||T,A|AT,IM|BA,CP
 Tes coups rongent l'armure, puis font plus mal.
 Blesser un héros réduit son armure physique de 4,5 % pendant 3 s, jusqu'à 6 fois. / Une fois au maximum, tes compétences et effets à l'impact lui font 10 % de dégâts en plus.
 Aux tireurs et assassins qui frappent souvent la même cible.

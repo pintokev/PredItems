@@ -22,6 +22,7 @@ export function compiler({ refaireEmpreintes = [] } = {}) {
       if (!parId.has(id)) erreurs.push(`${f} : item inconnu ${id}`);
       if (textes[id]) erreurs.push(`${f} : ${id} en double`);
       const t = { resume: l[0], effet: l[1] && l[1] !== '-' ? saut(l[1]) : [], pour: liste(entete[1]).map((x) => PROFILS[x] || erreurs.push(`${id} : profil ${x}`)), tags: liste(entete[2]) };
+      if (entete[3]) t.renforce = liste(entete[3]).filter((x) => x !== '-');
       if (entete[0]) t.fr = entete[0];
       if (l[2]) t.qui = l[2];
       if (l[3]) t.quand = l[3];

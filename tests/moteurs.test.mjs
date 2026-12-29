@@ -84,6 +84,19 @@ test('filtres cumulés : identiques à un calcul indépendant', () => {
   assert.deepEqual(filtrer(D, { ...FILTRES_VIDES, heros: 'Grux' }).map((i) => i.id).sort(), src.synergies.Grux.items.map((s) => s.id).sort());
   const deux = filtrer(D, { ...FILTRES_VIDES, tags: ['AS'], heros: 'Grux' }).map((i) => i.id); assert.deepEqual(deux, ['TaintedBlade']);
 });
+test('filtre « ce que l’effet renforce » : juste, et jamais trompé par un effet subi', () => {
+  const ids = (...renforce) => filtrer(D, { ...FILTRES_VIDES, renforce }).map((i) => i.id).sort();
+  assert.deepEqual(ids('UL'), ['AstralCatalyst', 'Elysia', 'GiantsRing', 'Necrosis', 'Overseer', 'QuantumCore', 'SpearOfDesolation', 'TruesilverBracelet', 'Tyranny']);
+  assert.deepEqual(ids('AL'), ['Alternata', 'Alternator']); assert.deepEqual(ids('AL', 'UL'), []);
+  // Tout item dont une attaque de base réussie déclenche l'effet y est ; ceux qui réagissent aux coups reçus ou bloquent un sort n'y sont pas.
+  const BA = ids('BA'), CP = ids('CP'), texte = (i) => i.effets.map((e) => [e.condition, e.texte].join(' ')).join(' ');
+  for (const i of src.jeu.items) if (/empower your next basic attack|on successful basic attacks?:[^/]*deal/i.test(texte(i))) assert.ok(BA.includes(i.id), i.id);
+  for (const i of src.jeu.items) if (/abilities deal|reduce your (other current |non-ultimate |basic ability )/i.test(texte(i))) assert.ok(CP.includes(i.id), i.id);
+  for (const id of ['BarbedPauldron', 'HornedPlate', 'TaintedGuard', 'Frostguard', 'HexboundBracers', 'WardensFaith']) assert.ok(!BA.includes(id), id);
+  for (const id of ['Mesmer', 'Spellbreaker', 'Silentium']) assert.ok(!CP.includes(id), id);
+  assert.deepEqual(ids('BA', 'CP'), BA.filter((x) => CP.includes(x))); assert.ok(ids('BA', 'CP').includes('Infernum'));
+  assert.deepEqual(filtrer(D, { ...FILTRES_VIDES, renforce: ['UL'], stats: ['MAGICAL_POWER'] }).map((i) => i.id).sort(), ids('UL').filter((x) => src.jeu.items.find((i) => i.id === x).stats.MAGICAL_POWER));
+});
 test("admin : nom, synergie modifiée, retirée, ajoutée ; la correction survit et n'est jamais « à revoir »", () => {
   const c = { noms: { Rebirth: 'Seconde chance' }, synergies: { Grux: { Rapture: { note: 1, comp: 'DoublePain', pourquoi: 'Mon explication à moi.', avec: [] }, Citadel: null, Rebirth: { note: 3, comp: 'Stampede', pourquoi: 'Ajout personnel.', avec: [] } } } };
   const E = fusionner({ ...src, corrections: c }), l = E.heros.get('Grux').items;

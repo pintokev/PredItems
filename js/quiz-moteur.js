@@ -104,7 +104,9 @@ export function creerSeance({ items, tous, imposees = [], progres, types = Objec
   };
 }
 
-const partage = (a, b) => a.tags.filter((t) => b.tags.includes(t)).length + (a.pour[0] === b.pour[0] ? 1.5 : 0) + Object.keys(a.stats).filter((s) => b.stats[s]).length * 0.4 + (a.genre === b.genre ? 1 : 0) + (a.eternel && a.eternel === b.eternel ? 2 : 0);
+// Deux items qui renforcent l'ultime, ou la compétence alternative, répondent au même besoin.
+const besoins = (i) => [...i.tags, ...i.renforce.filter((r) => r === 'UL' || r === 'AL')];
+const partage = (a, b) => besoins(a).filter((t) => besoins(b).includes(t)).length + (a.pour[0] === b.pour[0] ? 1.5 : 0) + Object.keys(a.stats).filter((s) => b.stats[s]).length * 0.4 + (a.genre === b.genre ? 1 : 0) + (a.eternel && a.eternel === b.eternel ? 2 : 0);
 
 // Mauvaises réponses : au début elles n'ont rien à voir, puis elles se ressemblent de plus en plus.
 export function leurres(item, candidats, niv, alea, n = 3, texte = (i) => i.id) {
@@ -131,7 +133,7 @@ export function fabriquer(i, type, tous, niv = 0, alea = Math.random) {
   }
   if (type === 'quand') {
     // On écarte les items qui répondent au même besoin : leur réponse serait juste aussi.
-    return bloc("Dans quelle situation l'acheter ?", 'phrase', (x) => x.quand, memes.filter((x) => typesPossibles(x).includes('quand') && !x.tags.some((t) => i.tags.includes(t))));
+    return bloc("Dans quelle situation l'acheter ?", 'phrase', (x) => x.quand, memes.filter((x) => typesPossibles(x).includes('quand') && !besoins(x).some((t) => besoins(i).includes(t))));
   }
   const avecStats = Object.keys(i.stats).length > 0 && alea() < 0.45;
   if (avecStats) return { ...bloc('Quelles statistiques donne-t-il ?', 'phrase', (x) => ligneStats(x.stats), memes.filter((x) => Object.keys(x.stats).length)), variante: 'stats' };

@@ -9,7 +9,7 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
     const t = textes[b.id] || {};
     items.set(b.id, {
       ...b, genre: genre(b), fr: nomsAdmin[b.id] || t.fr || b.en, nomOfficiel: !!t.duJeu, nomCorrige: !!nomsAdmin[b.id], traduit: !!(nomsAdmin[b.id] || t.fr),
-      resume: t.resume, effet: t.effet || [], pour: t.pour || [], tags: t.tags || [], qui: t.qui, quand: t.quand,
+      resume: t.resume, effet: t.effet || [], pour: t.pour || [], tags: t.tags || [], renforce: t.renforce || [], qui: t.qui, quand: t.quand,
       aRevoir: !!(t.resume && t.emp && t.emp !== b.empEffet), aTraduire: !t.resume && b.effets.some((e) => e.texte), heros: [],
     });
   }
@@ -38,7 +38,7 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
   const atout = (b, genre, plus) => {
     const t = atouts.atouts?.[b.id] || {}, fr = nomsAdmin[b.id] || t.fr || b.en;
     const a = { ...b, genre, dossier: genre === 'eternel' ? 'eternels' : 'atouts', fr, nomOfficiel: false, nomCorrige: !!nomsAdmin[b.id], traduit: !!(nomsAdmin[b.id] || t.fr), effet: t.effet || [], resume: t.resume || (t.effet || []).join(' ') || b.texte,
-      qui: t.qui, quand: t.quand, pour: t.pour || [], conseille: !!t.conseille, aRevoir: !!(t.emp && t.emp !== b.emp), aTraduire: !t.effet, tags: [], stats: {}, vers: [], effets: [{ texte: b.texte }], heros: [], ...plus };
+      qui: t.qui, quand: t.quand, pour: t.pour || [], conseille: !!t.conseille, aRevoir: !!(t.emp && t.emp !== b.emp), aTraduire: !t.effet, tags: [], renforce: [], stats: {}, vers: [], effets: [{ texte: b.texte }], heros: [], ...plus };
     a.cherche = sansAccent(`${a.fr} ${a.en} ${t.fr || ''}`); parId.set(a.id, a); return a;
   };
   for (const e of jeu.eternels || []) {
@@ -71,7 +71,7 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
   return { version: jeu.version, sortie: jeu.sortie, notes: jeu.notes, items, heros, atouts: parId, eternels, nouveautes, lexique, corrections };
 }
 
-export const FILTRES_VIDES = { q: '', stats: [], profils: [], heros: '', tags: [], prix: '', raretes: [], genres: [] };
+export const FILTRES_VIDES = { q: '', stats: [], profils: [], heros: '', renforce: [], tags: [], prix: '', raretes: [], genres: [] };
 export const PRIX = { a: ['Moins de 1 000', 0, 999], b: ['1 000 à 2 000', 1000, 2000], c: ['2 001 à 2 900', 2001, 2900], d: ['Plus de 2 900', 2901, Infinity] };
 
 // Les filtres se cumulent : un item doit respecter tous les groupes choisis.
@@ -85,6 +85,7 @@ export function filtrer(D, f) {
     && f.stats.every((s) => i.stats[s])
     && (!f.profils.length || f.profils.some((p) => i.pour.includes(p)))
     && (!duHeros || duHeros.has(i.id))
+    && f.renforce.every((r) => i.renforce.includes(r))
     && f.tags.every((t) => i.tags.includes(t))
     && (!f.prix || (i.total >= PRIX[f.prix][1] && i.total <= PRIX[f.prix][2]))
     && (!f.raretes.length || f.raretes.includes(i.rarete))

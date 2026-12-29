@@ -33,9 +33,11 @@ export const GENRES = { fini: 'Items finis', composant: 'Composants', blason: 'B
 export const UTILITES = {
   AS: 'Anti-soin', AT: 'Anti-armure et anti-PV', AB: 'Anti-bouclier', RP: 'Résister au physique', RM: 'Résister à la magie', PU: 'Échapper aux contrôles',
   SU: 'Survivre', SO: 'Se soigner', EQ: "Aider l'équipe", MO: 'Se déplacer', CO: 'Contrôler, ralentir', ZO: 'Dégâts de zone', BU: 'Gros dégâts rapides',
-  DP: 'Dégâts dans la durée', IM: "Effets à l'impact", CR: 'Coups critiques', PO: 'Harceler de loin', RE: 'Recharger plus vite', UL: 'Renforcer son ultime',
+  DP: 'Dégâts dans la durée', IM: "Effets à l'impact", CR: 'Coups critiques', PO: 'Harceler de loin', RE: 'Recharger plus vite',
   EV: 'Grandir avec la partie', FA: 'Farm et or',
 };
+// Ce que l'effet d'un item rend plus fort, plus rapide, ou complète d'un bonus. Aucun item du jeu ne vise la compétence principale ou secondaire.
+export const RENFORCE = { BA: 'Attaques de base', CP: 'Compétences', AL: 'Compétence alternative', UL: 'Ultime' };
 export const NOTES = { 3: 'Excellent', 2: 'Bon', 1: 'Selon la partie' };
 export const TOUCHES = { BASIC: 'Attaque de base', PRIMARY: 'Principale', SECONDARY: 'Secondaire', ALTERNATE: 'Alternative', ULTIMATE: 'Ultime', PASSIVE: 'Passif' };
 

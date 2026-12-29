@@ -1,7 +1,7 @@
 import { app, rangement } from '../etat.js';
 import { h, imgItem, imgHeros, riche, feuille, puces, remplir } from '../dom.js';
 import { filtrer, FILTRES_VIDES, PRIX } from '../fusion.js';
-import { sansAccent, STATS, ORDRE_STATS, PROFILS, RARETES, GENRES, UTILITES, NOTES, nombre, valeurStat, statsTriees, enumerer, ligneStats } from '../termes.js';
+import { sansAccent, STATS, ORDRE_STATS, PROFILS, RARETES, GENRES, UTILITES, RENFORCE, NOTES, nombre, valeurStat, statsTriees, enumerer, ligneStats } from '../termes.js';
 import { statsListe } from './quiz.js';
 import { boutonNom } from './admin.js';
 import { detailItem, effetComp, nomComp } from './detail.js';
@@ -32,6 +32,7 @@ const resumeFiltres = () => {
   for (const s of F.stats) o.push([STATS[s].nom, () => (F.stats = F.stats.filter((x) => x !== s))]);
   for (const p of F.profils) o.push([PROFILS[p], () => (F.profils = F.profils.filter((x) => x !== p))]);
   if (F.heros) o.push([`Pour ${app.D.heros.get(F.heros)?.nom}`, () => (F.heros = '')]);
+  for (const x of F.renforce) o.push([RENFORCE[x], () => (F.renforce = F.renforce.filter((y) => y !== x))]);
   for (const t of F.tags) o.push([UTILITES[t], () => (F.tags = F.tags.filter((x) => x !== t))]);
   if (F.prix) o.push([PRIX[F.prix][0], () => (F.prix = '')]);
   for (const r of F.raretes) o.push([RARETES[r], () => (F.raretes = F.raretes.filter((x) => x !== r))]);
@@ -70,6 +71,7 @@ function ouvrirFiltres(dessiner) {
   const tracer = () => {
     const n = filtrer(app.D, F).length;
     corps.replaceChildren(
+      h('div', h('h3', "Ce que l'effet renforce"), puces("Ce que l'effet renforce", Object.entries(RENFORCE), F.renforce, basculer('renforce'))),
       h('div', h('h3', 'Utilité'), puces('Utilité', Object.entries(UTILITES), F.tags, basculer('tags'))),
       h('div', h('h3', 'Statistiques'), puces('Statistiques', ORDRE_STATS.filter((s) => [...app.D.items.values()].some((i) => i.stats[s])).map((s) => [s, STATS[s].nom]), F.stats, basculer('stats'))),
       h('div', h('h3', 'Classe'), puces('Classe', Object.entries(PROFILS), F.profils, basculer('profils'))),

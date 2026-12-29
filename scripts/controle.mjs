@@ -3,7 +3,7 @@
 import { existsSync, statSync } from 'node:fs';
 import { chemin, lire } from './commun.mjs';
 import { fusionner } from '../js/fusion.js';
-import { STATS, UTILITES, PROFILS } from '../js/termes.js';
+import { STATS, UTILITES, RENFORCE, PROFILS } from '../js/termes.js';
 import { comparerNombres } from './nombres.mjs';
 
 const robot = process.argv.includes('--robot'), erreurs = [], avertis = [];
@@ -15,6 +15,8 @@ const vide = (t) => !t || !String(t).trim();
 const liens = (t, qui) => { for (const m of String(t).matchAll(/\[\[(.*?)\]\]/g)) if (!D.items.has(m[1])) erreur(`${qui} : cite l'item inconnu ${m[1]}`); };
 
 // ---------- Items ----------
+// « Ce que l'effet renforce » doit s'appuyer sur le texte du jeu, et être décidé dès que ce texte parle d'attaques ou de compétences.
+const PREUVES = { BA: /basic attack|on-hit|critical|attack/i, CP: /abilit|cooldown/i, AL: /alternat/i, UL: /ultimate/i }, EN_PARLE = /abilit|basic attack|on-hit|ultimate|critical|attack speed|cooldown/i;
 for (const i of D.items.values()) {
   image('items', i.icone, i.en);
   if (vide(i.en)) erreur(`${i.id} : nom anglais absent`);
@@ -23,6 +25,9 @@ for (const i of D.items.values()) {
   if (!i.effet?.length || i.effet.some(vide)) { if (i.effets.some((e) => e.texte)) manque(`${i.en} : effet français absent`); }
   if (vide(i.qui) || vide(i.quand)) manque(`${i.en} : « à qui » ou « quand » absent`);
   for (const t of i.tags) if (!UTILITES[t]) erreur(`${i.en} : utilité inconnue ${t}`);
+  const texteJeu = i.effets.map((e) => [e.condition, e.texte].join(' ')).join(' ');
+  if (EN_PARLE.test(texteJeu) && !textes[i.id]?.renforce) manque(`${i.en} : « ce que l'effet renforce » à décider`);
+  for (const r of i.renforce) if (!RENFORCE[r] || !PREUVES[r].test(texteJeu)) erreur(`${i.en} : « renforce ${r} » ne correspond pas au texte du jeu`);
   for (const p of i.pour) if (!PROFILS[p]) erreur(`${i.en} : profil inconnu ${p}`);
   for (const [s, v] of Object.entries(i.stats)) if (!STATS[s] || !Number.isFinite(v)) erreur(`${i.en} : statistique ${s} illisible`);
   liens([i.resume, ...(i.effet || []), i.qui, i.quand].join(' '), i.en);
