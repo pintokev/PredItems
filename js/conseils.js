@@ -1,5 +1,5 @@
 // Moteur du créateur de build : totaux, suggestions, alertes, ordre d'achat, héros compatibles. Sans dépendance au navigateur.
-import { STATS, enumerer, partitif, statsTriees, ROLES } from './termes.js';
+import { STATS, enumerer, partitif, statsTriees, ROLES, EN_ROLE } from './termes.js';
 
 export const NIVEAU_MAX = 18;
 const PHYS = ['PHYSICAL_POWER', 'PHYSICAL_PENETRATION'], MAG = ['MAGICAL_POWER', 'MAGICAL_PENETRATION', 'MAGICAL_LIFESTEAL'];
@@ -89,14 +89,38 @@ function raisonAuto(D, h, item) {
   return `${debut} ${item.resume}`.trim();
 }
 
-export function suggerer(D, h, choisis, n = 6) {
+// ---------- Rôle ----------
+// Un build ne garde son rôle que s'il diffère du rôle habituel du héros : les anciens liens restent valables.
+export const roleDe = (h, b) => b.role || h.roles[0] || null;
+export const garderRole = (h, role) => (ROLES[role] && role !== h.roles[0] ? role : null);
+// En changeant de héros, on garde le rôle si le nouveau le joue aussi.
+export const roleAvec = (D, b, autre) => { const r = roleDe(D.heros.get(b.heros), b); return autre.roles.includes(r) ? garderRole(autre, r) : null; };
+export const conseilRole = (D, role, id) => D.roles[role]?.items.get(id) || null;
+// L'item du guide sert-il à CE héros ? Il l'a dans ses conseils, ou il en a l'usage : le bon type de puissance, et la capacité que l'item demande.
+export function utileAuRole(D, h, role, item) {
+  const r = conseilRole(D, role, item.id), c = compatibilite(D, h, item);
+  if (!r) return null;
+  if (c.conseille || (item.genre === 'blason' && r.force === 3)) return r;
+  const w = profilStats(D, h), puissances = ['PHYSICAL_POWER', 'MAGICAL_POWER'].filter((s) => item.stats[s]);
+  return (item.genre === 'blason' || c.score >= 28) && (!r.besoin || h.profil[r.besoin]) && (!puissances.length || puissances.some((s) => (w[s] || 0) >= 0.3)) ? r : null;
+}
+// Un item du guide passe devant s'il convient aussi au héros ; ce qui est fait pour un autre rôle recule.
+export function poidsRole(D, h, role, item, { conseille }) {
+  if (!D.roles[role]) return 0;
+  if (conseilRole(D, role, item.id)) { const r = utileAuRole(D, h, role, item); if (r?.force === 3 && item.genre === 'blason') return 100; return r ? (conseille ? [0, 8, 30, 34] : [0, 12, 40, 44])[r.force] : 0; }
+  const ailleurs = Math.max(0, ...Object.keys(D.roles).map((k) => conseilRole(D, k, item.id)?.force || 0));
+  // En support, l'or manque : les items chers attendent.
+  return (ailleurs === 3 ? -40 : conseilRole(D, 'SUPPORT', item.id)?.force === 2 ? -16 : 0) - (role === 'SUPPORT' ? Math.max(0, (item.total - 2400) / 25) : 0);
+}
+
+export function suggerer(D, h, choisis, n = 6, role = null) {
   const tags = new Set(choisis.flatMap((i) => i.tags)), effets = new Set(choisis.flatMap((i) => i.effets.map((e) => e.nom)).filter(Boolean));
   const critique = sommeItems(choisis).CRITICAL_CHANCE || 0;
   const liste = [];
   for (const i of D.items.values()) {
     if (i.genre !== 'fini' || i.evolue || choisis.some((c) => incompatibles(c, i))) continue;
     const c = compatibilite(D, h, i);
-    let score = c.score; const avec = [];
+    let score = c.score + poidsRole(D, h, role, i, c); const avec = [];
     for (const x of choisis) {
       const cx = h.items.find((k) => k.id === x.id);
       if (cx?.avec.includes(i.id) || c.conseille?.avec.includes(x.id)) avec.push(x);
@@ -112,13 +136,13 @@ export function suggerer(D, h, choisis, n = 6) {
     if (i.stats.ATTACK_SPEED && totaux(h, NIVEAU_MAX, [...choisis, i]).DEPASSE) score -= 60;
     if (i.id === 'CursedRing' && choisis.filter((x) => x.tags.includes('IM')).length < 2) score -= 25;
     if (score < 30) continue;
-    liste.push({ item: i, score, note: c.conseille?.note || 0, comp: c.conseille?.comp, avec, raison: c.conseille ? c.conseille.pourquoi : raisonAuto(D, h, i), auto: !c.conseille });
+    liste.push({ item: i, score, note: c.conseille?.note || 0, comp: c.conseille?.comp, avec, raison: c.conseille ? c.conseille.pourquoi : raisonAuto(D, h, i), auto: !c.conseille, role: utileAuRole(D, h, role, i)?.raison || null });
   }
   return liste.sort((a, b) => b.score - a.score || a.item.total - b.item.total).slice(0, n);
 }
 
 // ---------- Alertes ----------
-export function alertes(D, h, blason, items) {
+export function alertes(D, h, blason, items, role = null) {
   const l = [], tous = [...(blason ? [blason] : []), ...items];
   const dire = (genre, texte, ids = []) => l.push({ genre, texte, ids });
   for (let a = 0; a < items.length; a++) for (let b = a + 1; b < items.length; b++) if (incompatibles(items[a], items[b])) {
@@ -136,6 +160,10 @@ export function alertes(D, h, blason, items) {
       const w = profilStats(D, h), [a, b] = ['PHYSICAL_POWER', 'MAGICAL_POWER'], peu = [[a, b], [b, a]].find(([x, y]) => i.stats[x] && !i.stats[y] && (w[x] || 0) < 0.12 && (w[y] || 0) >= 0.4);
       if (peu) dire('conseil', `${i.fr} : ${h.nom} profite peu de la ${nom(peu[0])}. Ses meilleurs items donnent plutôt de la ${nom(peu[1])}.`, [i.id]);
     }
+  }
+  if (D.roles[role]) {
+    for (const i of tous) { const r = !conseilRole(D, role, i.id) && Object.keys(D.roles).find((k) => conseilRole(D, k, i.id)?.force === 3); if (r) dire('conseil', `${i.fr} sert surtout ${EN_ROLE[r].replace(/^./, (l) => l.toLowerCase())} : ${conseilRole(D, r, i.id).raison}`, [i.id]); }
+    if (role === 'SUPPORT' && blason && !conseilRole(D, role, blason.id)) dire('conseil', `En support, prends plutôt un blason qui donne la Solstone : une balise de plus pour ton équipe.`, [blason.id]);
   }
   const soin = items.filter((i) => i.tags.includes('AS'));
   if (soin.length > 1) dire('doublon', `${enumerer(soin.map((i) => i.fr))} réduisent tous les soins : cet effet ne s'additionne pas, un seul suffit.`, soin.map((i) => i.id));
@@ -167,7 +195,7 @@ export function ordreConseille(h, items) {
 }
 
 // ---------- Héros compatibles ----------
-export function autresHeros(D, h, items, n = 5) {
+export function autresHeros(D, h, items, n = 5, role = null) {
   if (items.length < 2) return [];
   const l = [];
   for (const x of D.heros.values()) {
@@ -184,7 +212,9 @@ export function autresHeros(D, h, items, n = 5) {
       : { texte: `Cherche les mêmes stats : ${enumerer(communes.map((s) => STATS[s].nom.toLowerCase().replace(/^pv/, 'PV')))}`, exemple: null };
     l.push({ heros: x, score: Math.round(Math.min(100, score)), conseilles: conseilles.map((k) => k.i), raison, perdus, roles: x.roles.map((r) => ROLES[r]).filter(Boolean) });
   }
-  return l.sort((a, b) => b.score - a.score).slice(0, n);
+  // À score proche, ceux qui jouent le même rôle d'abord.
+  const rang = (k) => k.score + (role && k.heros.roles.includes(role) ? 8 : 0);
+  return l.sort((a, b) => rang(b) - rang(a)).slice(0, n);
 }
 
 export const EMPLACEMENTS = 6;
@@ -204,7 +234,8 @@ export function placeDansBuild(D, b, i) {
 // Augment, Éternel et bénédictions sont écrits par la fin de leur identifiant : « AmbushRange,Thraex,TheKing,GoldenMane ».
 const court = (id) => (!id ? '-' : id.startsWith('Perk_') ? id.split('_').slice(2).join('_') : id.split('_').at(-1));
 export function versLien(b) {
-  const atouts = [b.augment, b.eternel, ...(b.benedictions || [])].map(court), choisis = atouts.some((a) => a !== '-');
+  const atouts = [b.augment, b.eternel, b.benedictions?.[0], b.benedictions?.[1]].map(court); if (b.role) atouts.push(b.role);
+  const choisis = atouts.some((a) => a !== '-');
   return `#/build/${b.heros}/${b.blason || '-'}/${b.items.join(',') || '-'}${b.nom || choisis ? `/${encodeURIComponent(b.nom || '-')}` : ''}${choisis ? `/${atouts.join(',')}` : ''}`;
 }
 export function depuisLien(D, p) {
@@ -215,7 +246,7 @@ export function depuisLien(D, p) {
   const c = D.items.get(blason);
   let titre = ''; try { titre = decodeURIComponent(nom || '').slice(0, 60); } catch { /* lien abîmé : on ignore le nom */ }
   if (atouts && titre === '-') titre = '';
-  const [a, e, ...b] = (atouts || '').split(','), E = (D.eternels || []).find((x) => court(x.id) === e);
-  return { heros, blason: c?.genre === 'blason' ? blason : null, items: l, nom: titre, augment: (a && H.augments.find((x) => court(x.id) === a)?.id) || null, eternel: E?.id || null,
+  const [a, e, b1, b2, role] = (atouts || '').split(','), b = [b1, b2], E = (D.eternels || []).find((x) => court(x.id) === e);
+  return { heros, blason: c?.genre === 'blason' ? blason : null, items: l, nom: titre, role: garderRole(H, role), augment: (a && H.augments.find((x) => court(x.id) === a)?.id) || null, eternel: E?.id || null,
     benedictions: [1, 2].map((n) => (E && E.benedictions.find((x) => x.place === n && court(x.id) === b[n - 1])?.id) || null) };
 }

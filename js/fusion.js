@@ -1,7 +1,7 @@
 // Assemble les chiffres du jeu, les textes rédigés et les corrections de l'admin. Aucune dépendance au navigateur.
 import { statsTriees, partitif, enumerer, genre, sansAccent, PROFILS } from './termes.js';
 
-export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, nouveautes = null, lexique = [], atouts = {} }) {
+export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, nouveautes = null, lexique = [], atouts = {}, roles = {} }) {
   const items = new Map(), heros = new Map();
   const nomsAdmin = corrections.noms || {}, synAdmin = corrections.synergies || {};
 
@@ -68,7 +68,9 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
     for (const x of liste) items.get(x.id).heros.push({ heros: H, ...x });
   }
   for (const i of items.values()) i.heros.sort((a, b) => b.note - a.note || a.heros.nom.localeCompare(b.heros.nom, 'fr'));
-  return { version: jeu.version, sortie: jeu.sortie, notes: jeu.notes, items, heros, atouts: parId, eternels, nouveautes, lexique, corrections };
+  // Ce que chaque rôle change. Un item retiré du jeu disparaît du guide.
+  const guide = Object.fromEntries(Object.entries(roles).map(([r, g]) => [r, { texte: g.texte, items: new Map(Object.entries(g.items).filter(([id]) => items.has(id))) }]));
+  return { version: jeu.version, sortie: jeu.sortie, notes: jeu.notes, roles: guide, items, heros, atouts: parId, eternels, nouveautes, lexique, corrections };
 }
 
 export const FILTRES_VIDES = { q: '', stats: [], profils: [], heros: '', renforce: [], tags: [], prix: '', raretes: [], genres: [] };

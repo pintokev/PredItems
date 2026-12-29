@@ -28,6 +28,7 @@ export const ORDRE_STATS = Object.keys(STATS);
 export const PROFILS = { ASSASSIN: 'Assassin', COMBATTANT: 'Combattant', MAGE: 'Mage', TIREUR: 'Tireur', SUPPORT: 'Support', TANK: 'Tank' };
 export const CLASSES = { TANK: 'Tank', FIGHTER: 'Combattant', MAGE: 'Mage', ASSASSIN: 'Assassin', SHARPSHOOTER: 'Tireur', SUPPORT: 'Support', EXECUTIONER: 'Exécuteur', ENCHANTER: 'Enchanteur', WARDEN: 'Protecteur', CATCHER: 'Attrapeur' };
 export const ROLES = { JUNGLE: 'Jungle', OFFLANE: 'Offlane', MIDLANE: 'Mid', CARRY: 'Carry', SUPPORT: 'Support' };
+export const EN_ROLE = { JUNGLE: 'En jungle', OFFLANE: 'En offlane', MIDLANE: 'Au mid', CARRY: 'En carry', SUPPORT: 'En support' };
 export const RARETES = { COMMON: 'Commun', UNCOMMON: 'Peu commun', RARE: 'Rare', EPIC: 'Épique', LEGENDARY: 'Légendaire' };
 export const GENRES = { fini: 'Items finis', composant: 'Composants', blason: 'Blasons', conso: 'Consommables et balises' };
 export const UTILITES = {

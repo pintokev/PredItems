@@ -43,6 +43,16 @@ export function compiler({ refaireEmpreintes = [] } = {}) {
   const lex = lignes('lexique.txt'), lexique = [];
   for (let i = 0; i < lex.length; i += 2) { const [terme, formes, en] = lex[i].split('|'); lexique.push({ terme, formes: liste(formes), en: en || '', def: lex[i + 1] }); }
 
+  // Rôles
+  const roles = {}; let R = null;
+  for (const l of lignes('roles.txt')) {
+    const c = l.slice(1).split('|');
+    if (l[0] === '@') R = roles[c[0]] = { texte: c[1], items: {} };
+    else if (l[0] !== '+' || c.length < 3 || c.length > 4 || !'123'.includes(c[1]) || (c[3] && !['soutien', 'controle', 'ruee'].includes(c[3]))) erreurs.push(`roles.txt : ligne inattendue ${l}`);
+    else if (!parId.has(c[0]) || R.items[c[0]]) erreurs.push(`roles.txt : item inconnu ou en double ${c[0]}`);
+    else R.items[c[0]] = { force: Number(c[1]), raison: c[2], ...(c[3] && { besoin: c[3] }) };
+  }
+
   // Héros et synergies
   const synergies = {};
   for (const f of readdirSync(chemin('textes')).filter((f) => /^heros-\d+\.txt$/.test(f)).sort()) {
@@ -90,6 +100,7 @@ export function compiler({ refaireEmpreintes = [] } = {}) {
   ecrire(chemin('data/textes.json'), textes, { compact: true });
   ecrire(chemin('data/lexique.json'), lexique, { compact: true });
   ecrire(chemin('data/synergies.json'), synergies, { compact: true });
+  ecrire(chemin('data/roles.json'), roles, { compact: true });
   return { textes, lexique, synergies, atouts };
 }
 

@@ -3,13 +3,13 @@
 import { existsSync, statSync } from 'node:fs';
 import { chemin, lire } from './commun.mjs';
 import { fusionner } from '../js/fusion.js';
-import { STATS, UTILITES, RENFORCE, PROFILS } from '../js/termes.js';
+import { STATS, UTILITES, RENFORCE, PROFILS, ROLES } from '../js/termes.js';
 import { comparerNombres } from './nombres.mjs';
 
 const robot = process.argv.includes('--robot'), erreurs = [], avertis = [];
 const erreur = (t) => erreurs.push(t), manque = (t) => (robot ? avertis : erreurs).push(t);
-const [jeu, textes, synergies, lexique, corrections, nouveautes, atouts] = ['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes', 'atouts'].map((f) => lire(chemin(`data/${f}.json`)));
-const D = fusionner({ jeu, textes, synergies, lexique, corrections, nouveautes, atouts });
+const [jeu, textes, synergies, lexique, corrections, nouveautes, atouts, roles] = ['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes', 'atouts', 'roles'].map((f) => lire(chemin(`data/${f}.json`)));
+const D = fusionner({ jeu, textes, synergies, lexique, corrections, nouveautes, atouts, roles });
 const image = (d, id, qui) => { const f = chemin('img', d, `${id}.webp`); if (!id || !existsSync(f) || statSync(f).size < 200) erreur(`${qui} : image absente`); };
 const vide = (t) => !t || !String(t).trim();
 const liens = (t, qui) => { for (const m of String(t).matchAll(/\[\[(.*?)\]\]/g)) if (!D.items.has(m[1])) erreur(`${qui} : cite l'item inconnu ${m[1]}`); };
@@ -32,6 +32,18 @@ for (const i of D.items.values()) {
   for (const [s, v] of Object.entries(i.stats)) if (!STATS[s] || !Number.isFinite(v)) erreur(`${i.en} : statistique ${s} illisible`);
   liens([i.resume, ...(i.effet || []), i.qui, i.quand].join(' '), i.en);
 }
+
+// ---------- Rôles ----------
+const chiffresDe = (t) => String(t).match(/\d+(?:,\d+)?/g) || [];
+for (const r of Object.keys(ROLES)) {
+  if (vide(roles[r]?.texte)) erreur(`Rôle ${r} : guide absent`);
+  for (const [id, g] of Object.entries(roles[r]?.items || {})) {
+    const i = D.items.get(id); if (!i) { manque(`Rôle ${r} : ${id} n'est plus dans le jeu`); continue; }
+    if (vide(g.raison) || !/[.]$/.test(g.raison)) erreur(`Rôle ${r}, ${i.en} : raison absente ou sans point`);
+    const connus = chiffresDe(i.effet.join(' ')); for (const n of chiffresDe(g.raison)) if (!connus.includes(n)) manque(`Rôle ${r}, ${i.en} : le chiffre ${n} n'est pas dans l'effet de l'item`);
+  }
+}
+for (const h of jeu.heros) for (const r of h.roles) if (!ROLES[r]) erreur(`${h.nom} : rôle inconnu ${r}`);
 
 // ---------- Héros ----------
 const phrases = new Map(); let total = 0;

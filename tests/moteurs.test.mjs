@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import { chemin, lire } from '../scripts/commun.mjs';
 import { fusionner, filtrer, FILTRES_VIDES } from '../js/fusion.js';
 import { creerSeance, progresVide, typesPossibles, TYPES, SUJETS, ECART_RATE, DELAIS } from '../js/quiz-moteur.js';
-import { totaux, suggerer, alertes, autresHeros, ordreConseille, versLien, depuisLien, incompatibles, placeDansBuild } from '../js/conseils.js';
+import { totaux, suggerer, alertes, autresHeros, ordreConseille, versLien, depuisLien, incompatibles, placeDansBuild, roleDe, garderRole, roleAvec, utileAuRole } from '../js/conseils.js';
+import { ROLES } from '../js/termes.js';
 
-const src = Object.fromEntries(['jeu', 'textes', 'synergies', 'lexique', 'nouveautes', 'atouts'].map((f) => [f, lire(chemin(`data/${f}.json`))]));
+const src = Object.fromEntries(['jeu', 'textes', 'synergies', 'lexique', 'nouveautes', 'atouts', 'roles'].map((f) => [f, lire(chemin(`data/${f}.json`))]));
 const D = fusionner({ ...src, corrections: { noms: {}, synergies: {} } });
 const items = [...D.items.values()], I = (id) => D.items.get(id), H = (id) => D.heros.get(id);
 let g = 7; const alea = () => { g = (g * 16807) % 2147483647; return g / 2147483647; };
@@ -131,6 +132,38 @@ test('build : suggestions compatibles et expliquées pour les 57 héros', () => 
     assert.equal(ordreConseille(h, b).length, 6);
   }
 });
+const remplir = (h, role) => { const b = []; while (b.length < 6) { const [s] = suggerer(D, h, b, 1, role); assert.ok(s, `${h.nom} ${role} : plus rien à proposer`); b.push(s.item); } return b; };
+test('rôle : un build complet, sans alerte grave, pour les 57 héros dans les 5 rôles', () => {
+  for (const h of D.heros.values()) for (const role of Object.keys(ROLES)) {
+    const b = remplir(h, role), noms = `${h.nom} ${role} : ${b.map((i) => i.id)}`;
+    assert.deepEqual(alertes(D, h, null, b, role).filter((a) => ['erreur', 'stat', 'doublon', 'trop'].includes(a.genre)).map((a) => a.texte), [], noms);
+    // Dans ses rôles habituels, le héros garde surtout des items rédigés pour lui, ou utiles à ce rôle.
+    if (h.roles.includes(role)) assert.ok(b.filter((i) => h.items.some((s) => s.id === i.id) || utileAuRole(D, h, role, i)).length >= 4, noms);
+    for (const s of suggerer(D, h, [], 12, role)) { assert.ok(s.raison.length > 30); if (s.role) assert.equal(s.role, D.roles[role].items.get(s.item.id).raison); }
+  }
+});
+test('rôle : les conseils changent vraiment, et sans rôle rien ne bouge', () => {
+  const ids = (h, role) => remplir(H(h), role).map((i) => i.id);
+  assert.ok(ids('Khaimera', 'JUNGLE').includes('MantaScythe')); assert.ok(!ids('Khaimera', 'OFFLANE').includes('MantaScythe'));
+  assert.ok(ids('Kwang', 'JUNGLE').includes('SpiritOfAmir')); assert.ok(!ids('Kwang', 'OFFLANE').includes('SpiritOfAmir')); // fait pour la jungle
+  // En support, au moins trois items d'équipe pour tous ceux qui jouent ce rôle, et un build moins cher que dans leur autre rôle.
+  const prix = (l) => l.reduce((s, i) => s + i.total, 0);
+  for (const h of [...D.heros.values()].filter((x) => x.roles.includes('SUPPORT'))) {
+    const b = remplir(h, 'SUPPORT'); assert.ok(b.filter((i) => D.roles.SUPPORT.items.has(i.id)).length >= 3, `${h.nom} : ${b.map((i) => i.id)}`);
+    for (const r of h.roles.filter((k) => k !== 'SUPPORT')) assert.ok(prix(b) < prix(remplir(h, r)), `${h.nom} ${r}`);
+  }
+  for (const h of D.heros.values()) assert.deepEqual(suggerer(D, h, [], 10).map((s) => [s.item.id, s.role]), suggerer({ ...D, roles: {} }, h, [], 10, 'JUNGLE').map((s) => [s.item.id, s.role]), h.nom);
+});
+test('rôle : blason, alertes, rôle habituel et changement de héros', () => {
+  const solstone = [...D.roles.SUPPORT.items].filter(([, g]) => g.force === 3).map(([id]) => id).sort(); assert.deepEqual(solstone, items.filter((i) => i.genre === 'blason' && !i.vers.length && /Solstone/.test(i.effet.join())).map((i) => i.id).sort());
+  const conseils = (h, blason, l, role) => alertes(D, H(h), I(blason), l.map(I), role).filter((a) => a.genre === 'conseil').map((a) => a.texte).join(' ');
+  assert.match(conseils('Riktor', 'GoblinGlue', [], 'SUPPORT'), /Solstone/); assert.doesNotMatch(conseils('Riktor', 'Florescence', [], 'SUPPORT'), /Solstone|sert surtout/);
+  assert.match(conseils('Steel', 'Florescence', [], 'OFFLANE'), /sert surtout en support/); assert.match(conseils('Kwang', 'Judgement', ['SpiritOfAmir'], 'OFFLANE'), /sert surtout en jungle/); assert.doesNotMatch(conseils('Kwang', 'Judgement', ['SpiritOfAmir'], 'JUNGLE'), /sert surtout/);
+  for (const h of D.heros.values()) { assert.ok(h.roles.length); assert.equal(roleDe(h, {}), h.roles[0]); assert.equal(garderRole(h, h.roles[0]), null); assert.equal(garderRole(h, 'NIMPORTE'), null); }
+  const autre = Object.keys(ROLES).find((r) => r !== H('Khaimera').roles[0] && H('Grux').roles.includes(r)); // le rôle suit si le nouveau héros le joue aussi
+  assert.equal(roleDe(H('Grux'), { role: roleAvec(D, { heros: 'Khaimera', role: autre }, H('Grux')) }), autre); assert.equal(roleAvec(D, { heros: 'Khaimera' }, H('Muriel')), null);
+  assert.equal(depuisLien(D, ['Khaimera', '-', '-', '-', ',,,,NIMPORTE']).role, null); assert.equal(depuisLien(D, ['Khaimera', '-', '-', '-', ',,,,OFFLANE']).role, 'OFFLANE');
+});
 test('build : alertes attendues', () => {
   const a = (h, l) => alertes(D, H(h), null, l.map(I)).map((x) => x.genre);
   assert.ok(a('Khaimera', ['Alternata']).includes('stat')); // mana sur un héros sans mana
@@ -152,15 +185,15 @@ test('totaux : Eden et Legion convertissent la vitesse d’attaque, la limite ne
 });
 test('partage : le lien redonne le même build, un lien abîmé ne casse rien', () => {
   const b = { heros: 'Grux', blason: items.find((i) => i.genre === 'blason').id, items: ['SkySplitter', 'Rapture'], nom: 'Mon build / été 100 % <b>' };
-  const rien = { augment: null, eternel: null, benedictions: [null, null] }, relire = (x) => depuisLien(D, versLien(x).replace('#/build/', '').split('/'));
+  const rien = { role: null, augment: null, eternel: null, benedictions: [null, null] }, relire = (x) => depuisLien(D, versLien(x).replace('#/build/', '').split('/'));
   assert.deepEqual(relire(b), { ...b, ...rien }); assert.deepEqual(versLien({ ...b, ...rien }), versLien(b)); // un ancien build enregistré garde le même lien
   // Augment, Éternel et bénédictions : pour les 57 héros et leurs deux choix conseillés, avec ou sans nom de build.
   for (const h of D.heros.values()) for (const a of h.augments) for (const c of h.eternels) for (const nom of ['', 'Été / 2']) {
-    const x = { heros: h.id, blason: null, items: [], nom, augment: a.id, eternel: c.eternel.id, benedictions: c.benedictions.map((k) => k.id) }; assert.deepEqual(relire(x), x);
+    for (const role of [null, ...Object.keys(ROLES).filter((r) => r !== h.roles[0])]) { const x = { heros: h.id, role, blason: null, items: [], nom, augment: a.id, eternel: c.eternel.id, benedictions: c.benedictions.map((k) => k.id) }; assert.deepEqual(relire(x), x); }
   }
-  const partiel = { ...b, augment: null, eternel: 'Eternal_Vermis', benedictions: [null, D.eternels.find((e) => e.id === 'Eternal_Vermis').benedictions.find((k) => k.place === 2).id] }; assert.deepEqual(relire(partiel), partiel);
+  const partiel = { ...b, role: null, augment: null, eternel: 'Eternal_Vermis', benedictions: [null, D.eternels.find((e) => e.id === 'Eternal_Vermis').benedictions.find((k) => k.place === 2).id] }; assert.deepEqual(relire(partiel), partiel);
   // L'augment d'un autre héros, ou une bénédiction d'un autre Éternel, est ignoré.
-  assert.deepEqual(relire({ ...b, augment: H('Khaimera').augments[0].id, eternel: 'Eternal_Vermis', benedictions: [D.eternels.find((e) => e.id === 'Eternal_Vesh').benedictions[0].id, null] }), { ...b, augment: null, eternel: 'Eternal_Vermis', benedictions: [null, null] });
+  assert.deepEqual(relire({ ...b, augment: H('Khaimera').augments[0].id, eternel: 'Eternal_Vermis', benedictions: [D.eternels.find((e) => e.id === 'Eternal_Vesh').benedictions[0].id, null] }), { ...b, role: null, augment: null, eternel: 'Eternal_Vermis', benedictions: [null, null] });
   assert.equal(depuisLien(D, ['Inconnu']), null);
   assert.deepEqual(depuisLien(D, ['Grux', 'nimporte', 'Faux,SkySplitter,SkySplitter', '%E0%A4%A'])?.items, ['SkySplitter']);
 });

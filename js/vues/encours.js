@@ -1,8 +1,8 @@
 // Le build en cours : le dernier ouvert ou commencé. On y ajoute des items depuis n'importe quelle page ; il reste sur l'appareil.
 import { app, rangement } from '../etat.js';
 import { h, imgItem, imgHeros, feuille, annoncer } from '../dom.js';
-import { versLien, depuisLien, placeDansBuild, EMPLACEMENTS } from '../conseils.js';
-import { enumerer, ligneStats, NOTES } from '../termes.js';
+import { versLien, depuisLien, placeDansBuild, utileAuRole, garderRole, roleDe, EMPLACEMENTS } from '../conseils.js';
+import { enumerer, ligneStats, NOTES, EN_ROLE } from '../termes.js';
 import { choisirHeros } from './builds.js';
 
 export const lireBuilds = () => rangement.lire('builds', []);
@@ -23,10 +23,10 @@ export function ouvrirEnCours(b) {
 }
 
 const changer = (b) => { garderEnCours(b); peindre(); };
-const nouveau = (x) => ({ heros: x.id, blason: null, items: [], nom: '', augment: null, eternel: null, benedictions: [null, null], id: null });
+export const nouveauBuild = (x, role) => ({ heros: x.id, role: garderRole(x, role), blason: null, items: [], nom: '', augment: null, eternel: null, benedictions: [null, null], id: null });
 
 function choisirBuild(faire) {
-  const B = lireEnCours(), l = lireBuilds().filter((b) => app.D.heros.has(b.heros)), autreHeros = () => choisirHeros((x) => faire(nouveau(x)), 'Un build pour quel héros ?');
+  const B = lireEnCours(), l = lireBuilds().filter((b) => app.D.heros.has(b.heros)), autreHeros = () => choisirHeros((x, role) => faire(nouveauBuild(x, role)), 'Un build pour quel héros ?');
   if (!B && !l.length) { autreHeros(); return; }
   const ligne = (b) => h('button.ligne-item', { type: 'button', 'data-choix-build': b.id, onclick: () => { d.close(); faire(b); } }, imgHeros(app.D.heros.get(b.heros), 51), h('span', h('span.nom', nomBuild(b)), h('span.sous', ` ${b.items.length} item${b.items.length > 1 ? 's' : ''} sur ${EMPLACEMENTS}`)));
   const d = feuille('Ajouter à quel build ?', [h('div.rang', h('button.bouton.or', { type: 'button', id: 'commencer-build', onclick: () => { d.close(); autreHeros(); } }, 'Nouveau build'),
@@ -67,10 +67,11 @@ export function boutonBuild(i, B = lireEnCours(), long = false) {
   const b = h('button.bouton.ajout', { type: 'button', 'data-ajout': i.id, 'data-long': long, onclick: () => toucher(i) }); habiller(b, B); return b;
 }
 
-// « Excellent sur Khaimera » : seulement si l'item fait partie des conseils pour le héros du build.
+// « Excellent sur Khaimera, utile en jungle » : ce que valent l'item pour le héros du build, et pour son rôle s'il lui convient.
 function noter(p, B) {
-  const x = B && app.D.heros.get(B.heros), s = x?.items.find((k) => k.id === p.dataset.noteBuild);
-  p.className = s ? `note note-${s.note}` : 'note'; p.textContent = s ? `${NOTES[s.note]} sur ${x.nom}` : ''; p.hidden = !s;
+  const x = B && app.D.heros.get(B.heros), i = app.D.items.get(p.dataset.noteBuild), s = x?.items.find((k) => k.id === i.id), role = x && roleDe(x, B);
+  const utile = x && utileAuRole(app.D, x, role, i) ? `utile ${EN_ROLE[role].replace(/^./, (l) => l.toLowerCase())}` : '';
+  p.className = `note note-${s?.note || 1}`; p.textContent = [s && `${NOTES[s.note]} sur ${x.nom}`, utile].filter(Boolean).join(', ').replace(/^./, (l) => l.toUpperCase()); p.hidden = !p.textContent;
 }
 export const noteBuild = (i, B) => { const p = h('p.note', { 'data-note-build': i.id }); noter(p, B); return p; };
 

@@ -11,7 +11,7 @@ import { servir } from './serveur.mjs';
 import { chemin, lire } from '../scripts/commun.mjs';
 
 const EN_LIGNE = process.env.SITE;
-const jeu = lire(chemin('data/jeu.json')), textes = lire(chemin('data/textes.json')), syn = lire(chemin('data/synergies.json')), at = lire(chemin('data/atouts.json'));
+const jeu = lire(chemin('data/jeu.json')), textes = lire(chemin('data/textes.json')), syn = lire(chemin('data/synergies.json')), at = lire(chemin('data/atouts.json')), roles = lire(chemin('data/roles.json'));
 // Ce que l'app doit afficher pour un item ou une compétence, tiré des données et non de l'app.
 const net = (t) => t.replace(/[\u00a0\u202f]/g, ' '), brut = (t) => net(t).replace(/\[\[(\w+)\]\]/g, (_, id) => textes[id].fr);
 const effetItem = (id) => (parId.get(id).effets.some((e) => e.texte) ? (textes[id].effet || []) : []).map(brut), effetComp = (h, c) => syn[h].effets[c].t.map(brut);
@@ -202,7 +202,7 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     const p = await ouvrir(taille); await p.aller('heros'); await p.getByRole('button', { name: 'Jungle', exact: true }).click(); assert.equal(await p.locator('[data-heros]').count(), jeu.heros.filter((h) => h.roles.includes('JUNGLE')).length);
     await p.getByRole('button', { name: 'Tous', exact: true }).click(); await p.locator('input[type=search]').fill('grux'); await p.locator('[data-heros=Grux]').click(); await p.getByRole('link', { name: /Créer un build/ }).click(); await p.waitForSelector('#suggestions');
     // Suggestions expliquées, qui changent avec ce qui est déjà choisi.
-    const s1 = await p.locator('[data-suggestion]').evaluateAll((l) => l.map((e) => e.dataset.suggestion)); assert.equal(s1.length, 5); for (const x of await p.locator('[data-suggestion] p:not(.haut):not(.comp):not(.chiffres)').allTextContents()) assert.ok(x.length > 20);
+    const s1 = await p.locator('[data-suggestion]').evaluateAll((l) => l.map((e) => e.dataset.suggestion)); assert.equal(await p.locator('#suggestions > [data-suggestion]').count(), 5); assert.ok(s1.length <= 7); assert.equal(new Set(s1).size, s1.length); for (const x of await p.locator('[data-suggestion] p:not(.haut):not(.comp):not(.chiffres)').allTextContents()) assert.ok(x.length > 20);
     for (const id of s1) { const t = net(await p.locator(`[data-suggestion=${id}]`).textContent()); for (const e of effetItem(id)) assert.ok(t.includes(e), `suggestion ${id} sans son effet`); } assert.equal(await p.locator('#competences-build [data-competence]').count(), 6);
     await p.locator(`[data-suggestion=${s1[0]}] button`).click(); const s2 = await p.locator('[data-suggestion]').evaluateAll((l) => l.map((e) => e.dataset.suggestion)); assert.ok(!s2.includes(s1[0]));
     await p.locator('.emplacement[data-place="0"]').click(); const menu = net(await p.locator('dialog').textContent()); for (const e of [...effetItem(s1[0]), brut(textes[s1[0]].quand)]) assert.ok(menu.includes(e), 'fiche absente du menu'); await p.locator('dialog').getByRole('button', { name: 'Fermer' }).click(); await p.waitForFunction(() => !document.querySelector('dialog'));
@@ -237,7 +237,8 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     const possibles = jeu.items.filter((i) => (i.type === 'CREST' ? !i.vers.length : i.rarete === 'EPIC' && !['ACTIVE', 'TRINKET'].includes(i.type))).map((i) => i.id).sort(); assert.deepEqual((await p.locator('#resultats [data-ajout]').evaluateAll((l) => l.map((e) => e.dataset.ajout))).sort(), possibles);
     // Premier ajout : on choisit le héros, et la barre apparaît.
     await bouton('Draconum').click(); await p.locator('dialog [data-heros=Khaimera]').click(); await fermee(); assert.ok(await p.locator('#barre-build').isVisible()); assert.deepEqual(await barre(), images('Draconum')); assert.equal(await etat('Draconum'), '✓ Ajouté');
-    const conseils = Object.fromEntries(syn.Khaimera.items.map((s) => [s.id, `${{ 3: 'Excellent', 2: 'Bon', 1: 'Selon la partie' }[s.note]} sur Khaimera`])); assert.deepEqual(Object.fromEntries(await p.locator('#resultats [data-note-build]:not([hidden])').evaluateAll((l) => l.map((e) => [e.dataset.noteBuild, e.textContent]))), conseils);
+    const conseils = Object.fromEntries(syn.Khaimera.items.map((s) => [s.id, `${{ 3: 'Excellent', 2: 'Bon', 1: 'Selon la partie' }[s.note]} sur Khaimera${roles.JUNGLE.items[s.id] ? ', utile en jungle' : ''}`])), notes = await p.locator('#resultats [data-note-build]:not([hidden])').evaluateAll((l) => l.map((e) => [e.dataset.noteBuild, e.textContent]));
+    assert.deepEqual(Object.fromEntries(notes.filter(([id]) => conseils[id])), conseils); const enPlus = notes.filter(([id]) => !conseils[id]); assert.ok(enPlus.length >= 2); for (const [id, t] of enPlus) { assert.equal(t, 'Utile en jungle'); assert.ok(roles.JUNGLE.items[id], id); }
     // Incompatible : seulement à la place de l'autre, et ça s'annule.
     await bouton('ThePerforator').click(); assert.equal(await etat('Demolisher'), 'Remplacer'); await bouton('Demolisher').click(); assert.match(await p.locator('dialog').textContent(), /ne peut pas aller avec/); await p.getByRole('button', { name: 'Garder mon build' }).click(); await fermee(); assert.deepEqual(await barre(), images('Draconum', 'ThePerforator'));
     await bouton('Demolisher').click(); await p.click('#confirmer-remplacement'); await fermee(); assert.deepEqual(await barre(), images('Draconum', 'Demolisher')); await annuler(); assert.deepEqual(await barre(), images('Draconum', 'ThePerforator'));
@@ -260,6 +261,28 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     await p.click('#changer-build'); await p.click('#commencer-build'); await p.locator('dialog [data-heros=Grux]').click(); await fermee(); assert.deepEqual(await barre(), []); await p.locator('.annonce').getByRole('button', { name: 'Le reprendre' }).click(); await p.waitForSelector('#achats'); assert.equal(await p.locator('#achats li').count(), 6);
     // Supprimer le build le retire aussi de la barre.
     await p.aller('builds'); await p.getByRole('button', { name: 'Supprimer' }).click(); assert.equal(await p.locator('#en-cours, [data-build]').count(), 0); await p.aller('items'); assert.ok(await p.locator('#barre-build').isHidden()); await p.finir();
+  });
+
+  test('build : le rôle change les conseils, s’enregistre et se partage', async () => {
+    const p = await ouvrir(taille), choisi = () => p.locator('#role-build [aria-checked=true]').textContent(), role = async (nom) => { await p.locator('#role-build').getByRole('radio', { name: nom, exact: true }).click(); await p.waitForTimeout(60); };
+    const nomsRoles = { JUNGLE: 'Jungle', OFFLANE: 'Offlane', MIDLANE: 'Mid', CARRY: 'Carry', SUPPORT: 'Support' }, proposes = () => p.locator('#suggestions [data-suggestion]').evaluateAll((l) => l.map((e) => e.dataset.suggestion));
+    // Au départ, le rôle habituel du héros, et un lien inchangé.
+    await p.aller('build/Khaimera'); assert.equal(await choisi(), 'Jungle'); assert.equal(await p.evaluate(() => location.hash), '#/build/Khaimera/-/-'); assert.doesNotMatch(await p.locator('#guide-role').textContent(), /d'habitude/);
+    for (const [r, nom] of Object.entries(nomsRoles)) {
+      await role(nom); assert.equal(await choisi(), nom); assert.ok(net(await p.locator('#guide-role').textContent()).includes(net(roles[r].texte).slice(1))); await p.sansDebord(`rôle ${nom}`);
+      // Chaque raison affichée est celle du guide, sur le bon item, et seulement s'il est dans le guide de ce rôle.
+      const vues = await p.locator('[data-suggestion]').evaluateAll((l) => l.map((e) => [e.dataset.suggestion, e.querySelector('.raison-role')?.textContent])); for (const [id, t] of vues) if (t) assert.ok(net(t).endsWith(net(roles[r].items[id].raison)), `${id} : ${t}`);
+    }
+    // Riktor : le support et la jungle ne proposent pas la même chose, et la complétion suit le rôle, blason compris.
+    await p.aller('build/Riktor'); assert.equal(await choisi(), 'Support'); const support = await proposes(); assert.ok(support.filter((id) => roles.SUPPORT.items[id]).length >= 3); await role('Jungle'); assert.notDeepEqual(await proposes(), support);
+    await role('Support'); await p.click('#remplir'); assert.equal(await p.locator('#achats li').count(), 6); const solstones = Object.keys(roles.SUPPORT.items).filter((id) => roles.SUPPORT.items[id].force === 3).map((id) => parId.get(id).icone);
+    const blason = await p.evaluate(() => document.querySelector('.emplacement.blason img').src.match(/items\/(.+)\.webp/)[1]); assert.ok(solstones.includes(blason), blason);
+    await role('Jungle'); assert.match(await p.locator('#vue').textContent(), /sert surtout en support/);
+    // Enregistré, partagé, relu ; le rôle suit le héros choisi par le filtre.
+    await p.click('#enregistrer'); const lien = await p.evaluate(() => location.href); assert.match(lien, /,JUNGLE$/); await p.aller('builds'); assert.match(await p.locator('[data-build]').textContent(), /Jungle/); await p.reload(); await p.locator('[data-build] a.nom').click(); await p.waitForSelector('#role-build button'); assert.equal(await choisi(), 'Jungle');
+    const q = await ouvrir(taille); await q.goto(lien); await q.waitForSelector('#role-build button'); assert.equal(await q.locator('#role-build [aria-checked=true]').textContent(), 'Jungle'); await q.finir();
+    await p.aller('builds'); await p.click('#nouveau-build'); await p.locator('dialog').getByRole('button', { name: 'Offlane', exact: true }).click(); assert.deepEqual((await p.locator('dialog [data-heros]').evaluateAll((l) => l.map((e) => e.dataset.heros))).sort(), jeu.heros.filter((x) => x.roles.includes('OFFLANE')).map((x) => x.id).sort()); await p.sansDebord('choix du héros');
+    const autre = jeu.heros.find((x) => x.roles.includes('OFFLANE') && x.roles[0] !== 'OFFLANE'); await p.locator(`dialog [data-heros=${autre.id}]`).click(); await p.waitForSelector('#role-build button'); assert.equal(await p.locator('h1').textContent(), autre.nom); assert.equal(await choisi(), 'Offlane'); await p.finir();
   });
 
   test('Éternels et augments : pages complètes, recherche, liens', async () => {

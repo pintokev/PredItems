@@ -1,0 +1,88 @@
+// Ce que chaque rôle change dans un build.
+// Format : @RÔLE|ce que le rôle demande, puis « +item|force|raison ». Force : 1 utile, 2 très utile, 3 fait surtout pour ce rôle (déconseillé dans les autres).
+// Un quatrième champ peut dire ce que le héros doit avoir : soutien (soigner ou protéger un allié), controle (immobiliser), ruee.
+// La raison se lit après « En jungle : ». Ses chiffres doivent être ceux de l'effet de l'item : le contrôle le vérifie.
+@JUNGLE|Ton or vient des monstres, puis tu surprends les ennemis sur leurs voies. Il te faut nettoyer vite tes camps et attraper tes cibles.
++MantaScythe|2|tes attaques de base font 1,5 fois plus de dégâts aux petits monstres, et chaque chef de camp tué te donne de la puissance pour toujours.
++SpiritOfAmir|3|tes compétences font 12 % de dégâts en plus aux monstres, et tu te soignes en nettoyant tes camps.
++Overlord|2|tes attaques touchent tous les monstres proches, et chacun de ceux que tu tues te donne des PV pour toujours.
++Inquisition|2|chaque compétence blesse tout ce qui t'entoure, avec 45 % de dégâts en plus aux monstres.
++Elafrost|1|60 % de dégâts en plus aux monstres, et un ralentissement pour attraper ta cible.
++Voidbinder|2|sa brûlure fait 65 % de dégâts en plus aux monstres.
++Mindrazor|1|tes attaques touchent aussi les monstres autour de ta cible : les camps tombent plus vite.
++FireBlossom|1|tu brûles tous les monstres proches pendant que tu frappes.
++FistOfJazuul|1|son coup chargé te soigne et fait 1,5 fois plus de dégâts aux monstres.
++Earthshaker|1|les monstres font aussi monter les dégâts de tes compétences.
++Draconum|1|les monstres font aussi monter tes soins.
++BerserkersAxe|1|après une ruée, ton attaque ralentit de 55 % : idéal pour surprendre quelqu'un sur sa voie.|ruee
++GaiaGreaves|1|tu vas plus vite d'un camp à l'autre, puis d'une voie à l'autre.
++Judgement|1|sa frappe touche tous les monstres autour de toi et revient vite, toutes les 24 à 10 s.
++AbyssalDart|1|tu te téléportes sur le héros marqué : idéal pour surprendre quelqu'un sur sa voie.
+@OFFLANE|Tu es seul sur ta voie, longtemps face au même adversaire. Il te faut gagner les duels, encaisser et tenir sans rentrer à la base.
++CatalyticDrive|2|toutes les 15 s, tu exécutes un sbire, ce qui te rend des PV et te donne de l'or. Tu tiens ta voie plus longtemps.
++ReinforcedCarapace|2|trois coups rapides donnent des dégâts et un bouclier : tu gagnes les courts échanges.
++FistOfJazuul|2|en duel, son coup chargé te soigne, et tu fais 25 % de dégâts en plus aux sbires.
++Overlord|1|tu nettoies vite les vagues, et chaque sbire tué te donne des PV pour toujours.
++FireBlossom|1|tu brûles les sbires et tu uses ton adversaire pendant les longs duels.
++MantaScythe|1|tes attaques de base font 1,5 fois plus de dégâts aux sbires : tu pousses ta voie plus vite.
++RaimentOfRenewal|1|hors combat, tu récupères vite tes PV entre deux échanges, sans rentrer à la base.
++Vainglory|1|plus le duel dure, plus tes armures montent.
++Draconum|1|plus le duel dure, plus tu te soignes.
++Mutilator|1|ton adversaire a souvent beaucoup de PV, et cet item en retire une part à chaque coup.
++Rapture|1|tu fais mal au contact tout en gardant beaucoup de PV.
++Judgement|1|tu te soignes beaucoup au milieu de la mêlée.
++SaphirsMantle|1|chaque combat peut te donner des PV pour toujours.
+@MIDLANE|Tu es au centre de la carte. Il te faut nettoyer les vagues vite, éliminer une cible en peu de temps et aller aider les autres voies.
++OrbOfGrowth|1|chaque sbire tué te donne de l'expérience en plus : tu montes plus vite de niveau.
++Combustion|2|son explosion touche aussi les sbires autour de ta cible.
++Noxia|2|deux compétences différentes suffisent pour déclencher son gros bonus : idéal pour éliminer quelqu'un vite.
++AmuletOfChaos|1|après une élimination, tes compétences reviennent vite : tu peux enchaîner sur une autre voie.
++WraithLeggings|1|tu cours plus vite vers les autres voies, et tu achèves les ennemis blessés.
++StormBreaker|1|son éclair touche jusqu'à 7 cibles : la vague de sbires tombe plus vite.
++Soulbinder|1|tu fais plus mal de très loin, sans t'exposer sur ta voie.
++AzureCore|1|chaque sbire tué augmente ton mana, qui finit par te donner de la puissance.
++Obelisk|1|chaque sbire achevé avec son attaque te rend plus fort pour toujours.
+@CARRY|Tu es le tireur de l'équipe : fragile au début, très fort à la fin. Il te faut des attaques de base puissantes, de quoi percer les tanks et de quoi survivre.
++Imperator|1|tes coups critiques font 30 % de dégâts en plus : c'est ta grande force en fin de partie.
++Demolisher|1|c'est à toi de tuer les tanks, et cet item traverse leur armure.
++SkySplitter|1|tu retires une part des PV actuels de la cible : efficace contre les tanks.
++Scattershot|1|tes tirs rebondissent, avec 1,7 fois plus de dégâts aux sbires : tu gagnes ton or plus vite.
++StormBreaker|1|son éclair touche jusqu'à 7 cibles : utile sur les vagues comme dans les combats d'équipe.
++Terminus|1|beaucoup de vol de vie, pour continuer à tirer sans mourir.
++Equinox|1|un bouclier te sauve quand un ennemi te saute dessus.
++Kingsbane|1|plus tu tires sans t'arrêter, plus chaque attaque fait mal.
+@SUPPORT|Tu laisses l'or à ton carry. Il te faut des items peu chers qui aident toute l'équipe, des balises, et de quoi protéger les autres.
++CrystalTear|2|l'allié que tu soignes ou protèges gagne de la puissance.|soutien
++Dawnstar|2|l'ennemi que tu frappes fait moins mal à ton carry.
++Devotion|2|tes soins et boucliers sont 10 % plus forts sur un allié en danger.|soutien
++Dynamo|2|toute l'équipe fait 8 % de dégâts en plus à l'ennemi que tu immobilises.|controle
++EnmasBlessing|2|un allié immobilisé près de toi reçoit aussitôt un bouclier.
++Everbloom|2|l'allié que tu soignes ou protèges encaisse mieux.|soutien
++Lunaria|2|tes dégâts préparent un soin en plus pour ton prochain allié.|soutien
++Marshal|2|les héros alliés proches attaquent plus vite et plus fort.
++TaintedCharm|2|les ennemis proches reçoivent 45 % de soins en moins et sont ralentis.
++TaintedTotem|2|tu donnes l'anti-soin à l'allié que tu aides, qui n'a plus besoin d'acheter un item pour ça.
++Vanguardian|2|tous les alliés proches gagnent de l'armure.
++VoidConduit|2|toi et l'allié à tes côtés récupérez des PV et du mana.
++Windcaller|2|l'allié que tu soignes ou protèges court plus vite.|soutien
++Xenia|2|tu donnes un bouclier aux alliés dont tu t'approches.
++LuxforgeLantern|2|un item bon marché, qui grandit quand tu détruis des balises.
++Crescelia|2|toucher les héros ennemis te rapporte de l'or, sans prendre celui de ton carry.
++Elysia|1|ton ultime, souvent le plus utile de l'équipe, revient plus vite.
++TruesilverBracelet|1|rien ne peut interrompre ton ultime quand l'équipe en a besoin.
++VortexStone|1|un item bon marché, qui te protège quand tu immobilises un héros.|controle
++FluxMatrix|1|les ennemis proches subissent 10 % de dégâts magiques en plus, ce qui aide tes mages.
++Lifecore|1|tes dégâts soignent automatiquement l'allié le plus blessé.
++GalaxyGreaves|1|tu te déplaces vite entre les voies pour aider et poser des balises.
++FrostedLure|1|un item bon marché pour gêner tous les ennemis proches.
++QuantumCore|1|un item bon marché pour surprendre l'ennemi plus souvent.
++HexboundBracers|1|un item bon marché pour rester en première ligne.
++Dreambinder|1|chaque compétence qui touche ralentit : ton équipe rattrape la cible.
++Florescence|3|il donne une balise de plus, mais les sbires te rapportent de moins en moins d'or.
++Leafsong|3|il donne une balise de plus, mais les sbires te rapportent de moins en moins d'or.
++PygmyDust|3|il donne une balise de plus, mais les sbires te rapportent de moins en moins d'or.
++Reclamation|3|il donne une balise de plus, mais les sbires te rapportent de moins en moins d'or.
++RiftWalkers|3|il donne une balise de plus, mais les sbires te rapportent de moins en moins d'or.
++Sanctification|3|il donne une balise de plus, mais les sbires te rapportent de moins en moins d'or.
++Silentium|3|il donne une balise de plus, mais les sbires te rapportent de moins en moins d'or.
++Tranquility|3|il donne une balise de plus, mais les sbires te rapportent de moins en moins d'or.

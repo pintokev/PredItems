@@ -175,6 +175,7 @@ details { margin-top: 1rem; } summary { cursor: pointer; color: var(--brume); pa
 .acces { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: .5rem; } .acces .bouton { flex: 1 1 auto; padding-inline: .6rem; } #items-heros, #augments-heros, #eternels-heros, #competences-heros, #stats-heros { scroll-margin-top: 1rem; }
 
 /* Builds */
+.feuille .recherche + div:has(> .puces) { margin: .5rem 0 1rem; } #role-build { max-width: 36rem; margin-top: 1rem; } #role-build .segments button { padding-inline: .2rem; } #guide-role { max-width: 42rem; } #guide-role b { color: var(--pierre); } .raison-role { color: #cfd9d9; } .raison-role b { color: #f1cf83; }
 .build-tete { display: grid; grid-template-columns: 4.4rem 1fr; gap: .9rem; align-items: center; } .build-tete button img { width: 4.4rem; height: 4.4rem; border-radius: 12px; }
 .emplacements { display: grid; grid-template-columns: repeat(7, 1fr); gap: .35rem; margin: 1rem 0; position: sticky; top: 0; z-index: 9; background: var(--nuit); padding: .5rem 0; }
 .emplacement { aspect-ratio: 1; border-radius: 10px; background: #111c24; box-shadow: inset 0 0 0 1.5px var(--trait); display: grid; place-items: center; color: var(--brume); font-size: 1.6rem; line-height: 1; padding: 0; min-width: 0; }
