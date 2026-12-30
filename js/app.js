@@ -41,8 +41,8 @@ document.addEventListener('click', (e) => { if (e.target.closest?.('a')) setTime
 const lire = async (f) => { const r = await fetch(`data/${f}.json`); if (!r.ok) throw new Error(`${f} : ${r.status}`); return r.json(); };
 
 async function demarrer() {
-  const [jeu, textes, synergies, lexique, corrections, nouveautes, atouts, roles] = await Promise.all(['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes', 'atouts', 'roles'].map(lire));
-  app.refusionner = (c, redessiner = true) => { app.D = fusionner({ jeu, textes, synergies, lexique, nouveautes, atouts, roles, corrections: c }); if (redessiner) afficher(); };
+  const [jeu, textes, synergies, lexique, corrections, nouveautes, atouts, roles, ordres] = await Promise.all(['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes', 'atouts', 'roles', 'ordres'].map(lire));
+  app.refusionner = (c, redessiner = true) => { app.D = fusionner({ jeu, textes, synergies, lexique, nouveautes, atouts, roles, ordres, corrections: c }); if (redessiner) afficher(); };
   // Une correction tout juste enregistrée reste visible en attendant la remise en ligne du site.
   const locales = rangement.lire('corrections', null);
   const plusRecentes = locales?.maj && locales.maj > (corrections.maj || '');

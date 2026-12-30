@@ -74,6 +74,19 @@ export function compiler({ refaireEmpreintes = [] } = {}) {
       } else erreurs.push(`${f} : ligne inattendue ${l}`);
     }
   }
+  // Ordre des compétences
+  const anciensOrdres = lire(chemin('data/ordres.json'), {}), ordres = { patch: '', heros: {} }; let O = null;
+  for (const l of lignes('ordres.txt')) {
+    const c = l.slice(1).split('|');
+    if (l[0] === '!') ordres.patch = c[0];
+    else if (l[0] === '@') { const H = herosParId.get(c[0]); if (!H || ordres.heros[c[0]]) erreurs.push(`ordres.txt : héros inconnu ou en double ${c[0]}`); O = ordres.heros[c[0]] = { emp: H?.competences.map((k) => k.emp).join(), roles: {}, raisons: {} }; }
+    else if (l[0] === '=') O.roles[c[0]] = { suite: c[1], parties: Number(c[2]), ...(c[3] && { autre: [c[3].split(' ')[0], Number(c[3].split(' ')[1])] }) };
+    else if (l[0] === '?') O.raisons[c[0]] = c.slice(1).join('|');
+    else erreurs.push(`ordres.txt : ligne inattendue ${l}`);
+  }
+  // Même règle que les autres textes : inchangé et pas relu, il garde l'empreinte des compétences pour lesquelles il a été écrit.
+  for (const [id, o] of Object.entries(ordres.heros)) { const v = anciensOrdres.heros?.[id]; if (v && !tout && !refaireEmpreintes.includes(id) && JSON.stringify([v.roles, v.raisons]) === JSON.stringify([o.roles, o.raisons])) o.emp = v.emp; }
+
   // Effets complets des compétences : chacun garde l'empreinte du texte officiel qu'il traduit.
   for (const f of readdirSync(chemin('textes')).filter((f) => /^competences-\d+\.txt$/.test(f)).sort()) {
     const { H, erreurs: e } = lireCompetences(readFileSync(chemin('textes', f), 'utf8')); erreurs.push(...e.map((x) => `${f} : ${x}`));
@@ -101,6 +114,7 @@ export function compiler({ refaireEmpreintes = [] } = {}) {
   ecrire(chemin('data/lexique.json'), lexique, { compact: true });
   ecrire(chemin('data/synergies.json'), synergies, { compact: true });
   ecrire(chemin('data/roles.json'), roles, { compact: true });
+  ecrire(chemin('data/ordres.json'), ordres, { compact: true });
   return { textes, lexique, synergies, atouts };
 }
 

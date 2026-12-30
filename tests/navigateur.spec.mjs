@@ -11,7 +11,7 @@ import { servir } from './serveur.mjs';
 import { chemin, lire } from '../scripts/commun.mjs';
 
 const EN_LIGNE = process.env.SITE;
-const jeu = lire(chemin('data/jeu.json')), textes = lire(chemin('data/textes.json')), syn = lire(chemin('data/synergies.json')), at = lire(chemin('data/atouts.json')), roles = lire(chemin('data/roles.json'));
+const jeu = lire(chemin('data/jeu.json')), textes = lire(chemin('data/textes.json')), syn = lire(chemin('data/synergies.json')), at = lire(chemin('data/atouts.json')), roles = lire(chemin('data/roles.json')), ordres = lire(chemin('data/ordres.json'));
 // Ce que l'app doit afficher pour un item ou une compétence, tiré des données et non de l'app.
 const net = (t) => t.replace(/[\u00a0\u202f]/g, ' '), brut = (t) => net(t).replace(/\[\[(\w+)\]\]/g, (_, id) => textes[id].fr);
 const effetItem = (id) => (parId.get(id).effets.some((e) => e.texte) ? (textes[id].effet || []) : []).map(brut), effetComp = (h, c) => syn[h].effets[c].t.map(brut);
@@ -283,6 +283,25 @@ for (const taille of Object.keys(TAILLES)) describe(taille, () => {
     const q = await ouvrir(taille); await q.goto(lien); await q.waitForSelector('#role-build button'); assert.equal(await q.locator('#role-build [aria-checked=true]').textContent(), 'Jungle'); await q.finir();
     await p.aller('builds'); await p.click('#nouveau-build'); await p.locator('dialog').getByRole('button', { name: 'Offlane', exact: true }).click(); assert.deepEqual((await p.locator('dialog [data-heros]').evaluateAll((l) => l.map((e) => e.dataset.heros))).sort(), jeu.heros.filter((x) => x.roles.includes('OFFLANE')).map((x) => x.id).sort()); await p.sansDebord('choix du héros');
     const autre = jeu.heros.find((x) => x.roles.includes('OFFLANE') && x.roles[0] !== 'OFFLANE'); await p.locator(`dialog [data-heros=${autre.id}]`).click(); await p.waitForSelector('#role-build button'); assert.equal(await p.locator('h1').textContent(), autre.nom); assert.equal(await choisi(), 'Offlane'); await p.finir();
+  });
+
+  test('compétences à monter : page de chaque héros et build, selon le rôle', async () => {
+    const p = await ouvrir(taille), lettre = { PRIMARY: 'P', SECONDARY: 'S', ALTERNATE: 'A', ULTIMATE: 'U' };
+    // La suite affichée, relue à partir des images, doit être celle du relevé.
+    const suites = () => p.locator('.niveaux-comp').evaluateAll((l) => l.map((o) => [...o.querySelectorAll('li')].map((e) => [e.dataset.niveau, e.querySelector('img').src.match(/competences\/(.+)\.webp/)[1]])));
+    const relire = (h, s) => s.map(([n, icone], k) => { assert.equal(n, String(k + 1)); return lettre[h.competences.find((c) => c.icone === icone && lettre[c.touche]).touche]; }).join('');
+    for (const h of jeu.heros) {
+      const o = ordres.heros[h.id], l = Object.entries(o.roles); await p.aller(`heros/${h.id}`); const vues = (await suites()).map((s) => relire(h, s)), attendues = new Set(l.map(([, r]) => r.suite));
+      assert.equal(vues.length, Object.keys(o.raisons).length, h.id); for (const v of vues) assert.ok(attendues.has(v), `${h.id} ${v}`); const texte = net(await p.locator('#monter-heros').textContent()); for (const r of Object.values(o.raisons)) assert.ok(texte.includes(net(r)), `${h.id} : raison absente`);
+      await p.sansCode(h.id);
+    }
+    await p.aller('heros/Riktor'); await p.sansDebord('ordre de Riktor'); assert.deepEqual(await p.locator('#monter-heros h3').allTextContents(), ['En support', 'En jungle et en offlane']);
+    // Dans un build, l'ordre suit le rôle ; le rappel en haut mène au détail.
+    await p.aller('build/Riktor'); const role = async (nom) => { await p.locator('#role-build').getByRole('radio', { name: nom, exact: true }).click(); await p.waitForTimeout(60); }, H = jeu.heros.find((x) => x.id === 'Riktor');
+    assert.equal(relire(H, (await suites())[0]), ordres.heros.Riktor.roles.SUPPORT.suite); assert.match(await p.locator('.rappel-ordre').textContent(), /Riplash/); await role('Jungle'); assert.equal(relire(H, (await suites())[0]), ordres.heros.Riktor.roles.JUNGLE.suite); assert.match(await p.locator('.rappel-ordre').textContent(), /Electrocute/);
+    await role('Carry'); assert.match(net(await p.locator('#monter-build').textContent()), /Pas de relevé pour Riktor en carry/); await p.sansDebord('ordre dans un build');
+    await p.click('.rappel-ordre'); await p.waitForFunction(() => { const t = document.querySelector('#monter-build h2').getBoundingClientRect(), s = document.querySelector('.emplacements').getBoundingClientRect(); return t.top >= Math.max(0, s.bottom) && t.top < innerHeight * 0.6; }, null, { timeout: 5000 });
+    await p.aller('build/Wukong'); assert.match(net(await p.locator('#monter-build').textContent()), /L'ultime de Wukong ne se monte pas/); await p.aller('build/Swiftpaw'); assert.match(net(await p.locator('#monter-build').textContent()), /idée tirée de ses compétences/); await p.finir();
   });
 
   test('Éternels et augments : pages complètes, recherche, liens', async () => {

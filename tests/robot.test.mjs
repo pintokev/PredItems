@@ -12,7 +12,7 @@ import { mettreAJour } from '../scripts/maj.mjs';
 import { comparerNombres } from '../scripts/nombres.mjs';
 import { fusionner } from '../js/fusion.js';
 
-const FICHIERS = ['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes', 'atouts', 'roles'];
+const FICHIERS = ['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes', 'atouts', 'roles', 'ordres'];
 const dossier = () => { const d = mkdtempSync(join(tmpdir(), 'preditems-')); cpSync(chemin('data'), d, { recursive: true }); return d; };
 const trace = (d) => Object.fromEntries(readdirSync(d).sort().map((f) => [f, createHash('sha256').update(readFileSync(join(d, f))).digest('hex')]));
 const charger = (d) => fusionner(Object.fromEntries(FICHIERS.map((f) => [f, lire(join(d, `${f}.json`))])));

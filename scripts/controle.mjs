@@ -4,12 +4,13 @@ import { existsSync, statSync } from 'node:fs';
 import { chemin, lire } from './commun.mjs';
 import { fusionner } from '../js/fusion.js';
 import { STATS, UTILITES, RENFORCE, PROFILS, ROLES } from '../js/termes.js';
+import { prioriteDe } from '../js/conseils.js';
 import { comparerNombres } from './nombres.mjs';
 
 const robot = process.argv.includes('--robot'), erreurs = [], avertis = [];
 const erreur = (t) => erreurs.push(t), manque = (t) => (robot ? avertis : erreurs).push(t);
-const [jeu, textes, synergies, lexique, corrections, nouveautes, atouts, roles] = ['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes', 'atouts', 'roles'].map((f) => lire(chemin(`data/${f}.json`)));
-const D = fusionner({ jeu, textes, synergies, lexique, corrections, nouveautes, atouts, roles });
+const [jeu, textes, synergies, lexique, corrections, nouveautes, atouts, roles, ordres] = ['jeu', 'textes', 'synergies', 'lexique', 'corrections', 'nouveautes', 'atouts', 'roles', 'ordres'].map((f) => lire(chemin(`data/${f}.json`)));
+const D = fusionner({ jeu, textes, synergies, lexique, corrections, nouveautes, atouts, roles, ordres });
 const image = (d, id, qui) => { const f = chemin('img', d, `${id}.webp`); if (!id || !existsSync(f) || statSync(f).size < 200) erreur(`${qui} : image absente`); };
 const vide = (t) => !t || !String(t).trim();
 const liens = (t, qui) => { for (const m of String(t).matchAll(/\[\[(.*?)\]\]/g)) if (!D.items.has(m[1])) erreur(`${qui} : cite l'item inconnu ${m[1]}`); };
@@ -44,6 +45,21 @@ for (const r of Object.keys(ROLES)) {
   }
 }
 for (const h of jeu.heros) for (const r of h.roles) if (!ROLES[r]) erreur(`${h.nom} : rôle inconnu ${r}`);
+
+// ---------- Ordre des compétences ----------
+if (!/^\d+\.\d+$/.test(ordres.patch)) erreur('Ordre des compétences : patch du relevé absent');
+for (const h of D.heros.values()) {
+  if (!h.ordre) { manque(`${h.nom} : ordre des compétences absent`); continue; }
+  // Ce que dit la raison doit se retrouver dans les compétences : effets, recharges et coûts.
+  const connus = new Set(h.competences.flatMap((c) => [...chiffresDe(c.effet.join(' ')), ...[...c.delai, ...c.cout].map((n) => String(n).replace('.', ','))])), voulues = new Set();
+  for (const [r, o] of Object.entries(h.ordre.roles)) {
+    const n = (k) => [...o.suite].filter((x) => x === k).length, max = h.competences.find((c) => c.touche === 'PRIMARY').cout.length === 6 ? 6 : 5; voulues.add(prioriteDe(o.suite));
+    if (!ROLES[r] || o.suite.length !== 18 || [...'PSA'].some((k) => n(k) !== max) || (max === 5 && [6, 11, 16].some((k) => o.suite[k - 1] !== 'U'))) erreur(`${h.nom} : ordre des compétences impossible en ${r}, ${o.suite}`);
+    if (!Number.isInteger(o.parties) || (o.autre && (prioriteDe(o.autre[0]).length !== 3 || o.autre[0] === prioriteDe(o.suite) || !(o.autre[1] > 0 && o.autre[1] <= 50)))) erreur(`${h.nom} : relevé illisible en ${r}`);
+  }
+  for (const p of voulues) if (vide(h.ordre.raisons[p]) || !/[.]$/.test(h.ordre.raisons[p])) erreur(`${h.nom} : raison absente pour l'ordre ${p}`);
+  for (const [p, t] of Object.entries(h.ordre.raisons)) { if (!voulues.has(p)) erreur(`${h.nom} : raison en trop pour l'ordre ${p}`); for (const n of chiffresDe(h.competences.reduce((s, c) => s.replaceAll(c.en, ''), t))) if (!connus.has(n)) manque(`${h.nom}, ordre ${p} : le chiffre ${n} n'est pas dans ses compétences`); }
+}
 
 // ---------- Héros ----------
 const phrases = new Map(); let total = 0;

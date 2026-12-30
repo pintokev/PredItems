@@ -4,6 +4,7 @@ import { CLASSES, ROLES, enumerer, nombre, sansAccent } from '../termes.js';
 import { totaux, NIVEAU_MAX } from '../conseils.js';
 import { detailItem, listeCompetences, nomComp } from './detail.js';
 import { augmentsDe, ligneChoix } from './atouts.js';
+import { ordresHeros } from './ordre.js';
 import { boutonsSynergie, boutonAjoutSynergie } from './admin.js';
 
 let role = '', q = '';
@@ -37,10 +38,11 @@ function pageHeros(vue, x) {
   vue.replaceChildren(h('div', h('a.retour', { href: '#/heros' }, 'Tous les héros'),
     h('div.heros-tete', imgHeros(x, 102, '', false), h('div', h('h1', x.nom), h('p.discret', `${enumerer(x.classes.map((c) => CLASSES[c] || c))}, ${enumerer(x.roles.map((r) => ROLES[r] || r))}`), h('p', h('a', { href: `#/build/${x.id}` }, `Créer un build pour ${x.nom}`)))),
     x.resume && h('p.resume.section', riche(x.resume, { termes: false })),
-    h('div.acces', [['Items', 'items-heros'], x.augments.length > 0 && ['Augments', 'augments-heros'], x.eternels.length > 0 && ['Éternels', 'eternels-heros'], ['Compétences', 'competences-heros'], ['Statistiques', 'stats-heros']].filter(Boolean).map(([t, id]) => h('button.bouton', { type: 'button', onclick: () => document.getElementById(id).scrollIntoView({ block: 'start' }) }, t))),
+    h('div.acces', [['Items', 'items-heros'], x.augments.length > 0 && ['Augments', 'augments-heros'], x.eternels.length > 0 && ['Éternels', 'eternels-heros'], x.ordre && ['À monter', 'monter-heros'], ['Compétences', 'competences-heros'], ['Statistiques', 'stats-heros']].filter(Boolean).map(([t, id]) => h('button.bouton', { type: 'button', onclick: () => document.getElementById(id).scrollIntoView({ block: 'start' }) }, t))),
     h('div.deux', h('div', { id: 'items-heros' }, [3, 2, 1].map((n) => { const l = x.items.filter((s) => s.note === n); return l.length ? h('section.section', h('h2', n === 3 ? 'Excellents items' : n === 2 ? 'Bons items' : 'Selon la partie'), l.map(ligne)) : null; }), boutonAjoutSynergie(x)),
       h('div', x.augments.length > 0 && h('section.section', { id: 'augments-heros' }, h('h2', 'Augments'), h('p.discret', 'Un seul au choix, avant la partie.'), augmentsDe(x, { admin: true })),
         x.eternels.length > 0 && h('section.section', { id: 'eternels-heros' }, h('h2', 'Éternels conseillés'), h('p.discret', 'Un seul au choix, avec ses deux bénédictions mineures. ', h('a', { href: '#/eternels' }, `Voir les ${app.D.eternels.length} Éternels`)), x.eternels.map((c) => ligneChoix(c))),
+        x.ordre && h('section.section', { id: 'monter-heros' }, h('h2', 'Compétences à monter'), ordresHeros(x)),
         h('section.section', { id: 'competences-heros' }, h('h2', 'Compétences'), listeCompetences(x)), statsHeros(x)))));
 }
 

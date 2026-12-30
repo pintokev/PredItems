@@ -1,6 +1,7 @@
 import { app, rangement } from '../etat.js';
 import { h, imgItem, imgHeros, imgAtout, riche, feuille, annoncer, puces, segments } from '../dom.js';
 import { totaux, suggerer, alertes, autresHeros, ordreConseille, incompatibles, versLien, depuisLien, compatibilite, blasonFinal, roleDe, garderRole, roleAvec, poidsRole, EMPLACEMENTS, NIVEAU_MAX } from '../conseils.js';
+import { blocOrdre, rappelOrdre } from './ordre.js';
 import { nombre, NOTES, ROLES, EN_ROLE, enumerer, sansAccent } from '../termes.js';
 import { badges, choisirItem, corpsFiche } from './items.js';
 import { ligneAtout, ligneChoix, choisirAugment, choisirEternel, choisirBenediction } from './atouts.js';
@@ -52,7 +53,7 @@ export function vueBuild(vue, p) {
   B.id = lireBuilds().find((b) => versLien(b) === lien0)?.id || (suite ? E.id : null);
   ouvrirEnCours(B);
   const x = () => D.heros.get(B.heros), role = () => roleDe(x(), B), items = () => B.items.map((i) => D.items.get(i)), blason = () => (B.blason ? D.items.get(B.blason) : null);
-  const zones = { role: h('div', { id: 'role-build' }), slots: h('div.emplacements', { 'aria-label': 'Blason et items' }), alertes: h('div'), avant: h('div.avant', { 'aria-label': 'Augment et Éternel' }), atouts: h('section.section', { id: 'atouts-build' }), sugg: h('section.section'), stats: h('div'), ordre: h('section.section'), autres: h('section.section') };
+  const zones = { rappel: h('div'), monter: h('section.section', { id: 'monter-build' }), role: h('div', { id: 'role-build' }), slots: h('div.emplacements', { 'aria-label': 'Blason et items' }), alertes: h('div'), avant: h('div.avant', { 'aria-label': 'Augment et Éternel' }), atouts: h('section.section', { id: 'atouts-build' }), sugg: h('section.section'), stats: h('div'), ordre: h('section.section'), autres: h('section.section') };
   zones.gauche = h('div', zones.sugg, zones.atouts, zones.ordre);
   const nom = h('input', { type: 'text', id: 'nom-build', maxlength: '60', placeholder: `Build ${x().nom}`, 'aria-label': 'Nom du build', value: B.nom, oninput: () => { B.nom = nom.value.trim(); garderLien(); } });
   const garderLien = () => { history.replaceState(null, '', versLien(B)); garderEnCours(B); };
@@ -93,6 +94,8 @@ export function vueBuild(vue, p) {
 
   function tout() {
     garderLien(); dessinerAtouts();
+    const monter = blocOrdre(x(), role()), rappel = rappelOrdre(x(), role(), () => zones.monter.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    zones.rappel.replaceChildren(...[rappel].filter(Boolean)); zones.monter.replaceChildren(...(monter ? [h('h2', 'Compétences à monter'), monter] : []));
     zones.role.replaceChildren(segments('Rôle', Object.entries(ROLES), role(), (r) => { B.role = garderRole(x(), r); tout(); }));
     const L = items(), c = blason(), al = alertes(D, x(), c, L, role()), mal = new Set(al.filter((a) => a.genre !== 'info' && a.genre !== 'conseil').flatMap((a) => a.ids));
     zones.slots.replaceChildren(h('button.emplacement.blason', { type: 'button', 'aria-label': c ? `Blason : ${c.fr}` : 'Choisir un blason', onclick: () => (c ? menuSlot(c, null) : choixBlason()) }, c ? imgItem(c, 60) : '+'),
@@ -149,7 +152,7 @@ export function vueBuild(vue, p) {
   };
   vue.replaceChildren(h('div', h('a.retour', { href: '#/builds' }, 'Mes builds'),
     h('div.build-tete', h('button', { type: 'button', 'aria-label': `Changer de héros, actuellement ${x().nom}`, onclick: () => choisirHeros((k, r) => { location.hash = versLien({ ...B, heros: k.id, role: r ? garderRole(k, r) : roleAvec(D, B, k), augment: k.id === B.heros ? B.augment : null }); }) }, imgHeros(x(), 72, '', false)), h('div', h('h1', x().nom), nom)),
-    zones.role, zones.slots, zones.avant, zones.alertes, h('div.rang', h('button.bouton.or', { type: 'button', id: 'enregistrer', onclick: sauver }, 'Enregistrer'), h('button.bouton', { type: 'button', id: 'partager', onclick: partager }, 'Partager')),
-    h('div.deux.build', zones.gauche, zones.stats, zones.autres), h('section.section', { id: 'competences-build' }, h('h2', `Compétences de ${x().nom}`), listeCompetences(x()))));
+    zones.role, zones.slots, zones.avant, zones.rappel, zones.alertes, h('div.rang', h('button.bouton.or', { type: 'button', id: 'enregistrer', onclick: sauver }, 'Enregistrer'), h('button.bouton', { type: 'button', id: 'partager', onclick: partager }, 'Partager')),
+    h('div.deux.build', zones.gauche, zones.stats, zones.autres), zones.monter, h('section.section', { id: 'competences-build' }, h('h2', `Compétences de ${x().nom}`), listeCompetences(x()))));
   tout();
 }

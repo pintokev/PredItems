@@ -113,6 +113,20 @@ export function poidsRole(D, h, role, item, { conseille }) {
   return (ailleurs === 3 ? -40 : conseilRole(D, 'SUPPORT', item.id)?.force === 2 ? -16 : 0) - (role === 'SUPPORT' ? Math.max(0, (item.total - 2400) / 25) : 0);
 }
 
+// ---------- Ordre des compétences ----------
+const PLACES = { PRIMARY: 'P', SECONDARY: 'S', ALTERNATE: 'A', ULTIMATE: 'U' };
+// Dans quel ordre les trois compétences arrivent à leur maximum : « PASPPU… » donne « PAS ».
+export const prioriteDe = (suite) => [...'PSA'].filter((k) => suite.includes(k)).sort((a, b) => suite.lastIndexOf(a) - suite.lastIndexOf(b)).join('');
+// L'ordre pour ce rôle ; sans relevé pour ce rôle, celui du rôle où le héros est le plus joué.
+export function ordreCompetences(h, role) {
+  const o = h.ordre; if (!o) return null;
+  const sien = o.roles[role] ? role : Object.keys(o.roles).sort((a, b) => o.roles[b].parties - o.roles[a].parties)[0], r = o.roles[sien];
+  const comp = (k) => h.competences.find((c) => PLACES[c.touche] === k), niveaux = (k) => [...r.suite].flatMap((x, n) => (x === k ? [n + 1] : [])), priorite = prioriteDe(r.suite);
+  return { role: sien, relevePourRole: sien === role, parties: r.parties, aRevoir: o.aRevoir, raison: o.raisons[priorite] || '', priorite,
+    liste: [...priorite].map((k) => ({ comp: comp(k), niveaux: niveaux(k) })), ultime: r.suite.includes('U') ? { comp: comp('U'), niveaux: niveaux('U') } : null,
+    suite: [...r.suite].map(comp), autre: r.autre ? { liste: [...r.autre[0]].map(comp), part: r.autre[1] } : null };
+}
+
 export function suggerer(D, h, choisis, n = 6, role = null) {
   const tags = new Set(choisis.flatMap((i) => i.tags)), effets = new Set(choisis.flatMap((i) => i.effets.map((e) => e.nom)).filter(Boolean));
   const critique = sommeItems(choisis).CRITICAL_CHANCE || 0;

@@ -1,7 +1,7 @@
 // Assemble les chiffres du jeu, les textes rédigés et les corrections de l'admin. Aucune dépendance au navigateur.
 import { statsTriees, partitif, enumerer, genre, sansAccent, PROFILS } from './termes.js';
 
-export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, nouveautes = null, lexique = [], atouts = {}, roles = {} }) {
+export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, nouveautes = null, lexique = [], atouts = {}, roles = {}, ordres = {} }) {
   const items = new Map(), heros = new Map();
   const nomsAdmin = corrections.noms || {}, synAdmin = corrections.synergies || {};
 
@@ -61,6 +61,7 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
     })).sort((a, b) => b.note - a.note);
     const competences = h.competences.map((k) => { const e = s.effets?.[k.id]; return { ...k, effet: e?.t || [], aRevoir: !!(e && e.emp !== k.emp) }; });
     const H = { ...h, competences, resume: s.resume || '', texteComp: s.competences || {}, items: liste, aRevoir: !!(s.emp && s.emp !== h.emp), cherche: sansAccent(`${h.nom} ${h.id}`) };
+    const o = ordres.heros?.[h.id]; H.ordre = o && Object.keys(o.roles).length ? { ...o, aRevoir: o.emp !== h.competences.map((k) => k.emp).join() } : null;
     H.augments = (h.augments || []).map((a) => atout(a, 'augment', { teinte: '#7fa9b8', heros: [{ heros: H }] })).sort((a, b) => b.conseille - a.conseille || a.fr.localeCompare(b.fr, 'fr'));
     H.eternels = (atouts.heros?.[h.id] || []).map((c) => ({ ...c, eternel: parId.get(c.eternel), benedictions: c.benedictions.map((b) => parId.get(b)) })).filter((c) => c.eternel && c.benedictions.every(Boolean));
     for (const c of H.eternels) c.eternel.heros.push({ heros: H, ...c });
@@ -70,7 +71,7 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
   for (const i of items.values()) i.heros.sort((a, b) => b.note - a.note || a.heros.nom.localeCompare(b.heros.nom, 'fr'));
   // Ce que chaque rôle change. Un item retiré du jeu disparaît du guide.
   const guide = Object.fromEntries(Object.entries(roles).map(([r, g]) => [r, { texte: g.texte, items: new Map(Object.entries(g.items).filter(([id]) => items.has(id))) }]));
-  return { version: jeu.version, sortie: jeu.sortie, notes: jeu.notes, roles: guide, items, heros, atouts: parId, eternels, nouveautes, lexique, corrections };
+  return { version: jeu.version, sortie: jeu.sortie, notes: jeu.notes, roles: guide, patchOrdres: ordres.patch, items, heros, atouts: parId, eternels, nouveautes, lexique, corrections };
 }
 
 export const FILTRES_VIDES = { q: '', stats: [], profils: [], heros: '', renforce: [], tags: [], prix: '', raretes: [], genres: [] };

@@ -4,10 +4,11 @@ import assert from 'node:assert/strict';
 import { chemin, lire } from '../scripts/commun.mjs';
 import { fusionner, filtrer, FILTRES_VIDES } from '../js/fusion.js';
 import { creerSeance, progresVide, typesPossibles, TYPES, SUJETS, ECART_RATE, DELAIS } from '../js/quiz-moteur.js';
-import { totaux, suggerer, alertes, autresHeros, ordreConseille, versLien, depuisLien, incompatibles, placeDansBuild, roleDe, garderRole, roleAvec, utileAuRole } from '../js/conseils.js';
+import { totaux, suggerer, alertes, autresHeros, ordreConseille, versLien, depuisLien, incompatibles, placeDansBuild, roleDe, garderRole, roleAvec, utileAuRole, ordreCompetences, prioriteDe } from '../js/conseils.js';
+import { lirePage } from '../scripts/ordres.mjs';
 import { ROLES } from '../js/termes.js';
 
-const src = Object.fromEntries(['jeu', 'textes', 'synergies', 'lexique', 'nouveautes', 'atouts', 'roles'].map((f) => [f, lire(chemin(`data/${f}.json`))]));
+const src = Object.fromEntries(['jeu', 'textes', 'synergies', 'lexique', 'nouveautes', 'atouts', 'roles', 'ordres'].map((f) => [f, lire(chemin(`data/${f}.json`))]));
 const D = fusionner({ ...src, corrections: { noms: {}, synergies: {} } });
 const items = [...D.items.values()], I = (id) => D.items.get(id), H = (id) => D.heros.get(id);
 let g = 7; const alea = () => { g = (g * 16807) % 2147483647; return g / 2147483647; };
@@ -163,6 +164,30 @@ test('rôle : blason, alertes, rôle habituel et changement de héros', () => {
   const autre = Object.keys(ROLES).find((r) => r !== H('Khaimera').roles[0] && H('Grux').roles.includes(r)); // le rôle suit si le nouveau héros le joue aussi
   assert.equal(roleDe(H('Grux'), { role: roleAvec(D, { heros: 'Khaimera', role: autre }, H('Grux')) }), autre); assert.equal(roleAvec(D, { heros: 'Khaimera' }, H('Muriel')), null);
   assert.equal(depuisLien(D, ['Khaimera', '-', '-', '-', ',,,,NIMPORTE']).role, null); assert.equal(depuisLien(D, ['Khaimera', '-', '-', '-', ',,,,OFFLANE']).role, 'OFFLANE');
+});
+test('compétences à monter : un ordre possible et expliqué, pour les 57 héros dans les 5 rôles', () => {
+  for (const h of D.heros.values()) for (const role of Object.keys(ROLES)) {
+    const o = ordreCompetences(h, role), qui = `${h.nom} ${role}`; assert.ok(o, qui); assert.equal(o.relevePourRole, role in h.ordre.roles, qui); assert.ok(h.ordre.roles[o.role], qui);
+    assert.equal(o.suite.length, 18); assert.ok(o.suite.every(Boolean), qui); assert.ok(o.raison.length > 60, qui); assert.equal(o.aRevoir, false, qui);
+    // Chaque niveau sert une seule fois, et la priorité est bien l'ordre d'arrivée au maximum.
+    assert.deepEqual([...o.liste.flatMap((k) => k.niveaux), ...(o.ultime?.niveaux || [])].sort((a, b) => a - b), Array.from({ length: 18 }, (_, k) => k + 1), qui);
+    assert.deepEqual(o.liste.map((k) => k.niveaux.at(-1)), o.liste.map((k) => k.niveaux.at(-1)).sort((a, b) => a - b), qui);
+    if (h.id === 'Wukong') { assert.equal(o.ultime, null); assert.ok(o.liste.every((k) => k.niveaux.length === 6)); } else assert.deepEqual(o.ultime.niveaux, [6, 11, 16], qui);
+  }
+  const noms = (id, role) => ordreCompetences(H(id), role).liste.map((k) => k.comp.en);
+  assert.deepEqual(noms('Khaimera', 'JUNGLE'), ['Unleash', 'Ambush', 'Invigorate']); assert.equal(noms('Riktor', 'SUPPORT')[0], 'Riplash'); assert.equal(noms('Riktor', 'JUNGLE')[0], 'Electrocute'); assert.equal(noms('Zinx', 'SUPPORT')[0], 'Infuse');
+  assert.equal(prioriteDe('PASPPUPAPAUAASSUSS'), 'PAS'); assert.equal(ordreCompetences({ ordre: null }, 'JUNGLE'), null);
+  // Une compétence change dans un patch : l'ordre passe « à revoir ». Un nouveau héros sans relevé n'en a pas.
+  const jeu = structuredClone(src.jeu); jeu.heros.find((h) => h.id === 'Khaimera').competences[2].emp = 'change'; jeu.heros.push({ ...structuredClone(jeu.heros[0]), id: 'Nouveau', nom: 'Nouveau' });
+  const E = fusionner({ ...src, jeu, corrections: {} }); assert.ok(ordreCompetences(E.heros.get('Khaimera'), 'JUNGLE').aRevoir); assert.equal(ordreCompetences(E.heros.get('Grux'), 'JUNGLE').aRevoir, false); assert.equal(E.heros.get('Nouveau').ordre, null);
+});
+test('compétences à monter : lecture d’une page de relevé', () => {
+  const h = H('Khaimera'), S = { Q: 'Unleash', RMB: 'Ambush', E: 'Invigorate', R: 'Cull' };
+  const build = (parties, o, noms = S) => `<div>Skill Upgrade Priorities</div><b>Q</b><i>50% WR</i><i>${parties} Matches</i><h3>Skill Order</h3><p>Most popular ability upgrade path</p><p>Hack</p><p>(Basic Attack)</p>${Object.entries(o).map(([t, l]) => `<p>${noms[t]} [${t}]</p>${l.map((n) => `<b>${n}</b>`).join('')}`).join('')}`;
+  const A = { Q: [1, 4, 5, 7, 9], RMB: [2, 8, 10, 12, 13], E: [3, 14, 15, 17, 18], R: [6, 11, 16] }, B = { ...A, Q: A.RMB, RMB: A.Q }, troue = { ...A, E: [3, 14, 15, 17] };
+  assert.deepEqual(lirePage(build('1,200', A), h), { suite: 'PASPPUPAPAUAASSUSS', total: 1200, autre: '' });
+  assert.deepEqual(lirePage(build(40, A) + build(100, B) + build(60, A) + build(500, troue), h), { suite: 'PASPPUPAPAUAASSUSS', total: 200, autre: 'APS 50' }); // une suite incomplète ne compte pas
+  assert.equal(lirePage(build(10, A), h), null); assert.throws(() => lirePage(build(90, A, { ...S, Q: 'Autre' }), h), /s'appelle/);
 });
 test('build : alertes attendues', () => {
   const a = (h, l) => alertes(D, H(h), null, l.map(I)).map((x) => x.genre);
