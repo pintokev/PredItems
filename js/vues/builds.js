@@ -7,7 +7,7 @@ import { badges, choisirItem, corpsFiche, filtresItems } from './items.js';
 import { ligneAtout, ligneChoix, choisirAugment, choisirEternel, choisirBenediction } from './atouts.js';
 import { detailItem, listeCompetences, nomComp } from './detail.js';
 import { tuileHeros } from './heros.js';
-import { lireBuilds, lireEnCours, garderEnCours, ouvrirEnCours, estEnregistre, nomBuild, nouveauBuild } from './encours.js';
+import { lireBuilds, lireEnCours, garderEnCours, ouvrirEnCours, estEnregistre, nomBuild, nouveauBuild, badgeRole } from './encours.js';
 
 let niveau = NIVEAU_MAX;
 const grand = (t) => t.replace(/^./, (l) => l.toUpperCase());
@@ -15,15 +15,16 @@ const PROFIL_CLASSE = { SHARPSHOOTER: 'TIREUR', FIGHTER: 'COMBATTANT', MAGE: 'MA
 
 export function vueBuilds(vue) {
   const D = app.D, l = lireBuilds().filter((b) => D.heros.has(b.heros));
-  const parHeros = new Map(), avant = (b) => [ROLES[roleDe(D.heros.get(b.heros), b)], ...[b.augment, b.eternel].map((id) => D.atouts.get(id)?.fr)].filter(Boolean).join(', ');
+  const parHeros = new Map(), avant = (b) => [b.augment, b.eternel].map((id) => D.atouts.get(id)?.fr).filter(Boolean).join(', ');
+  const titre = (b) => h('p.nom-role', h('a.nom', { href: versLien(b) }, nomBuild(b)), badgeRole(b));
   for (const b of l) (parHeros.get(b.heros) || parHeros.set(b.heros, []).get(b.heros)).push(b);
   const carte = (b) => { const x = D.heros.get(b.heros); return h('div.carte-build', { 'data-build': b.id },
     h('a', { href: versLien(b), tabindex: '-1', 'aria-hidden': 'true' }, imgHeros(x, 64)),
-    h('div', h('a.nom', { href: versLien(b) }, b.nom || `Build ${x.nom}`), h('div.mini', b.items.filter((i) => D.items.has(i)).map((i) => imgItem(D.items.get(i), 36, D.items.get(i).fr))), avant(b) && h('p.discret.petit', avant(b))),
+    h('div', titre(b), h('div.mini', b.items.filter((i) => D.items.has(i)).map((i) => imgItem(D.items.get(i), 36, D.items.get(i).fr))), avant(b) && h('p.discret.petit', avant(b))),
     h('button.bouton.nu', { type: 'button', onclick: () => { const E = lireEnCours(), sien = E && (E.id === b.id || versLien(E) === versLien(b)); rangement.ecrire('builds', lireBuilds().filter((k) => k.id !== b.id)); if (sien) garderEnCours(null); vueBuilds(vue); annoncer('Build supprimé.', { nom: 'Annuler', faire: () => { rangement.ecrire('builds', [...lireBuilds(), b]); if (sien) garderEnCours(E); vueBuilds(vue); } }); } }, 'Supprimer')); };
   // Commencé ou modifié, mais pas encore enregistré.
   const E = lireEnCours(), brouillon = E && (E.items.length || E.blason || E.augment || E.eternel) && !estEnregistre(E) && h('section', { id: 'en-cours' }, h('h2', 'Pas encore enregistré'),
-    h('div.carte-build', h('a', { href: versLien(E), tabindex: '-1', 'aria-hidden': 'true' }, imgHeros(D.heros.get(E.heros), 64)), h('div', h('a.nom', { href: versLien(E) }, nomBuild(E)), h('div.mini', E.items.map((i) => imgItem(D.items.get(i), 36, D.items.get(i).fr)))), h('a.bouton', { href: versLien(E) }, 'Reprendre')));
+    h('div.carte-build', h('a', { href: versLien(E), tabindex: '-1', 'aria-hidden': 'true' }, imgHeros(D.heros.get(E.heros), 64)), h('div', titre(E), h('div.mini', E.items.map((i) => imgItem(D.items.get(i), 36, D.items.get(i).fr)))), h('a.bouton', { href: versLien(E) }, 'Reprendre')));
   vue.replaceChildren(h('div', h('div.tete', h('h1', 'Builds'), h('button.bouton.or', { type: 'button', id: 'nouveau-build', onclick: () => choisirHeros((x, role) => { location.hash = versLien(nouveauBuild(x, role)); }) }, 'Nouveau build')), brouillon,
     l.length ? [...parHeros].map(([id, bs]) => h('section.section', h('h2', D.heros.get(id).nom), bs.map(carte)))
       : !brouillon && h('p.attente', "Tu n'as pas encore de build. Choisis un héros : l'app te propose les items un par un et t'explique pourquoi.")));

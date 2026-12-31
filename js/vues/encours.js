@@ -2,12 +2,15 @@
 import { app, rangement } from '../etat.js';
 import { h, imgItem, imgHeros, feuille, annoncer } from '../dom.js';
 import { versLien, depuisLien, placeDansBuild, utileAuRole, direJoue, garderRole, roleDe, EMPLACEMENTS } from '../conseils.js';
-import { enumerer, ligneStats, NOTES, EN_ROLE } from '../termes.js';
+import { enumerer, ligneStats, NOTES, ROLES, EN_ROLE } from '../termes.js';
 import { choisirHeros } from './builds.js';
 
 export const lireBuilds = () => rangement.lire('builds', []);
 export const nomBuild = (b) => b.nom || `Build ${app.D.heros.get(b.heros).nom}`;
 export const estEnregistre = (b) => lireBuilds().some((k) => versLien(k) === versLien(b));
+
+// Le rôle du build, en badge à côté de son nom.
+export const badgeRole = (b) => { const r = roleDe(app.D.heros.get(b.heros), b); return r && h('span.badge-role', { 'data-role': r }, ROLES[r]); };
 
 let memoire = null; // sert seulement si le stockage de l'appareil est bloqué
 export function lireEnCours() {
@@ -28,7 +31,7 @@ export const nouveauBuild = (x, role) => ({ heros: x.id, role: garderRole(x, rol
 function choisirBuild(faire) {
   const B = lireEnCours(), l = lireBuilds().filter((b) => app.D.heros.has(b.heros)), autreHeros = () => choisirHeros((x, role) => faire(nouveauBuild(x, role)), 'Un build pour quel héros ?');
   if (!B && !l.length) { autreHeros(); return; }
-  const ligne = (b) => h('button.ligne-item', { type: 'button', 'data-choix-build': b.id, onclick: () => { d.close(); faire(b); } }, imgHeros(app.D.heros.get(b.heros), 51), h('span', h('span.nom', nomBuild(b)), h('span.sous', ` ${b.items.length} item${b.items.length > 1 ? 's' : ''} sur ${EMPLACEMENTS}`)));
+  const ligne = (b) => h('button.ligne-item', { type: 'button', 'data-choix-build': b.id, onclick: () => { d.close(); faire(b); } }, imgHeros(app.D.heros.get(b.heros), 51), h('span', h('span.nom', nomBuild(b), ' ', badgeRole(b)), h('span.sous', ` ${b.items.length} item${b.items.length > 1 ? 's' : ''} sur ${EMPLACEMENTS}`)));
   const d = feuille('Ajouter à quel build ?', [h('div.rang', h('button.bouton.or', { type: 'button', id: 'commencer-build', onclick: () => { d.close(); autreHeros(); } }, 'Nouveau build'),
     B && h('button.bouton.nu', { type: 'button', id: 'ranger-build', onclick: () => { d.close(); changer(null); annoncer('Barre du build cachée.', { nom: 'Annuler', faire: () => changer(B) }); } }, 'Cacher la barre')),
   l.length > 0 && h('div.section', h('h3', 'Mes builds'), l.map(ligne))]);

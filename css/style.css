@@ -202,6 +202,9 @@ details { margin-top: 1rem; } summary { cursor: pointer; color: var(--brume); pa
 .achats { counter-reset: a; } .achats li { display: grid; grid-template-columns: 1.6rem 2.7rem 1fr auto; gap: .7rem; align-items: center; padding: .5rem 0; } .achats li + li { border-top: 1px solid #263e4a; } .achats li::before { counter-increment: a; content: counter(a); font-weight: 700; color: var(--brume); text-align: center; } .achats img { width: 2.7rem; height: 2.7rem; }
 .fleches { display: flex; gap: .3rem; } .fleches button { width: 2.6rem; height: 2.6rem; border-radius: 8px; background: var(--ardoise); font-size: 1.1rem; } .fleches button[disabled] { opacity: .3; }
 .mini { display: flex; gap: .15rem; flex-wrap: wrap; } .mini img { width: 2.3rem; height: 2.3rem; }
+.nom-role { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .55rem; margin-bottom: .3rem; } .nom-role .nom { line-height: 1.2; }
+.badge-role { --role: var(--brume); display: inline-block; padding: .08rem .6rem; border: 1.5px solid var(--role); border-radius: 99px; color: var(--role); font-size: .88rem; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+[data-role=JUNGLE] { --role: #8cc873; } [data-role=OFFLANE] { --role: #f0937a; } [data-role=MIDLANE] { --role: #69b1ea; } [data-role=CARRY] { --role: #f3c55f; } [data-role=SUPPORT] { --role: #c39bf5; }
 .carte-build { display: grid; grid-template-columns: 4rem 1fr auto; gap: .3rem .9rem; align-items: center; padding: .9rem 0; } .carte-build + .carte-build { border-top: 1px solid #263e4a; } .carte-build > a img { width: 4rem; height: 4rem; border-radius: 11px; } .carte-build .nom { font-weight: 700; font-size: 1.12rem; color: inherit; text-decoration: none; }
 
 /* Augments, Éternels, bénédictions */
