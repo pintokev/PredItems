@@ -186,7 +186,7 @@ details { margin-top: 1rem; } summary { cursor: pointer; color: var(--brume); pa
 .feuille .bloc { background: #15232c; } .feuille .actifs:empty { display: none; }
 
 /* Builds */
-.feuille .recherche + div:has(> .puces) { margin: .5rem 0 1rem; } #role-build { max-width: 36rem; margin-top: 1rem; } #role-build .segments button { padding-inline: .2rem; } #guide-role { max-width: 42rem; } #guide-role b { color: var(--pierre); } .raison-role { color: #cfd9d9; } .raison-role b { color: #f1cf83; }
+.feuille .recherche + div:has(> .puces) { margin: .5rem 0 1rem; } #role-build { max-width: 36rem; margin-top: 1rem; } #items-heros .segments { max-width: 36rem; margin: .6rem 0; } #role-build .segments button, #items-heros .segments button { padding-inline: .2rem; } .raison-joue { color: #8fd3a8; font-weight: 600; } #guide-role { max-width: 42rem; } #guide-role b { color: var(--pierre); } .raison-role { color: #cfd9d9; } .raison-role b { color: #f1cf83; }
 .build-tete { display: grid; grid-template-columns: 4.4rem 1fr; gap: .9rem; align-items: center; } .build-tete button img { width: 4.4rem; height: 4.4rem; border-radius: 12px; }
 .emplacements { display: grid; grid-template-columns: repeat(7, 1fr); gap: .35rem; margin: 1rem 0; position: sticky; top: 0; z-index: 9; background: var(--nuit); padding: .5rem 0; }
 .emplacement { aspect-ratio: 1; border-radius: 10px; background: #111c24; box-shadow: inset 0 0 0 1.5px var(--trait); display: grid; place-items: center; color: var(--brume); font-size: 1.6rem; line-height: 1; padding: 0; min-width: 0; }
@@ -195,7 +195,7 @@ details { margin-top: 1rem; } summary { cursor: pointer; color: var(--brume); pa
 .suggestion { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; gap: .1rem .8rem; padding: .85rem 0; align-items: start; } .suggestion + .suggestion { border-top: 1px solid #263e4a; } .suggestion > a img { width: 3.4rem; height: 3.4rem; } .suggestion p { font-size: 1rem; line-height: 1.4; }
 .suggestion .bouton { min-height: 2.6rem; padding: .3rem .9rem; }
 /* Sur téléphone, l'explication passe sous l'image et le bouton pour garder des lignes lisibles. */
-@media (max-width: 40rem) { .suggestion > div { display: contents; } .suggestion .haut { grid-column: 2; align-self: end; } .suggestion .comp { grid-column: 2; } .suggestion > a { grid-row: 1 / span 2; } .suggestion .bouton { grid-area: 1 / 3 / span 2; } .suggestion p:not(.haut, .comp), .suggestion .detail { grid-column: 1 / -1; margin-top: .3rem; } }
+@media (max-width: 40rem) { .suggestion > div { display: contents; } .suggestion .haut { grid-column: 2; align-self: end; } .suggestion .comp, .suggestion .raison-joue { grid-column: 2; } .suggestion > a { grid-row: 1 / span 2; } .suggestion .bouton { grid-area: 1 / 3 / span 2; } .suggestion p:not(.haut, .comp, .raison-joue), .suggestion .detail { grid-column: 1 / -1; margin-top: .3rem; } }
 .synergie .bouton[data-modifier], #modifier-nom { margin-top: .7rem; }
 .totaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.6rem, 1fr)); gap: .8rem 1rem; margin-top: 1rem; } .totaux div { min-width: 0; } .totaux dt { color: var(--brume); font-size: .95rem; line-height: 1.2; } .totaux dd { font-weight: 750; font-size: 1.35rem; font-variant-numeric: tabular-nums; line-height: 1.25; } .totaux small { display: block; font-weight: 400; font-size: .9rem; color: var(--brume); }
 .niveau { display: flex; align-items: center; gap: 1rem; } .niveau input { flex: 1; accent-color: var(--or); min-height: 2.6rem; } .niveau output { font-weight: 700; min-width: 5.6rem; }

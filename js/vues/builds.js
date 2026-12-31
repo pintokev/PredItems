@@ -1,6 +1,6 @@
 import { app, rangement } from '../etat.js';
 import { h, imgItem, imgHeros, imgAtout, riche, feuille, annoncer, puces, segments } from '../dom.js';
-import { totaux, suggerer, alertes, autresHeros, ordreConseille, incompatibles, versLien, depuisLien, compatibilite, blasonFinal, roleDe, garderRole, roleAvec, poidsRole, utileAuRole, EMPLACEMENTS, NIVEAU_MAX } from '../conseils.js';
+import { totaux, suggerer, alertes, autresHeros, ordreConseille, incompatibles, versLien, depuisLien, compatibilite, blasonFinal, roleDe, garderRole, roleAvec, poidsRole, utileAuRole, direJoue, sourceRole, EMPLACEMENTS, NIVEAU_MAX } from '../conseils.js';
 import { blocOrdre, rappelOrdre } from './ordre.js';
 import { nombre, NOTES, ROLES, EN_ROLE, enumerer, sansAccent } from '../termes.js';
 import { badges, choisirItem, corpsFiche, filtresItems } from './items.js';
@@ -10,6 +10,7 @@ import { tuileHeros } from './heros.js';
 import { lireBuilds, lireEnCours, garderEnCours, ouvrirEnCours, estEnregistre, nomBuild, nouveauBuild } from './encours.js';
 
 let niveau = NIVEAU_MAX;
+const grand = (t) => t.replace(/^./, (l) => l.toUpperCase());
 const PROFIL_CLASSE = { SHARPSHOOTER: 'TIREUR', FIGHTER: 'COMBATTANT', MAGE: 'MAGE', ASSASSIN: 'ASSASSIN', EXECUTIONER: 'ASSASSIN', TANK: 'TANK', WARDEN: 'TANK', SUPPORT: 'SUPPORT', ENCHANTER: 'SUPPORT', CATCHER: 'SUPPORT' };
 
 export function vueBuilds(vue) {
@@ -66,7 +67,7 @@ export function vueBuild(vue, p) {
     const autres = items().filter((_, k) => k !== place), l = suggerer(D, x(), autres, Infinity, role()), par = new Map(l.map((k) => [k.item.id, k]));
     choisirItem('Choisir un item', {
       liste: [...D.items.values()].filter((i) => i.genre === 'fini'), build: B, filtres: filtresItems,
-      conseil: `Conseillés pour ${x().nom}`, suggestions: l.filter((k) => k.note || k.role || k.score >= 40).map((k) => k.item), raison: (i) => { const k = par.get(i.id); return k && pourquoi(k.note ? k.raison : null, k.role); },
+      conseil: `Conseillés pour ${x().nom}`, suggestions: l.filter((k) => k.note || k.role || k.joue || k.score >= 40).map((k) => k.item), raison: (i) => { const k = par.get(i.id); return k && pourquoi(k.note ? k.raison : null, k.role); },
       bloque: (i) => { const c = autres.find((a) => incompatibles(a, i)); return c ? (c.id === i.id ? 'Déjà dans le build' : `Incompatible avec ${c.fr}`) : null; }, choisir: (i) => mettre(i, place),
     });
   };
@@ -107,12 +108,12 @@ export function vueBuild(vue, p) {
 
     const pleins = L.length >= EMPLACEMENTS, s = pleins ? [] : suggerer(D, x(), L, 5, role()), ici = EN_ROLE[role()], habituels = x().roles.map((r) => EN_ROLE[r].replace(/^./, (l) => l.toLowerCase()));
     const proposer = (k) => { const comp = x().competences.find((z) => z.id === k.comp); return h('div.suggestion', { 'data-suggestion': k.item.id }, h('a', { href: `#/items/${k.item.id}`, tabindex: '-1', 'aria-hidden': 'true' }, imgItem(k.item, 54)),
-      h('div', h('p.haut', h('b', k.item.fr), ' ', k.note ? h(`span.note.note-${k.note}`, NOTES[k.note]) : h('span.note.note-1', 'Compatible')), comp && nomComp(comp), h('p', riche(k.raison)), k.role && h('p.raison-role', h('b', `${ici} : `), k.role), detailItem(k.item), k.avec.length > 0 && h('p.discret', `Va bien avec ${enumerer(k.avec.map((a) => a.fr))}, déjà dans ton build.`)),
+      h('div', h('p.haut', h('b', k.item.fr), ' ', k.note ? h(`span.note.note-${k.note}`, NOTES[k.note]) : !k.joue && h('span.note.note-1', 'Compatible')), k.joue && h('p.raison-joue', `${grand(k.joue.texte)}.`), comp && nomComp(comp), h('p', riche(k.raison)), k.role && h('p.raison-role', h('b', `${ici} : `), k.role), detailItem(k.item), k.avec.length > 0 && h('p.discret', `Va bien avec ${enumerer(k.avec.map((a) => a.fr))}, déjà dans ton build.`)),
       h('button.bouton', { type: 'button', 'aria-label': `Ajouter ${k.item.fr}`, onclick: () => mettre(k.item) }, 'Ajouter')); };
     // Ceux que le rôle rend utiles mais que le classement général laisse plus bas.
     const aussi = pleins ? [] : suggerer(D, x(), L, Infinity, role()).slice(5).filter((k) => k.role).slice(0, 2);
     zones.sugg.replaceChildren(h('h2', pleins ? 'Build complet' : L.length ? 'Et ensuite ?' : 'Par quoi commencer'),
-      D.roles[role()] && h('p.discret', { id: 'guide-role' }, h('b', `${ici} : `), D.roles[role()].texte.replace(/^./, (l) => l.toLowerCase()), !x().roles.includes(role()) && habituels.length > 0 && ` ${x().nom} se joue d'habitude ${enumerer(habituels)} : ses items conseillés sont surtout pensés pour ça.`),
+      D.roles[role()] && h('p.discret', { id: 'guide-role' }, h('b', `${ici} : `), D.roles[role()].texte.replace(/^./, (l) => l.toLowerCase()), !x().roles.includes(role()) && habituels.length > 0 && ` ${x().nom} se joue d'habitude ${enumerer(habituels)}.`, ` ${sourceRole(D, x(), role())}`),
       ...(pleins ? [h('p.discret', 'Touche un item pour le remplacer.')] : [h('div', { id: 'suggestions' }, s.map(proposer)),
       ...(aussi.length ? [h('h3.section', `${aussi.length > 1 ? 'Aussi utiles' : 'Aussi utile'} ${ici.replace(/^./, (l) => l.toLowerCase())}`), h('div', { id: 'suggestions-role' }, aussi.map(proposer))] : []),
       h('div.rang.section', h('button.bouton.nu', { type: 'button', id: 'remplir', onclick: () => { while (B.items.length < EMPLACEMENTS) { const n = suggerer(D, x(), items(), 1, role())[0]; if (!n) break; B.items.push(n.item.id); } if (!B.blason) B.blason = classerBlasons(D, x(), role())[0]?.id || null; const c = x().eternels[0]; if (!B.augment) B.augment = x().augments[0]?.id || null; if (!B.eternel && c) { B.eternel = c.eternel.id; B.benedictions = c.benedictions.map((k) => k.id); } B.items = ordreConseille(x(), items()).map((i) => i.id); tout(); scrollTo(0, 0); } }, 'Compléter automatiquement'), h('a.bouton.nu', { href: '#/items', id: 'parcourir' }, 'Choisir dans tous les items'))]));

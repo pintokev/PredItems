@@ -81,6 +81,10 @@ export function compiler({ refaireEmpreintes = [] } = {}) {
     if (l[0] === '!') ordres.patch = c[0];
     else if (l[0] === '@') { const H = herosParId.get(c[0]); if (!H || ordres.heros[c[0]]) erreurs.push(`ordres.txt : héros inconnu ou en double ${c[0]}`); O = ordres.heros[c[0]] = { emp: H?.competences.map((k) => k.emp).join(), roles: {}, raisons: {} }; }
     else if (l[0] === '=') O.roles[c[0]] = { suite: c[1], parties: Number(c[2]), ...(c[3] && { autre: [c[3].split(' ')[0], Number(c[3].split(' ')[1])] }) };
+    else if (l[0] === '+') {
+      const lireListe = (t) => Object.fromEntries((t || '').split(',').filter(Boolean).map((x) => { const [id, ...n] = x.split(' '); if (!parId.has(id)) erreurs.push(`ordres.txt : item inconnu ${id}`); return [id, n.length > 1 ? n.map(Number) : Number(n[0])]; }));
+      (O.joues ??= {})[c[0]] = { parties: Number(c[1]), items: lireListe(c[2]), blasons: lireListe(c[3]) };
+    }
     else if (l[0] === '?') O.raisons[c[0]] = c.slice(1).join('|');
     else erreurs.push(`ordres.txt : ligne inattendue ${l}`);
   }

@@ -46,6 +46,13 @@ for (const r of Object.keys(ROLES)) {
 }
 for (const h of jeu.heros) for (const r of h.roles) if (!ROLES[r]) erreur(`${h.nom} : rôle inconnu ${r}`);
 
+// ---------- Items joués ----------
+for (const [id, o] of Object.entries(ordres.heros)) for (const [r, j] of Object.entries(o.joues || {})) {
+  if (!ROLES[r] || !(j.parties >= 15) || Object.keys(j.items).length < 3) erreur(`${id} : relevé d'items illisible en ${r}`);
+  for (const [k, v] of Object.entries(j.items)) { const i = D.items.get(k); if (!i) manque(`${id}, ${r} : ${k} n'est plus dans le jeu`); else if (i.genre !== 'fini' || v.length !== 2 || v.some((n) => !(n >= 0 && n <= 100))) erreur(`${id}, ${r} : relevé faux pour ${k}`); }
+  for (const [k, n] of Object.entries(j.blasons)) { const i = D.items.get(k); if (!i) manque(`${id}, ${r} : ${k} n'est plus dans le jeu`); else if (i.genre !== 'blason' || !(n > 0 && n <= 100)) erreur(`${id}, ${r} : relevé faux pour ${k}`); }
+}
+
 // ---------- Ordre des compétences ----------
 if (!/^\d+\.\d+$/.test(ordres.patch)) erreur('Ordre des compétences : patch du relevé absent');
 for (const h of D.heros.values()) {

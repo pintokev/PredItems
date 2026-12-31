@@ -61,7 +61,10 @@ export function fusionner({ jeu, textes = {}, synergies = {}, corrections = {}, 
     })).sort((a, b) => b.note - a.note);
     const competences = h.competences.map((k) => { const e = s.effets?.[k.id]; return { ...k, effet: e?.t || [], aRevoir: !!(e && e.emp !== k.emp) }; });
     const H = { ...h, competences, resume: s.resume || '', texteComp: s.competences || {}, items: liste, aRevoir: !!(s.emp && s.emp !== h.emp), cherche: sansAccent(`${h.nom} ${h.id}`) };
-    const o = ordres.heros?.[h.id]; H.ordre = o && Object.keys(o.roles).length ? { ...o, aRevoir: o.emp !== h.competences.map((k) => k.emp).join() } : null;
+    // Ce que les joueurs achètent avec lui, rôle par rôle.
+    const o = ordres.heros?.[h.id], presents = (l) => new Map(Object.entries(l || {}).filter(([id]) => items.has(id)));
+    H.joues = Object.fromEntries(Object.entries(o?.joues || {}).map(([r, j]) => [r, { parties: j.parties, items: presents(j.items), blasons: presents(j.blasons) }]));
+    H.ordre = o && Object.keys(o.roles).length ? { ...o, aRevoir: o.emp !== h.competences.map((k) => k.emp).join() } : null;
     H.augments = (h.augments || []).map((a) => atout(a, 'augment', { teinte: '#7fa9b8', heros: [{ heros: H }] })).sort((a, b) => b.conseille - a.conseille || a.fr.localeCompare(b.fr, 'fr'));
     H.eternels = (atouts.heros?.[h.id] || []).map((c) => ({ ...c, eternel: parId.get(c.eternel), benedictions: c.benedictions.map((b) => parId.get(b)) })).filter((c) => c.eternel && c.benedictions.every(Boolean));
     for (const c of H.eternels) c.eternel.heros.push({ heros: H, ...c });

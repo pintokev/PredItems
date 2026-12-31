@@ -104,9 +104,65 @@ export function utileAuRole(D, h, role, item) {
   const w = profilStats(D, h), puissances = ['PHYSICAL_POWER', 'MAGICAL_POWER'].filter((s) => item.stats[s]);
   return (item.genre === 'blason' || c.score >= 28) && (!r.besoin || h.profil[r.besoin]) && (!puissances.length || puissances.some((s) => (w[s] || 0) >= 0.3)) ? r : null;
 }
-// Un item du guide passe devant s'il convient aussi au héros ; ce qui est fait pour un autre rôle recule.
-export function poidsRole(D, h, role, item, { conseille }) {
+
+// ---------- Ce que jouent les autres ----------
+const minuscule = (t) => t.replace(/^./, (l) => l.toLowerCase());
+// Deux héros se ressemblent si leurs meilleurs items donnent les mêmes stats, et s'ils se battent à la même distance.
+function ressemblance(D, a, b) {
+  const x = profilStats(D, a), y = profilStats(D, b); let xy = 0, xx = 0, yy = 0;
+  for (const s of new Set([...Object.keys(x), ...Object.keys(y)])) { xy += (x[s] || 0) * (y[s] || 0); xx += (x[s] || 0) ** 2; yy += (y[s] || 0) ** 2; }
+  return (xy / (Math.sqrt(xx * yy) || 1)) * ((a.base.PORTEE > 600) === (b.base.PORTEE > 600) ? 1 : 0.8);
+}
+const tenus = (j) => j.parties / (j.parties + 15); // un relevé de 20 parties compte moins qu'un relevé de 500
+const caches = new WeakMap();
+// Ce que les joueurs achètent avec ce héros dans ce rôle. Personne ou presque ne l'y joue ? Alors ce qu'achètent les héros qui lui ressemblent le plus dans ce rôle.
+export function jouesAuRole(D, h, role) {
+  const c = caches.get(h) || caches.set(h, {}).get(h); if (c[role]) return c[role];
+  const sien = h.joues?.[role], force = ([debut, fin]) => Math.min(1, (debut + 0.6 * fin) / 100), items = new Map(), blasons = new Map();
+  if (sien) {
+    for (const [id, v] of sien.items) items.set(id, { part: force(v), poids: 45 * Math.sqrt(force(v)) * tenus(sien) });
+    for (const [id, v] of sien.blasons) blasons.set(id, { part: v / 100, poids: 60 * Math.sqrt(v / 100) * tenus(sien) });
+    return (c[role] = { sien: true, parties: sien.parties, items, blasons, proches: [] });
+  }
+  const proches = [...D.heros.values()].filter((y) => y !== h && y.joues?.[role]).map((y) => ({ y, s: ressemblance(D, h, y) })).filter((k) => k.s >= 0.72).sort((a, b) => b.s - a.s).slice(0, 3);
+  const total = proches.reduce((a, k) => a + k.s * tenus(k.y.joues[role]), 0);
+  for (const [cible, champ, n] of [[items, 'items', 32], [blasons, 'blasons', 40]]) for (const { y, s } of proches) for (const [id, v] of y.joues[role][champ]) {
+    const p = champ === 'items' ? force(v) : v / 100, e = cible.get(id) || cible.set(id, { part: 0, de: [] }).get(id); e.part += (p * s * tenus(y.joues[role])) / total; if (p >= 0.2) e.de.push(y.nom); e.poids = n * Math.sqrt(e.part);
+  }
+  return (c[role] = { sien: false, parties: 0, items, blasons, proches: proches.map((k) => k.y) });
+}
+// « très joué en mid sur Skylar », ou « souvent joué en mid par Wraith et Skylar, qui lui ressemblent ».
+export function direJoue(D, h, role, item) {
+  if (!D.roles[role]) return null;
+  const j = jouesAuRole(D, h, role), e = j[item.genre === 'blason' ? 'blasons' : 'items'].get(item.id); if (!e || e.part < 0.1 || (!j.sien && !e.de.length)) return null;
+  const mot = e.part >= 0.5 ? 'très joué' : e.part >= 0.2 ? 'souvent joué' : 'parfois joué';
+  const court = `${mot} ${minuscule(EN_ROLE[role])}`; return { mot, court, texte: j.sien ? `${court} sur ${h.nom}` : `${court} par ${enumerer(e.de)}, qui ${e.de.length > 1 ? 'lui ressemblent' : 'lui ressemble'}`, sien: j.sien };
+}
+// D'où viennent les conseils pour ce rôle, dit franchement.
+export function sourceRole(D, h, role) {
+  const j = jouesAuRole(D, h, role), en = minuscule(EN_ROLE[role]);
+  if (j.sien) return `Ce qui est « joué » vient de ${j.parties} parties de ${h.nom} ${en}, patch ${D.patchOrdres}${j.parties < 60 ? ' : c\'est peu, prends-le comme une piste' : ''}.`;
+  return `Trop peu de parties de ${h.nom} ${en} pour savoir ce qui y marche : ${j.proches.length ? `l'app regarde aussi ce qu'achètent ${enumerer(j.proches.map((y) => y.nom))} dans ce rôle, car ${j.proches.length > 1 ? 'ils lui ressemblent' : 'il lui ressemble'}` : 'ces conseils partent surtout de ses compétences'}.`;
+}
+
+// Les joueurs le prennent vraiment avec ce héros dans ce rôle.
+export const estJoue = (D, h, role, item) => { const j = D.roles[role] && jouesAuRole(D, h, role), e = j?.sien && j[item.genre === 'blason' ? 'blasons' : 'items'].get(item.id); return !!e && e.part >= 0.2; };
+
+// Un item du guide passe devant s'il convient aussi au héros, un item vraiment joué dans ce rôle aussi ; ce qui est fait pour un autre rôle recule.
+export function poidsRole(D, h, role, item, c) {
   if (!D.roles[role]) return 0;
+  const j = jouesAuRole(D, h, role), e = j[item.genre === 'blason' ? 'blasons' : 'items'].get(item.id), g = poidsGuide(D, h, role, item, c);
+  if (item.genre === 'blason') return g + (e?.poids || 0);
+  // Un achat rare dont une stat ne sert à rien au héros ne prouve rien.
+  if (e && e.part < 0.2 && Object.keys(item.stats).some((s) => statInutile(D, h, s))) return g;
+  // Les joueurs l'achètent avec ce héros : cela compte plus que l'avis général sur le rôle, même si l'app ne le conseillait pas.
+  if (e && j.sien) return Math.max(g, e.poids) + Math.max(0, 58 + 28 * Math.min(1, e.part / 0.5) * tenus(j) - c.score);
+  // Les héros qui lui ressemblent l'achètent : à condition qu'il en ait l'usage.
+  if (e) return c.score < 25 || Object.keys(item.stats).some((s) => statInutile(D, h, s)) ? g : (g < 0 ? g : 0) + Math.max(g, e.poids) + Math.max(0, 50 + 20 * Math.min(1, e.part / 0.4) - c.score);
+  // Conseillé par l'app, mais personne ne l'achète avec lui dans ce rôle : il passe derrière.
+  return g - (j.sien ? 28 * tenus(j) : 0);
+}
+function poidsGuide(D, h, role, item, { conseille }) {
   if (conseilRole(D, role, item.id)) { const r = utileAuRole(D, h, role, item); if (r?.force === 3 && item.genre === 'blason') return 100; return r ? (conseille ? [0, 8, 30, 34] : [0, 12, 40, 44])[r.force] : 0; }
   const ailleurs = Math.max(0, ...Object.keys(D.roles).map((k) => conseilRole(D, k, item.id)?.force || 0));
   // En support, l'or manque : les items chers attendent.
@@ -150,9 +206,15 @@ export function suggerer(D, h, choisis, n = 6, role = null) {
     if (i.stats.ATTACK_SPEED && totaux(h, NIVEAU_MAX, [...choisis, i]).DEPASSE) score -= 60;
     if (i.id === 'CursedRing' && choisis.filter((x) => x.tags.includes('IM')).length < 2) score -= 25;
     if (score < 30) continue;
-    liste.push({ item: i, score, note: c.conseille?.note || 0, comp: c.conseille?.comp, avec, raison: c.conseille ? c.conseille.pourquoi : raisonAuto(D, h, i), auto: !c.conseille, role: utileAuRole(D, h, role, i)?.raison || null });
+    liste.push({ item: i, score, note: c.conseille?.note || 0, comp: c.conseille?.comp, avec, raison: c.conseille ? c.conseille.pourquoi : raisonAuto(D, h, i), auto: !c.conseille, role: utileAuRole(D, h, role, i)?.raison || null, joue: direJoue(D, h, role, i) });
   }
   return liste.sort((a, b) => b.score - a.score || a.item.total - b.item.total).slice(0, n);
+}
+
+// Tous les items qui vont au héros dans ce rôle, du meilleur au moins bon, sans tenir compte d'un build commencé.
+export function classerItems(D, h, role) {
+  return [...D.items.values()].filter((i) => i.genre === 'fini' && !i.evolue).map((i) => { const c = compatibilite(D, h, i); return { item: i, score: c.score + poidsRole(D, h, role, i, c), conseille: c.conseille, raison: c.conseille ? c.conseille.pourquoi : raisonAuto(D, h, i), role: utileAuRole(D, h, role, i)?.raison || null, joue: direJoue(D, h, role, i) }; })
+    .sort((a, b) => b.score - a.score || a.item.total - b.item.total);
 }
 
 // ---------- Alertes ----------
@@ -164,7 +226,7 @@ export function alertes(D, h, blason, items, role = null) {
   }
   for (const i of tous) {
     const inutiles = Object.keys(i.stats).map((s) => [s, statInutile(D, h, s)]).filter((x) => x[1]);
-    const nom = (s) => STATS[s].nom.toLowerCase().replace(/^pv/, 'PV'), conseille = h.items.some((x) => x.id === i.id);
+    const nom = (s) => STATS[s].nom.toLowerCase().replace(/^pv/, 'PV'), conseille = h.items.some((x) => x.id === i.id) || estJoue(D, h, role, i);
     if (inutiles.length) {
       const perdu = `${enumerer(inutiles.map(([s]) => nom(s)))} ne ${inutiles.length > 1 ? 'servent' : 'sert'} à rien ici, car ${[...new Set(inutiles.map((x) => x[1]))].join(', et ')}`;
       if (conseille) dire('info', `${i.fr} : ${perdu}. Son effet reste un bon choix.`, [i.id]);

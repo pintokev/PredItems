@@ -13,7 +13,7 @@ Projet de fan non officiel, gratuit et sans publicité, ni affilié à Omeda Stu
 | `npm ci` | installer les outils |
 | `npm run maj` | récupérer la dernière version du jeu |
 | `npm run textes` | compiler les textes français (`textes/`) |
-| `node scripts/ordres.mjs` | relever l'ordre des compétences le plus joué (à chaque patch) |
+| `node scripts/ordres.mjs` | relever l'ordre des compétences et les items les plus joués, par héros et par rôle (à chaque patch) |
 | `npm run controle` | vérifier tout le contenu |
 | `npm run site` | préparer le dossier `site/` |
 | `npm test` | lancer les tests |

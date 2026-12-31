@@ -1,135 +1,174 @@
 // Ordre dans lequel monter les compétences : P principale, S secondaire, A alternative, U ultime.
 // @Héros, puis « =RÔLE|une lettre par niveau, de 1 à 18|parties relevées|autre ordre courant et sa part en % » : lignes écrites par « node scripts/ordres.mjs » (statz.gg).
 // 0 partie : pas de relevé, l'ordre est une idée tirée des compétences.
+// « +RÔLE|parties relevées|item, sa part en % parmi les trois premiers achats, puis parmi les suivants,…|blason et sa part en %,… » : écrites par le même outil.
 // « ?PSA|raison » : écrite à la main, pour chaque ordre de priorité (ici principale, puis secondaire, puis alternative). Ses chiffres doivent être ceux des compétences : le contrôle le vérifie.
 !1.19
 
 @Hemlock
 =OFFLANE|PSAPPUPSPSUSSAAUAA|209|
 =SUPPORT|PASPPUPSPSUSSAAUAA|151|PAS 48
++OFFLANE|16|FistOfJazuul 100 0,Elafrost 100 0,Earthshaker 100 0,Stonewall 0 56,Forticus 0 54,UnbrokenWill 0 50,FireBlossom 0 50,AegisOfAgawar 0 45,TaintedGuard 0 23,MistmeadowBuckler 0 22|
++SUPPORT|58|Dynamo 62 0,GaiaGreaves 62 0,Vanguardian 62 0,Dawnstar 38 0,Xenia 38 0,RaimentOfRenewal 38 0,Vainglory 0 50,TaintedGuard 0 49,Forticus 0 31,UnbrokenWill 0 28,FireBlossom 0 16,FrostedLure 0 14,Inquisition 0 13|Leafsong 74,Tranquility 10
 ?PSA|Royal Flourish frappe deux fois autour de toi, puis abat ton épée : c'est la compétence qui gagne le plus de dégâts. Iron Rose suit, car tu encaisses mieux (20 à 30 % de dégâts en moins) et plus souvent. Imperial Lash attrape déjà un ennemi au premier niveau.
 
 @DemonKing
 =OFFLANE|APSAAUAPAPUPPSSUSS|234|
++OFFLANE|30|FireBlossom 73 13,Forticus 73 8,FistOfJazuul 73 0,TruesilverBracelet 27 37,Megacosm 27 20,Magnify 27 0,TaintedGuard 0 53,RaimentOfRenewal 0 24,WardensFaith 0 24,Rebirth 0 24,Vainglory 0 24,GiantsRing 0 18,AegisOfAgawar 0 18,TaintedScepter 0 11,VoidHelm 0 8,GaussianGreaves 0 8,WorldBreaker 0 8|WintersFury 48,Tempest 30,Typhoon 21
 ?APS|Chaque niveau de Crushing Maw augmente ses dégâts et son soin, et sa recharge passe de 11 à 7 s. Hellfire suit pour les dégâts à distance. Web Lash sert surtout à attraper un ennemi, ce qu'elle fait dès le premier niveau.
 
 @Emerald
 =MIDLANE|APSAAUAPAPUPPSSUSS|653|
 =SUPPORT|APSAAUAPAPUPPSSUSS|129|
++MIDLANE|281|AzureCore 100 0,Entropy 100 0,WraithLeggings 100 0,Caustica 0 84,OblivionCrown 0 48,TaintedScepter 0 42,Megacosm 0 38,Overseer 0 21,Spellbreaker 0 18,WorldBreaker 0 16,Noxia 0 9|Soulbearer 61,Epoch 28,Voidgazer 10
++SUPPORT|123|Timewarp 100 0,TaintedScepter 100 0,Dynamo 100 0,Megacosm 0 65,GalaxyGreaves 0 47,Spellbreaker 0 39,Overseer 0 34,Voidbinder 0 30,OblivionCrown 0 29,Caustica 0 15,AstralCatalyst 0 11,WraithLeggings 0 11,Prophecy 0 9,Dreambinder 0 9|Reclamation 43,Silentium 39,Tranquility 18
 ?APS|Particle Shredder tire beaucoup de projectiles, et chacun passe de 13 à 37 dégâts. En plus, au niveau maximum, tu peux tirer sans limite de durée. Dread Nova suit pour ses gros dégâts et son étourdissement plus long.
 
 @Aurora
 =JUNGLE|ASPAAUASASUSSPPUPP|833|
 =OFFLANE|ASPAAUASASUSSPPUPP|360|
 =SUPPORT|ASPAAUASASUSSPPUPP|62|
++JUNGLE|104|Magnify 78 7,SpiritOfAmir 59 0,SpectralSchematics 49 7,Elafrost 29 0,GaiaGreaves 29 0,Shadebinder 13 0,Overseer 13 0,Vainglory 13 0,Orion 10 25,Prophecy 10 14,WorldBreaker 0 47,OblivionCrown 0 30,Forticus 0 25,FluxMatrix 0 23,TaintedGuard 0 14,FireBlossom 0 14,Spellbreaker 0 12,VoidHelm 0 9|Tempest 38,WintersFury 37,Typhoon 10,SaphirsMantle 9
++OFFLANE|48|Magnify 100 0,Elafrost 100 0,FluxMatrix 100 0,WorldBreaker 0 55,Frostguard 0 38,Shadebinder 0 35,TaintedScepter 0 31,SpectralSchematics 0 29,GiantsRing 0 23,CrystallineCuirass 0 23,Stonewall 0 17,OblivionCrown 0 13,Rebirth 0 13,Lifebinder 0 9,Orion 0 9|WintersFury 60,Typhoon 20
 ?ASP|Boreal Sweep frappe deux fois et sa recharge tombe de 12,5 à 7,5 s : c'est ta principale source de dégâts. Hoarfrost suit, avec bien plus de dégâts et un enracinement un peu plus long. Glacial Charge sert surtout à te déplacer.
 
 @Cryptmaker
 =JUNGLE|PSAPPUPSPSUSSAAUAA|32|
 =OFFLANE|PASPPUPAPAUAASSUSS|172|PSA 37
-?PAS|Cursed Edge lance 3 vagues : chaque niveau compte donc trois fois, et sa recharge passe de 18 à 12 s. Skull Crusher suit : ce bond revient plus vite (16 à 10 s) et réduit davantage l'armure de tes cibles. Dire Howl ferme la marche.
++OFFLANE|90|TaintedBlade 69 0,Rapture 69 0,Earthshaker 54 0,CursedScroll 46 0,Basilisk 31 23,Salvation 31 0,Draconum 0 35,MistmeadowBuckler 0 29,HereticsBlade 0 23,Mutilator 0 15,Citadel 0 13,Absolution 0 12,ReinforcedCarapace 0 12,Forticus 0 12,AegisOfAgawar 0 12,ThePerforator 0 8,Deathstalker 0 8,Rebirth 0 8,SkySplitter 0 8|Judgement 78,Brutallax 12
 ?PSA|Cursed Edge lance 3 vagues : chaque niveau compte donc trois fois, et sa recharge passe de 18 à 12 s. Dire Howl suit pour le soin et la puissance physique, utiles quand le combat dure. Skull Crusher ferme la marche.
+?PAS|Cursed Edge lance 3 vagues : chaque niveau compte donc trois fois, et sa recharge passe de 18 à 12 s. Skull Crusher suit : ce bond revient plus vite (16 à 10 s) et réduit davantage l'armure de tes cibles. Dire Howl ferme la marche.
 
 @Boris
 =JUNGLE|ASPAAUASASUSSPPUPP|1936|
++JUNGLE|435|SkySplitter 100 0,BanditsToll 93 3,Draconum 93 0,TaintedBlade 7 0,Rapture 7 0,Rebirth 0 82,TaintedRounds 0 53,VoidHelm 0 43,Basilisk 0 31,OnixianQuiver 0 29,Absolution 0 26,Ashbringer 0 26|Eviscerator 67,Liberator 24,Pacifier 10
 ?ASP|Chrono Swipe griffe deux fois sur ton passage, et sa recharge passe de 11 à 7 s : c'est ta compétence de tous les combats. Primeval Roar suit pour mieux encaisser (20 à 32 % de dégâts en moins). Detection Protocol sert surtout à te déplacer.
 
 @Countess
 =JUNGLE|ASPAAUASASUSSPPUPP|117|
 =OFFLANE|SAPSSUSASAUAAPPUPP|206|
 =MIDLANE|SAPSSUSASAUAAPPUPP|219|
-?SAP|Eventide est ta compétence qui fait le plus mal (110 à 270 dégâts), et sa recharge passe de 11 à 7 s : parfait contre les sbires comme contre ton adversaire. Blade Siphon suit, avec son soin. Shadow Slip sert surtout à te déplacer.
++JUNGLE|66|SpiritOfAmir 100 0,WraithLeggings 100 0,Noxia 100 0,OblivionCrown 0 100,TaintedScepter 0 49,Overseer 0 38,Spellbreaker 0 12|Obelisk 60,WintersFury 30,Tempest 10
++OFFLANE|28|Noxia 100 0,Lifebinder 82 6,OrbOfGrowth 82 0,WraithLeggings 18 25,Timewarp 18 21,OblivionCrown 0 100,Overseer 0 80,Caustica 0 55|Tempest 29,Obelisk 29,TimeFluxBand 14,Voidgazer 14
++MIDLANE|99|Combustion 100 0,Noxia 100 0,WraithLeggings 100 0,Caustica 0 79,TaintedScepter 0 71,OblivionCrown 0 56,Overseer 0 16,AstralCatalyst 0 16,Inquisition 0 16,Lifebinder 0 10|Epoch 69,Voidgazer 24
 ?ASP|Blade Siphon frappe tous les ennemis autour de toi et te soigne pour chaque cible touchée : idéal dans les camps de la jungle. Eventide suit pour ses gros dégâts. Shadow Slip sert surtout à te déplacer.
+?SAP|Eventide est ta compétence qui fait le plus mal (110 à 270 dégâts), et sa recharge passe de 11 à 7 s : parfait contre les sbires comme contre ton adversaire. Blade Siphon suit, avec son soin. Shadow Slip sert surtout à te déplacer.
 
 @Crunch
 =JUNGLE|PSAPPUPSPSUSSAAUAA|135|
 =OFFLANE|PSAPPUPSPSUSSAAUAA|190|
++JUNGLE|17|SyonicEcho 100 0,Ashbringer 100 0,Draconum 100 0,Salvation 0 67,VoidHelm 0 43,Citadel 0 33,Earthshaker 0 29,HelixTreads 0 29|
++OFFLANE|44|Augmentation 100 0,Mutilator 100 0,Salvation 100 0,Citadel 0 93,Draconum 0 79,TaintedBlade 0 50,Rebirth 0 29,Vanquisher 0 29,Volcanica 0 21|IceskornTalons 46,Gravitum 38,Judgement 15
 ?PSA|Left Crunch revient vite (10 à 6 s), coûte peu de mana et devient des dégâts bruts une fois renforcé. Right Crunch suit pour ses dégâts tout autour de toi. Forward Crunch sert surtout à approcher l'ennemi.
 
 @Dekker
 =SUPPORT|PASPPUPAPAUAASSUSS|1039|
++SUPPORT|395|Timewarp 100 0,Crescelia 98 0,Dynamo 74 3,TaintedScepter 26 22,Megacosm 0 52,Vanguardian 0 51,EnmasBlessing 0 35,Caustica 0 29,WraithLeggings 0 26,OblivionCrown 0 24,Shadebinder 0 17|Tranquility 29,Leafsong 18,RiftWalkers 16,Silentium 13,Reclamation 13,Sanctification 10
 ?PAS|Photon Disruptor fait tes plus gros dégâts et ralentit : c'est ton outil pour gêner l'ennemi, avec une recharge de 12 à 8 s. Stasis Bomb suit pour étourdir un peu plus souvent. Containment Fence bloque déjà très bien au premier niveau.
 
 @Drongo
 =CARRY|ASPSSUSASAUAAPPUPP|475|
++CARRY|308|Vanquisher 100 0,LightningHawk 82 0,Imperator 56 8,TaintedRounds 26 40,Terminus 18 11,StormBreaker 18 0,Demolisher 0 48,NuclearRounds 0 43,Equinox 0 32,SkySplitter 0 30,Scattershot 0 17,Ashbringer 0 10|Pacifier 49,Liberator 27,Eviscerator 20
 ?SAP|Rad Rounds renforce tes attaques de base : plus de vitesse d'attaque (20 à 30 %) et une recharge qui tombe de 20 à 12 s. Old Rusty suit pour ses dégâts et son ralentissement. Gag Grenade vaut surtout pour son silence, utile dès le premier niveau.
 
 @Mech
 =CARRY|PASPPUPAPAUAASSUSS|547|
++CARRY|175|Vanquisher 100 0,Terminus 89 4,PlasmaBlade 45 0,Scattershot 43 0,DustDevil 11 48,Imperator 11 46,Demolisher 0 54,NuclearRounds 0 43,Ashbringer 0 22,Basilisk 0 21,TaintedRounds 0 18,Ruination 0 16,Viper 0 12,Rebirth 0 9|Liberator 63,Eviscerator 19,Pacifier 17
 ?PAS|Tachyon Lance et Axiom Strike, sa version au corps à corps, reviennent presque trois fois plus vite au dernier niveau (14 à 5 s). Sidewind et Talon Drive suivent pour leurs dégâts. Zero Shift sert surtout à changer de posture, ce qu'elle fait dès le premier niveau.
 
 @Celestial
 =SUPPORT|PSASSUSPSPUPPAAUAA|430|SAP 26
++SUPPORT|536|Elysia 100 0,CrystalTear 97 0,Timewarp 97 0,Windcaller 3 22,Devotion 3 2,EnmasBlessing 0 80,TaintedTotem 0 71,Everbloom 0 60,VoidConduit 0 26,Vanguardian 0 11|Tranquility 49,Silentium 19,Reclamation 16,PygmyDust 15
 ?SPA|Kindred Light est ton soin : il passe de 42 à 140 PV, plus un second soin à la fin, et sa recharge baisse de 12 à 8 s. Binding Verse suit pour ses dégâts et son enracinement. Sacred Tome ferme la marche.
 
 @FengMao
 =JUNGLE|SAPSSUSASAUAAPPUPP|523|
++JUNGLE|197|MantaScythe 100 0,HelixTreads 100 0,Omen 54 20,Envy 46 16,Nightfall 0 65,TaintedTrident 0 61,ThePerforator 0 41,Rebirth 0 28,Mutilator 0 19,Solaris 0 16,Penumbra 0 15,Solstice 0 10,Draconum 0 10|Nex 82,Ortus 11
 ?SAP|Hamstring frappe deux fois autour de toi, revient souvent (9 à 6 s) et coûte de moins en moins de mana : c'est elle qui nettoie les camps. Reaping Dash suit, car cette ruée revient plus vite (22 à 14 s). Le bouclier de Safeguard marche dès le premier niveau.
 
 @Gadget
 =MIDLANE|APSAAUAPAPUPPSSUSS|1040|
++MIDLANE|180|Entropy 100 0,Overseer 100 0,AzureCore 83 8,Soulbinder 17 5,Voidbinder 0 60,WraithLeggings 0 42,OblivionCrown 0 40,Timewarp 0 27,Caustica 0 19,Noxia 0 19,Dreambinder 0 16,Megacosm 0 15,TaintedScepter 0 14,AstralCatalyst 0 14,Combustion 0 12,Spellbreaker 0 9|Epoch 70,Soulbearer 26
 ?APS|Seek and Destroy est ta compétence la plus forte : 100 à 340 dégâts sur toute une zone, avec un ralentissement. Sticky Mine suit : elle revient vite (11 à 8 s) et fait plus mal si tu touches la cible avec une attaque de base. Security Gate sert surtout de piège.
 
 @Gideon
 =MIDLANE|PASPPUPAPAUAASSUSS|1303|
++MIDLANE|531|AzureCore 100 0,Combustion 100 0,WraithLeggings 93 0,Voidbinder 7 22,Caustica 0 63,TruesilverBracelet 0 57,Spellbreaker 0 46,OblivionCrown 0 39,Megacosm 0 33,TaintedScepter 0 28,Overseer 0 8|Soulbearer 52,Epoch 35
 ?PAS|Cosmic Rift fait tes plus gros dégâts (110 à 290) et revient plus vite à chaque niveau. Void Breach suit, avec de bons dégâts et un ralentissement. Torn Space sert surtout à te déplacer, et son coût en mana grimpe de 100 à 300 : garde-la pour la fin.
 
 @Greystone
 =OFFLANE|PSAPPUPSPSUSSAAUAA|829|
++OFFLANE|327|Overlord 100 0,Rapture 54 14,AegisOfAgawar 54 4,Basilisk 46 12,Augmentation 30 14,TaintedBlade 16 24,Inquisition 0 42,Rebirth 0 32,Forticus 0 28,FireBlossom 0 24,Salvation 0 16,GaiaGreaves 0 15,Mutilator 0 14,BanditsToll 0 12,OnixianQuiver 0 11,CursedScroll 0 8|SaphirsMantle 39,NyrWarboots 22,Razorback 15,IceskornTalons 13,Brutallax 9
 ?PSA|Make Way brûle tes ennemis pendant 4 s et réduit de plus en plus leur armure : c'est ta grande force en combat. Sacred Oath suit pour son gros coup et son ralentissement (44 à 76 %). Assault The Gates sert surtout à sauter sur l'ennemi.
 
 @GRIMexe
 =CARRY|PSAPPUPSPSUSSAAUAA|76|
++CARRY|66|StormBreaker 100 0,PlasmaBlade 100 0,Terminus 100 0,TaintedRounds 0 41,Spectra 0 38,Caustica 0 38,SkySplitter 0 29,Equinox 0 29,BanditsToll 0 25|
 ?PSA|Displacement Blast passe de 30 à 210 dégâts : c'est la compétence qui progresse le plus. Assault Mode suit, car tes attaques de base touchent de mieux en mieux les cibles proches (20 à 100 % des dégâts). Energy Shield bloque une compétence dès le premier niveau.
 
 @Grux
 =JUNGLE|APSAAUAPAPUPPSSUSS|244|
 =OFFLANE|APSAAUAPAPUPPSSUSS|846|
++JUNGLE|54|SkySplitter 100 0,Basilisk 67 27,Rapture 67 7,BanditsToll 33 35,Kingsbane 33 0,Salvation 0 52,Draconum 0 37,VoidHelm 0 21,Rebirth 0 21,MistmeadowBuckler 0 14,TaintedBlade 0 14,Citadel 0 14|Liberator 33,Gravitum 21,Pacifier 15,IceskornTalons 15,Brutallax 9
++OFFLANE|95|SkySplitter 83 0,BanditsToll 52 0,Rapture 48 20,Augmentation 48 5,Basilisk 42 5,Earthshaker 17 0,VoidHelm 9 39,Salvation 0 67,Rebirth 0 60,TaintedBlade 0 29,Draconum 0 26,AegisOfAgawar 0 12,GaiaGreaves 0 11,UnbrokenWill 0 11,Absolution 0 8|IceskornTalons 52,Judgement 14,Brutallax 14,Liberator 11
 ?APS|Double Pain gagne tout à la fois : plus de dégâts, un soin plus fort quand tu es blessé, et une recharge qui passe de 10,5 à 6,5 s. Smash 'n Grab suit pour attraper les ennemis plus souvent (25 à 19 s). Stampede vient en dernier.
 
 @Howitzer
 =MIDLANE|PASPPUPAPAUAASSUSS|377|
++MIDLANE|126|Combustion 100 0,WraithLeggings 100 0,Noxia 62 0,Voidbinder 38 22,Caustica 0 79,OblivionCrown 0 40,Lifebinder 0 21,Spellbreaker 0 17|Soulbearer 67,Epoch 27
 ?PAS|R2000 Missile fait de gros dégâts sur une zone (100 à 280) et sa recharge passe de 11 à 7 s. H11 Cluster Grenades suit pour son ralentissement (30 à 46 %). Land Mine sert surtout à repousser celui qui te saute dessus, ce qu'elle fait dès le premier niveau.
 
 @IggyScorch
 =OFFLANE|PASPPUPAPAUAASSUSS|68|
 =MIDLANE|APSAAUAPAPUPPSSUSS|264|PAS 28
-?PAS|Flame Turret tire toute seule, et chacune de ses boules de feu passe de 13 à 33 dégâts : tu tiens ta voie sans trop t'exposer. Molotov suit pour brûler toute une zone. Oil Spill aide déjà tes compétences de feu au premier niveau.
++OFFLANE|23|OrbOfGrowth 100 0,Entropy 100 0,Megacosm 100 0,OblivionCrown 0 88,TaintedScepter 0 78,Caustica 0 60,Magnify 0 50,Dreambinder 0 25|
++MIDLANE|86|Megacosm 100 0,Entropy 100 0,OrbOfGrowth 51 0,TaintedScepter 49 11,OblivionCrown 0 66,Caustica 0 56,WorldBreaker 0 49,Noxia 0 34,Magnify 0 25,Overseer 0 22,Combustion 0 13,Spellbreaker 0 8|Epoch 75,Soulbearer 18
 ?APS|Molotov blesse à l'explosion, puis brûle toute la zone, et sa recharge passe de 12 à 8 s : c'est elle qui nettoie les vagues. Flame Turret suit pour ses tirs plus forts. Oil Spill aide déjà tes compétences de feu au premier niveau.
+?PAS|Flame Turret tire toute seule, et chacune de ses boules de feu passe de 13 à 33 dégâts : tu tiens ta voie sans trop t'exposer. Molotov suit pour brûler toute une zone. Oil Spill aide déjà tes compétences de feu au premier niveau.
 
 @Seastrider
 =MIDLANE|SAPAAUASASUSSPPUPP|78|
++MIDLANE|23|Timewarp 100 0,WraithLeggings 100 0,Overseer 100 0,Caustica 0 100,TaintedScepter 0 79,OblivionCrown 0 60,AzureCore 0 29,Noxia 0 22|Soulbearer 73,Epoch 18,TimeFluxBand 9
 ?ASP|Brine est le tir que tu lances le plus : 80 à 220 dégâts, et une recharge de 7 à 4 s. Hydroclasm suit : Brine fait éclater sa bulle, qui fait plus mal à chaque niveau. Narcosis vient en dernier.
 
 @Frostbane
 =JUNGLE|PASPPUPAPAUAASSUSS|327|
 =SUPPORT|APSPPUPAPAUAASSUSS|31|
++JUNGLE|57|Basilisk 86 0,GiantsRing 54 13,Citadel 54 0,TaintedGuard 32 0,Forticus 32 0,Vainglory 14 11,MantaScythe 14 0,BerserkersAxe 14 0,CrystallineCuirass 0 77,AegisOfAgawar 0 16,UnbrokenWill 0 14,WardensFaith 0 14,Rebirth 0 12|SaphirsMantle 63,NyrWarboots 22,Razorback 13
 ?PAS|Razorstorm frappe toutes les 0,25 s pendant 3,5 s : chaque niveau compte donc énormément, et il augmente aussi tes armures. Rimefang suit, car ses dégâts dépendent des PV de la cible (11 à 15 %). Winter's Pursuit vient en dernier.
 
 @Kallari
 =JUNGLE|ASPAAUASASUSSPPUPP|163|
++JUNGLE|81|Malady 100 0,Vanquisher 100 0,SpearOfDesolation 58 0,ThePerforator 42 17,TaintedTrident 0 55,Painweaver 0 39,Necrosis 0 37,Citadel 0 23,Infernum 0 14,Nightfall 0 14|Witchstalker 57,Ortus 30,Nex 14
 ?ASP|Crippling Dagger se lance de loin et passe de 60 à 180 dégâts : c'est ton arme principale. Shadow Dance suit pour une ruée plus forte et plus fréquente. Shadow Walk te camoufle dès le premier niveau et ne fait pas de dégâts.
 
 @Khaimera
 =JUNGLE|PASPPUPAPAUAASSUSS|1451|
++JUNGLE|765|Terminus 82 7,Malady 81 0,Necrosis 81 0,Overlord 17 0,Basilisk 15 1,Rapture 15 0,AegisOfAgawar 1 19,Tyranny 0 37,Imperator 0 34,Penumbra 0 33,SpearOfDesolation 0 33,Rebirth 0 30,Nightfall 0 25,Vanquisher 0 18,VoidHelm 0 10|Judgement 34,IceskornTalons 27,Brutallax 14,Gravitum 10
 ?PAS|Unleash est le cœur de tes dégâts : cinq attaques très rapides, plus fortes à chaque niveau, avec une recharge de 9 à 7 s. Ambush suit pour sauter plus souvent sur ta proie (15 à 11 s) et frapper plus fort. Invigorate retire déjà les effets négatifs au premier niveau.
 
 @Huntress
 =CARRY|APSAAUAPAPUPPSSUSS|627|
++CARRY|200|Solaris 100 0,Ashbringer 100 0,Imperator 75 30,TaintedRounds 25 16,Demolisher 0 80,Terminus 0 29,SkySplitter 0 19,Spectra 0 12,Vanquisher 0 12,NuclearRounds 0 10,Necrosis 0 9,Scattershot 0 8,Ruination 0 8,Mesmer 0 8|Pacifier 49,Liberator 43
 ?APS|Mercy revient presque deux fois plus vite au dernier niveau (8,5 à 4,5 s) et pose 3 charges de Vengeance à chaque tir. Dusk suit, car elle blesse davantage pour chaque charge posée. Shadow Glide, ta ruée, vient en dernier.
 
 @Kwang
 =JUNGLE|APSAAUAPAPUPPSSUSS|362|
 =OFFLANE|APSAAUAPAPUPPSSUSS|278|
++JUNGLE|93|SpiritOfAmir 100 0,Oathkeeper 100 0,TaintedScepter 100 0,Transference 0 38,WorldBreaker 0 24,Overseer 0 22,Megacosm 0 19,GolemsGift 0 19,Shadebinder 0 19,SpectralSchematics 0 13,GaussianGreaves 0 13,Rebirth 0 10,VoidHelm 0 10|Obelisk 68,Tempest 17
++OFFLANE|27|Magnify 100 0,Oathkeeper 100 0,GolemsGift 100 0,WorldBreaker 0 68,FireBlossom 0 56,FluxMatrix 0 54,Transference 0 50,Shadebinder 0 44,Vainglory 0 29|Soulbearer 69,Epoch 25
 ?APS|Light of the Heavens augmente à la fois tes dégâts et ton bouclier (65 à 185), avec une recharge de 12 à 8 s : elle te sert dans tous les combats. Judgement of the Heavens suit pour ses dégâts. Surge of the Heavens sert surtout à te déplacer.
 
 @Trooper
 =CARRY|APSAAUAPAPUPPSSUSS|660|
++CARRY|674|Malady 100 0,Vanquisher 82 7,Infernum 82 5,Deathstalker 18 27,SpearOfDesolation 18 11,TaintedTrident 0 86,ThePerforator 0 42,Nightfall 0 42,Mutilator 0 38,Viper 0 14,Necrosis 0 11|Ortus 37,Witchstalker 31,Nex 16,Pacifier 13
 ?APS|Frag Order fait tes plus gros dégâts (80 à 240) et projette les ennemis en l'air. Saturation Charge suit pour ses mines, qui blessent et ralentissent. Rally Point aide déjà ton équipe au premier niveau.
 
 @LtBelica
 =MIDLANE|APSAAUAPAPUPPSSUSS|1603|
 =SUPPORT|APSAAUAPAPUPPSSUSS|292|
++MIDLANE|595|Noxia 71 5,Combustion 71 0,WraithLeggings 64 27,Voidbinder 22 0,AmuletOfChaos 15 15,Oathkeeper 15 2,Prophecy 14 0,Orion 14 0,Shadebinder 14 0,Caustica 0 66,OblivionCrown 0 44,Overseer 0 31,TaintedScepter 0 29,Timewarp 0 17,Megacosm 0 15,Spellbreaker 0 14,SkySplitter 0 12|Soulbearer 37,Typhoon 26,Epoch 23
++SUPPORT|87|Crescelia 91 0,TaintedScepter 82 14,Dynamo 82 0,Combustion 9 27,Overseer 9 3,Noxia 9 0,ClawOfHermes 9 0,Ruination 9 0,WraithLeggings 0 45,Timewarp 0 41,Dreambinder 0 36,Caustica 0 28|Reclamation 39,Tranquility 18,Silentium 14,RiftWalkers 14
 ?APS|Void Bomb revient vite (10 à 7 s), blesse toute une zone et te rend du mana pour chaque ennemi touché. Seismic Assault suit pour ses gros dégâts et son étourdissement plus fréquent. Void Drone gêne déjà ceux qui lancent des compétences au premier niveau.
 
 @Swiftpaw
@@ -139,120 +178,154 @@
 @Morigesh
 =OFFLANE|PASPPUPAPAUAASSUSS|81|
 =MIDLANE|PASPPUPAPAUAASSUSS|603|
++OFFLANE|15|Voidbinder 100 0,Timewarp 100 0,Megacosm 100 0,OblivionCrown 0 100,Caustica 0 52,Magnify 0 50,TaintedScepter 0 47,Overseer 0 20|Epoch 86,Soulbearer 10
++MIDLANE|184|Megacosm 86 9,Voidbinder 86 0,Timewarp 86 0,WraithLeggings 14 37,TaintedScepter 14 33,OblivionCrown 14 28,Lifebinder 0 58,Noxia 0 32,Caustica 0 24,Magnify 0 15|Soulbearer 76,Epoch 15
 ?PAS|Hive fait de gros dégâts sur une zone (100 à 260) : c'est elle qui nettoie les vagues. Mark suit, car elle te soigne et marque ta cible, avec une recharge de 8,5 à 5,5 s. Swarm te sert surtout à attaquer ou à fuir, dès le premier niveau.
 
 @Wood
 =OFFLANE|PSAPPUPSPSUSSAAUAA|100|
 =SUPPORT|PSAPPUPSPSUSSAAUAA|539|
++SUPPORT|120|Dynamo 80 0,HexboundBracers 46 0,EnmasBlessing 43 0,RaimentOfRenewal 34 11,Elafrost 34 0,AstralCatalyst 20 12,Megacosm 20 0,Voidbinder 15 6,TaintedScepter 5 7,FrostedLure 3 0,Vanguardian 0 31,Forticus 0 17,UnbrokenWill 0 17,Everbloom 0 16,TaintedCharm 0 16,WraithLeggings 0 15,Combustion 0 11,FistOfJazuul 0 11,TaintedGuard 0 11|Sanctification 44,Leafsong 30,RiftWalkers 11,Reclamation 10
 ?PSA|Contagion soigne et protège ton équipe tout en blessant les ennemis : chaque niveau améliore les deux. Beguile suit pour ses dégâts et son hypnose, un peu plus fréquente (18 à 15 s). Abduct attire déjà un ennemi vers toi au premier niveau.
 
 @Murdock
 =CARRY|ASPAAUASASUSSPPUPP|805|APS 38
++CARRY|403|LightningHawk 100 0,Imperator 96 3,Vanquisher 80 7,TaintedRounds 24 63,Terminus 0 37,OnixianQuiver 0 25,Demolisher 0 24,Spectra 0 20,SkySplitter 0 13,Necrosis 0 9,Viper 0 9|Liberator 48,Pacifier 27,Eviscerator 21
 ?ASP|Buckshot progresse sur tous les plans : 60 à 180 dégâts, un bonus de 100 à 180 % de ta puissance physique, et une recharge de 15 à 9 s. Hot Pursuit suit pour la vitesse d'attaque. Static Trap immobilise déjà un ennemi au premier niveau.
 
 @Muriel
 =SUPPORT|ASPAAUASASUSSPPUPP|132|
++SUPPORT|106|Marshal 100 0,CrystalTear 100 0,Windcaller 100 0,Devotion 0 50,Vanguardian 0 44,HexboundBracers 0 33,AstralCatalyst 0 27,TaintedTotem 0 22,EnmasBlessing 0 15,Timewarp 0 10|Tranquility 60,Silentium 20,Reclamation 15
 ?ASP|Serenity blesse de loin, et étourdit si tu la charges à fond : c'est ton outil pour gêner l'ennemi. Alacrity suit, avec un bouclier de 85 à 245 pour ton allié. Consecrated Ground a une longue recharge et sert surtout dans les grands combats.
 
 @Narbash
 =SUPPORT|ASPPPUPSPSUSSAAUAA|107|APS 32
++SUPPORT|105|TruesilverBracelet 100 0,CrystalTear 100 0,Dynamo 100 0,TaintedTotem 0 79,Forticus 0 38,GalaxyGreaves 0 38,Vanguardian 0 35,Devotion 0 29,Elysia 0 25,VoidConduit 0 25,Everbloom 0 8|Tranquility 44,Sanctification 19,Leafsong 15,RiftWalkers 11
 ?PSA|March! aide toute l'équipe : elle dure plus longtemps (3 à 4 s), et son soin est environ trois fois plus fort au dernier niveau. Song Of My People suit, car tu peux la jouer en permanence. Thunk étourdit déjà bien au premier niveau.
 
 @Weaver
 =MIDLANE|PSAPPUPSPSUSSAAUAA|150|
++MIDLANE|45|Combustion 100 0,WraithLeggings 100 0,AmuletOfChaos 100 0,OblivionCrown 0 60,Caustica 0 55,Spellbreaker 0 29,TaintedScepter 0 17,AzureCore 0 17,AstralCatalyst 0 11,Noxia 0 11|Soulbearer 78,Epoch 13,Voidgazer 9
 ?PSA|L.I.N.X touche à l'aller, puis au retour avec des dégâts bruts : chaque niveau compte donc deux fois, et sa recharge passe de 10 à 7 s. Data Burst suit pour ses dégâts sur une zone et son ralentissement. Erase Vector vient en dernier.
 
 @Phase
 =SUPPORT|SAPSSUPPPPUAAAAUSS|146|
++SUPPORT|126|Marshal 100 0,EnmasBlessing 100 0,GalaxyGreaves 100 0,Elysia 0 52,Xenia 0 37,Crescelia 0 35,Prophecy 0 32,VoidConduit 0 32,Spellbreaker 0 25,WardensFaith 0 25,Devotion 0 22|Tranquility 75,Reclamation 16
 ?PAS|Psychic Flare blesse autour de toi et de ton allié lié, et aveugle les ennemis : ses dégâts passent de 75 à 215. Telekinetic Link suit, car il vous donne plus de puissance à tous les deux. Energy Lance reçoit des points tôt pour gêner l'ennemi, puis attend la fin.
 
 @Rampage
 =JUNGLE|SPASSUSPSPUPPAAUAA|224|
++JUNGLE|71|Overlord 100 0,Rapture 100 0,CursedScroll 72 0,TaintedGuard 28 0,FireBlossom 0 56,VoidHelm 0 48,SkySplitter 0 32,AegisOfAgawar 0 27,WardensFaith 0 16,Rebirth 0 11,Vainglory 0 11|SaphirsMantle 38,Razorback 29,NyrWarboots 24,GoblinGlue 10
 ?SPA|Rumble revient très vite (9 à 5 s), frappe tout autour de toi et te donne de la puissance physique selon tes PV : parfait dans les camps. Boulder Throw suit pour ses dégâts et son étourdissement. Pounce sert surtout à sauter sur l'ennemi.
 
 @Bright
 =MIDLANE|APSAAUAPAPUPPSSUSS|1991|
++MIDLANE|814|Voidbinder 100 0,Entropy 100 0,Overseer 92 0,Megacosm 8 21,OblivionCrown 0 74,TaintedScepter 0 49,Caustica 0 47,Lifebinder 0 43,Magnify 0 28,Combustion 0 18,WraithLeggings 0 14|Epoch 56,Soulbearer 35
 ?APS|Soulfire tire 3 vagues, et sa recharge tombe de 11 à 5 s : aucune autre de tes compétences ne progresse autant. Mortal Coil suit pour ses dégâts et son soin. Stupor hypnotise déjà au premier niveau.
 
 @Revenant
 =CARRY|PSPAPUPAPAUAASSUSS|415|APS 40
++CARRY|464|Terminus 100 0,Vanquisher 100 0,Imperator 100 0,Demolisher 0 79,TaintedRounds 0 63,Draconum 0 21,Equinox 0 18,Rebirth 0 17,Ruination 0 17,NuclearRounds 0 14,SkySplitter 0 8|Liberator 46,Pacifier 35,Ortus 10
 ?PAS|Obliterate progresse sur tous les plans : 30 à 90 dégâts par missile, et un bonus de 40 à 100 % de ta puissance physique. Hellfire Rounds suit, car elle renforce tes coups critiques et ta dernière balle. Scar vient en dernier.
 
 @Riktor
 =JUNGLE|SPASSUSPSPUPPAAUAA|64|
 =OFFLANE|SPASSUSPSPUPPAAUAA|47|
 =SUPPORT|APSAAUAPAPUPPSSUSS|514|ASP 25
-?APS|En support, tu es là pour attraper : Riplash passe de 10 à 170 dégâts et revient plus souvent (20 à 14 s). Shock Therapy suit, pour réduire au silence l'ennemi que tu viens d'attirer. Electrocute vient en dernier.
++JUNGLE|20|Elafrost 100 0,SpectralSchematics 100 0,GaiaGreaves 100 0,CrystallineCuirass 0 83,Magnify 0 50,Leviathan 0 33,Rebirth 0 33|
++SUPPORT|250|Dynamo 95 0,Xenia 87 0,FrostedLure 79 0,TaintedCharm 8 28,Transference 8 1,QuantumCore 8 0,Forticus 5 4,TaintedGuard 5 3,FireBlossom 5 0,RaimentOfRenewal 0 64,UnbrokenWill 0 47,Vainglory 0 38,Frostguard 0 27,WardensFaith 0 23,FluxMatrix 0 16|RiftWalkers 36,Leafsong 36,Sanctification 27
 ?SPA|Electrocute te donne un bouclier et blesse tous les ennemis proches, avec une recharge de 15 à 9 s : idéal contre les monstres et les sbires. Shock Therapy suit pour ses dégâts et son silence. Riplash attrape déjà un ennemi au premier niveau.
+?APS|En support, tu es là pour attraper : Riplash passe de 10 à 170 dégâts et revient plus souvent (20 à 14 s). Shock Therapy suit, pour réduire au silence l'ennemi que tu viens d'attirer. Electrocute vient en dernier.
 
 @Scarlet
 =OFFLANE|APSAAUAPAPUPPSSUSS|329|
++OFFLANE|64|Alternator 72 0,Mutilator 61 27,TaintedBlade 61 0,ThePerforator 39 6,Earthshaker 39 0,Terminus 28 0,Nightfall 0 62,Salvation 0 51,Rebirth 0 17,Forticus 0 16,Solaris 0 16,Absolution 0 12,WardensFaith 0 11,AegisOfAgawar 0 10,ReinforcedCarapace 0 10|IceskornTalons 42,Brutallax 21,Pacifier 12,Liberator 9
 ?APS|Minueta donne 3 coups, revient très vite (7,5 à 4,5 s) et coûte de moins en moins cher. Ashen Vow suit : son bord extérieur fait très mal et renforce ta prochaine attaque. First Intent te donne une ruée et un bouclier dès le premier niveau.
 
 @Serath
 =JUNGLE|APSAAUAPAPUPPSSUSS|750|
++JUNGLE|285|Spectra 100 0,StormBreaker 76 0,SkySplitter 53 0,HelixTreads 40 0,Tyranny 24 5,BanditsToll 7 30,Draconum 0 56,Rebirth 0 50,TaintedRounds 0 48,Salvation 0 35,Absolution 0 29,Legacy 0 17,Imperator 0 12,CursedRing 0 11|Liberator 50,Eviscerator 33,Pacifier 17
 ?APS|Chastise revient vite (11 à 8 s), fait 90 à 190 dégâts et ralentit : tu restes collé à ta cible. Heaven's Fury suit : elle frappe plusieurs fois, et encore plus fort sur les monstres. Ascend sert surtout à te jeter dans le combat.
 
 @Sevarog
 =JUNGLE|PSAPPUPSPSUSSAAUAA|186|
 =OFFLANE|PSAPPUPSPSUSSAAUAA|313|
++JUNGLE|19|FireBlossom 100 0,Elafrost 100 0,FluxMatrix 100 0,Vainglory 0 93,Forticus 0 90,WorldBreaker 0 33,CrystallineCuirass 0 33,UnbrokenWill 0 25,TaintedGuard 0 25|NyrWarboots 50,Razorback 39,SaphirsMantle 11
++OFFLANE|37|FireBlossom 100 0,TaintedGuard 100 0,FistOfJazuul 100 0,Forticus 0 90,WorldBreaker 0 56,Vainglory 0 55,FluxMatrix 0 24,Orion 0 24,ClawOfHermes 0 23|NyrWarboots 45,SaphirsMantle 29,Razorback 26
 ?PSA|Siphon revient deux fois plus vite au dernier niveau (6,6 à 3 s), coûte peu et vole des PV max aux héros : c'est ta compétence de tous les instants. Subjugate suit, pour retenir les ennemis dans sa zone. Phantom Rush, ta ruée, vient en dernier.
 
 @Shinbi
 =JUNGLE|PSAPPUPSPSUSSAAUAA|108|
 =OFFLANE|PSAPPUPSPSUSSAAUAA|898|
++JUNGLE|57|SpiritOfAmir 100 0,Prophecy 100 0,Shadebinder 100 0,OblivionCrown 0 81,Caustica 0 67,Oathkeeper 0 57,Megacosm 0 43,Magnify 0 21,Stonewall 0 17,WraithLeggings 0 14|Tempest 70,Obelisk 16,Typhoon 14
++OFFLANE|150|OrbOfGrowth 100 0,Oathkeeper 87 6,TaintedScepter 63 28,Magnify 37 0,Voidbinder 13 0,OblivionCrown 0 53,WraithLeggings 0 48,Megacosm 0 46,Overseer 0 26,WorldBreaker 0 24,GolemsGift 0 17,Caustica 0 16|Typhoon 59,Tempest 26,Obelisk 12
 ?PSA|Line Tempo fait tes plus gros dégâts (100 à 260), et sa recharge tombe de 7 à 3 s : tu peux la lancer presque sans arrêt. Circle Rhythm suit pour son bouclier et ses loups. Rushing Beat sert surtout à te déplacer.
 
 @Boost
 =MIDLANE|ASPAAUASASUSSPPUPP|38|
 =CARRY|PASAAUAPAPUPPSSUSS|309|
++MIDLANE|27|StormBreaker 100 0,TaintedRounds 100 0,Terminus 100 0,Demolisher 0 50,PlasmaBlade 0 33,Vanquisher 0 17|Pacifier 82,Liberator 12
++CARRY|372|PlasmaBlade 100 0,Vanquisher 100 0,Imperator 96 0,StormBreaker 4 0,Terminus 0 82,TaintedRounds 0 70,SkySplitter 0 58,Demolisher 0 57,Viper 0 13|Liberator 54,Pacifier 40
 ?APS|Hypercharge a un bonus permanent : chaque attaque de base fait 5 à 21 dégâts en plus. Plasma Grenade suit pour son explosion et son gros ralentissement (45 à 65 %). Air Assault sert surtout à te déplacer.
 ?ASP|Hypercharge a un bonus permanent : chaque attaque de base fait 5 à 21 dégâts en plus. Air Assault suit, pour planer plus souvent (21 à 16 s) et tirer des missiles plus forts. Plasma Grenade vient en dernier.
 
 @Sparrow
 =CARRY|ASPAAUASASUSSPPUPP|569|SPA 36
++CARRY|398|LightningHawk 78 0,StormBreaker 58 3,Spectra 58 0,Vanquisher 42 7,TaintedRounds 28 41,Imperator 15 26,DustDevil 15 8,SkySplitter 8 13,Demolisher 0 64,Kingsbane 0 45,Terminus 0 19,Equinox 0 19,Viper 0 15|Pacifier 57,Liberator 27,Eviscerator 16
 ?ASP|Piercing Shot fait jusqu'à 225 dégâts, plus 185 % de ta puissance physique, et traverse tout. Heightened Senses suit pour la vitesse d'attaque (25 à 45 %). Hail of Arrows ralentit déjà toute une zone au premier niveau.
 
 @Steel
 =OFFLANE|APSAAUAPAPUPPSSUSS|445|
 =SUPPORT|APSAAUAPAPUPPSSUSS|1063|
++OFFLANE|73|FireBlossom 100 0,TaintedGuard 100 0,FluxMatrix 84 0,Forticus 16 24,Vainglory 0 95,CrystallineCuirass 0 48,UnbrokenWill 0 31,WardensFaith 0 31,Elafrost 0 21|Razorback 48,NyrWarboots 29,GoblinGlue 14,SaphirsMantle 10
++SUPPORT|242|Xenia 52 16,Dynamo 52 0,GaiaGreaves 52 0,Forticus 48 0,RaimentOfRenewal 47 20,TaintedCharm 47 0,FireBlossom 1 21,Frostguard 0 72,FluxMatrix 0 35,Vainglory 0 33,Vanguardian 0 20,CrystallineCuirass 0 17,AegisOfAgawar 0 17,UnbrokenWill 0 16,FrostedLure 0 16,Transference 0 16|Sanctification 57,Leafsong 28,RiftWalkers 16
 ?APS|Shield Bash revient vite (10 à 8 s), coûte peu de mana et frappe selon les PV de la cible : elle fait mal même aux tanks. Bull Rush suit pour ses dégâts et une ruée plus fréquente (15 à 11 s). Force Shield bloque déjà tous les projectiles au premier niveau.
 
 @Terra
 =OFFLANE|PASPPUPAPAUAASSUSS|373|
++OFFLANE|39|Elafrost 100 0,TaintedGuard 100 0,Transference 64 22,Stonewall 36 0,Vainglory 0 67,Forticus 0 55,Rebirth 0 36,VoidHelm 0 18,GaiaGreaves 0 13,CrystallineCuirass 0 9,Frostguard 0 8,Leviathan 0 8|Razorback 68,SaphirsMantle 18,NyrWarboots 14
 ?PAS|Ruthless Assault frappe deux fois, gagne beaucoup de dégâts (50 à 190 par coup), et sa recharge passe de 13 à 8 s. Wild Rush suit pour foncer plus fort et plus souvent. Highland Hurl réduit déjà l'armure au premier niveau.
 
 @Fey
 =MIDLANE|SAPSSUASASUAAPPUPP|197|SPA 42
++MIDLANE|327|Combustion 100 0,WraithLeggings 100 0,Megacosm 100 0,Caustica 0 74,TaintedScepter 0 59,OblivionCrown 0 50,Overseer 0 36,Noxia 0 32,Spellbreaker 0 25,Lifebinder 0 8|Epoch 64,Soulbearer 24,TimeFluxBand 10
 ?SAP|Harvest Nettles revient sans arrêt (5 à 3 s) : c'est ton tir de tous les instants. Untamed Growth suit, car ses dégâts triplent (100 à 300) sur toute une zone. Bramble Patch vient en dernier.
 
 @TwinBlast
 =CARRY|PASPPUPAPAUAASSUSS|1684|
++CARRY|631|Solaris 100 0,Vanquisher 73 1,StormBreaker 73 0,Imperator 27 52,Ashbringer 27 41,TaintedRounds 0 54,Terminus 0 38,Infernum 0 23,Viper 0 20,Equinox 0 20,Demolisher 0 13,Necrosis 0 11|Pacifier 61,Liberator 31
 ?PAS|Vaporize fait tes plus gros dégâts (105 à 285), et sa recharge tombe de 13 à 7 s. Vortex Grenade suit pour ses dégâts et un ralentissement plus fréquent. Rocket Dash, ta ruée, revient déjà plus vite quand tu touches un héros.
 
 @Impaler
 =MIDLANE|PSAPPUPSPSUSSAAUAA|393|
++MIDLANE|88|Voidbinder 78 8,Entropy 78 4,Dreambinder 78 0,AzureCore 22 0,Combustion 22 0,Soulbinder 22 0,OblivionCrown 0 63,Magnify 0 50,Megacosm 0 46,TaintedScepter 0 39,VoidHelm 0 28,Forticus 0 27,Lifebinder 0 20,Caustica 0 8|Soulbearer 65,Epoch 30
 ?PSA|Rupture lance 5 lames, et chacune fait plus mal à chaque niveau, avec une recharge de 9 à 7 s. Bloodbound suit pour ses dégâts et la vitesse d'attaque (20 à 40 %). Arterial Grip coûte de plus en plus de mana et vient en dernier.
 
 @Wraith
 =MIDLANE|APSAAUAPAPUPPSSUSS|233|
++MIDLANE|75|Alternator 100 0,Vanquisher 100 0,Infernum 100 0,ThePerforator 0 47,NuclearRounds 0 30,Solstice 0 20,TaintedTrident 0 19,Rebirth 0 13,Deathstalker 0 13,Malady 0 10|Liberator 25,Pacifier 25,Epoch 25,Eviscerator 13
 ?APS|Knock, Knock! est ton tir de précision : il revient presque deux fois plus vite au dernier niveau (11 à 6 s). Peekaboo! suit, car elle marque les ennemis, et Knock, Knock! leur fait alors plus mal. Surprise, Surprise! te camoufle dès le premier niveau.
 
 @Wukong
 =JUNGLE|SAPSSASASSAAAPPPPP|117|
++JUNGLE|22|MantaScythe 100 0,Mindrazor 100 0,Infernum 100 0,Mutilator 0 96,ThePerforator 0 38,TaintedTrident 0 33,Augmentation 0 33|Witchstalker 60,Ortus 20,Nex 20
 ?SAP|High Impact, en posture Corps, fait tes plus gros dégâts (60 à 260), et sa recharge passe de 14 à 9 s ; Cyclebreaker, en posture Esprit, étourdit. Windsurge et Force Push suivent pour leurs dégâts. Cloudwalker et Pole Vault servent surtout à te déplacer.
 
 @Yin
 =JUNGLE|SAPSSUSASAUAAPPUPP|337|
++JUNGLE|106|LightningHawk 100 0,BanditsToll 100 0,TaintedRounds 100 0,Spectra 0 57,Imperator 0 50,Terminus 0 47,Viper 0 46,NuclearRounds 0 43,OnixianQuiver 0 32,SkySplitter 0 25|Eviscerator 42,Exodus 31,Liberator 27
 ?SAP|Windburn allonge ton fouet et renforce tes attaques de base : elles touchent de mieux en mieux les ennemis proches (30 à 70 % des dégâts) et te soignent. Backlash suit pour ses dégâts, avec un coût qui baisse de 60 à 20. Lash Kick sert surtout à sauter sur l'ennemi.
 
 @Tidebinder
 =JUNGLE|ASPSSUSASAUAAPPUPP|54|
++JUNGLE|65|Mindrazor 100 0,Infernum 100 0,ThePerforator 100 0,Nightfall 0 70,ReinforcedCarapace 0 62,Painweaver 0 56,Resolution 0 45,Rebirth 0 33,Mutilator 0 23,Solaris 0 11|
 ?SAP|Severance est une ruée qui frappe fort, avec un bonus de 115 % de ta puissance physique, et elle revient plus souvent (20 à 16 s). Whispering Echoes suit pour ses trois projectiles. Anima Burst te soigne déjà au premier niveau.
 
 @Lizard
 =JUNGLE|APSAAUAPAPUPPSSUSS|689|
 =OFFLANE|APSAAUAPAPUPPSSUSS|349|
++JUNGLE|95|BerserkersAxe 100 0,Augmentation 100 0,Basilisk 77 0,TaintedBlade 23 23,Salvation 0 64,Citadel 0 57,AegisOfAgawar 0 43,Rebirth 0 37,MistmeadowBuckler 0 22,Solstice 0 14,TaintedGuard 0 9,HelixTreads 0 8,Mutilator 0 8,Absolution 0 8|Judgement 46,Brutallax 32,IceskornTalons 11,Gravitum 11
++OFFLANE|66|Augmentation 100 0,Mutilator 100 0,Basilisk 100 0,Citadel 0 83,SkySplitter 0 33,MistmeadowBuckler 0 22,Frostguard 0 22,Tyranny 0 22,TaintedBlade 0 20,BerserkersAxe 0 15,Salvation 0 15|IceskornTalons 41,Judgement 32,Brutallax 27
 ?APS|Spear of Nyr fait 70 à 210 dégâts, coûte peu de mana, et sa recharge passe de 13 à 10 s. Barricade suit : plus tu gardes le bouclier, plus le coup fait mal. Evade sert surtout à te déplacer et à frapper plus vite.
 
 @Zinx
@@ -260,5 +333,9 @@
 =MIDLANE|SPSPSUSPSPUPAAAUAA|85|
 =CARRY|SPSPSUSPSPUPAAAUAA|71|
 =SUPPORT|SPASSUAAAAUPPPPUSS|126|
++OFFLANE|32|Prophecy 100 0,Orion 100 0,Spectra 100 0,CursedRing 0 93,Magnify 0 71,OblivionCrown 0 60,Entropy 0 36,Shadebinder 0 20,Rebirth 0 20|
++MIDLANE|40|Prophecy 100 0,Orion 100 0,Shadebinder 100 0,CursedRing 0 100,LightningHawk 0 33,WraithLeggings 0 33,Voidbinder 0 33,Spectra 0 33,Kingsbane 0 33,Magnify 0 14|
++CARRY|80|Prophecy 100 0,Orion 100 0,Shadebinder 100 0,Spectra 0 69,Kingsbane 0 54,Magnify 0 53,OblivionCrown 0 38,SkySplitter 0 38,Augmentation 0 25,TaintedRounds 0 24|
++SUPPORT|121|Marshal 66 0,Lunaria 66 0,Dynamo 66 0,Spectra 34 14,Orion 34 7,Prophecy 34 0,Everbloom 0 31,CursedRing 0 27,TaintedScepter 0 24,Windcaller 0 21,Timewarp 0 18,TaintedTotem 0 15,Shadebinder 0 15,Magnify 0 13,Rebirth 0 11,GalaxyGreaves 0 8,Devotion 0 8|Tranquility 47,Silentium 40,Reclamation 10
 ?SPA|Bad Medicine blesse deux fois, coûte peu de mana et revient vite (10 à 6 s) : c'est ta compétence d'attaque. Ricochet suit pour ses dégâts et son étourdissement. Infuse soigne un allié : hors du support, elle peut attendre.
 ?APS|En support, Infuse passe avant tout : ton soin monte de 70 à 210 PV, et sa recharge baisse de 11 à 7 s. Ricochet suit pour ses dégâts et son étourdissement. Bad Medicine reçoit des points tôt pour gêner l'ennemi, puis attend la fin.

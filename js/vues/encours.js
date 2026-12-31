@@ -1,7 +1,7 @@
 // Le build en cours : le dernier ouvert ou commencé. On y ajoute des items depuis n'importe quelle page ; il reste sur l'appareil.
 import { app, rangement } from '../etat.js';
 import { h, imgItem, imgHeros, feuille, annoncer } from '../dom.js';
-import { versLien, depuisLien, placeDansBuild, utileAuRole, garderRole, roleDe, EMPLACEMENTS } from '../conseils.js';
+import { versLien, depuisLien, placeDansBuild, utileAuRole, direJoue, garderRole, roleDe, EMPLACEMENTS } from '../conseils.js';
 import { enumerer, ligneStats, NOTES, EN_ROLE } from '../termes.js';
 import { choisirHeros } from './builds.js';
 
@@ -67,10 +67,10 @@ export function boutonBuild(i, B = lireEnCours(), long = false) {
   const b = h('button.bouton.ajout', { type: 'button', 'data-ajout': i.id, 'data-long': long, onclick: () => toucher(i) }); habiller(b, B); return b;
 }
 
-// « Excellent sur Khaimera, utile en jungle » : ce que valent l'item pour le héros du build, et pour son rôle s'il lui convient.
+// « Excellent sur Khaimera, très joué en jungle » : ce que vaut l'item pour le héros du build, et pour son rôle.
 function noter(p, B) {
   const x = B && app.D.heros.get(B.heros), i = app.D.items.get(p.dataset.noteBuild), s = x?.items.find((k) => k.id === i.id), role = x && roleDe(x, B);
-  const utile = x && utileAuRole(app.D, x, role, i) ? `utile ${EN_ROLE[role].replace(/^./, (l) => l.toLowerCase())}` : '';
+  const joue = x && direJoue(app.D, x, role, i), utile = joue ? (s && joue.sien ? joue.court : joue.texte) : x && utileAuRole(app.D, x, role, i) ? `utile ${EN_ROLE[role].replace(/^./, (l) => l.toLowerCase())}` : '';
   p.className = `note note-${s?.note || 1}`; p.textContent = [s && `${NOTES[s.note]} sur ${x.nom}`, utile].filter(Boolean).join(', ').replace(/^./, (l) => l.toUpperCase()); p.hidden = !p.textContent;
 }
 export const noteBuild = (i, B) => { const p = h('p.note', { 'data-note-build': i.id }); noter(p, B); return p; };

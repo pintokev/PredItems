@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { chemin, lire } from '../scripts/commun.mjs';
 import { fusionner, filtrer, FILTRES_VIDES } from '../js/fusion.js';
 import { creerSeance, progresVide, typesPossibles, TYPES, SUJETS, ECART_RATE, DELAIS } from '../js/quiz-moteur.js';
-import { totaux, suggerer, alertes, autresHeros, ordreConseille, versLien, depuisLien, incompatibles, placeDansBuild, roleDe, garderRole, roleAvec, utileAuRole, ordreCompetences, prioriteDe } from '../js/conseils.js';
-import { lirePage } from '../scripts/ordres.mjs';
+import { totaux, suggerer, alertes, autresHeros, ordreConseille, versLien, depuisLien, incompatibles, placeDansBuild, roleDe, garderRole, roleAvec, utileAuRole, ordreCompetences, prioriteDe, classerItems, jouesAuRole, direJoue, estJoue, sourceRole } from '../js/conseils.js';
+import { lirePage, lireItems } from '../scripts/ordres.mjs';
 import { ROLES } from '../js/termes.js';
 
 const src = Object.fromEntries(['jeu', 'textes', 'synergies', 'lexique', 'nouveautes', 'atouts', 'roles', 'ordres'].map((f) => [f, lire(chemin(`data/${f}.json`))]));
@@ -139,21 +139,48 @@ test('rôle : un build complet, sans alerte grave, pour les 57 héros dans les 5
     const b = remplir(h, role), noms = `${h.nom} ${role} : ${b.map((i) => i.id)}`;
     assert.deepEqual(alertes(D, h, null, b, role).filter((a) => ['erreur', 'stat', 'doublon', 'trop'].includes(a.genre)).map((a) => a.texte), [], noms);
     // Dans ses rôles habituels, le héros garde surtout des items rédigés pour lui, ou utiles à ce rôle.
-    if (h.roles.includes(role)) assert.ok(b.filter((i) => h.items.some((s) => s.id === i.id) || utileAuRole(D, h, role, i)).length >= 4, noms);
+    if (h.roles.includes(role)) assert.ok(b.filter((i) => h.items.some((s) => s.id === i.id) || utileAuRole(D, h, role, i) || estJoue(D, h, role, i)).length >= 4, noms);
     for (const s of suggerer(D, h, [], 12, role)) { assert.ok(s.raison.length > 30); if (s.role) assert.equal(s.role, D.roles[role].items.get(s.item.id).raison); }
   }
 });
 test('rôle : les conseils changent vraiment, et sans rôle rien ne bouge', () => {
   const ids = (h, role) => remplir(H(h), role).map((i) => i.id);
-  assert.ok(ids('Khaimera', 'JUNGLE').includes('MantaScythe')); assert.ok(!ids('Khaimera', 'OFFLANE').includes('MantaScythe'));
+  // Khaimera : les trois premiers achats des joueurs de jungle y sont, et pas en offlane.
+  for (const id of ['Terminus', 'Malady', 'Necrosis']) { assert.ok(ids('Khaimera', 'JUNGLE').includes(id), id); assert.ok(!ids('Khaimera', 'OFFLANE').includes(id), id); }
   assert.ok(ids('Kwang', 'JUNGLE').includes('SpiritOfAmir')); assert.ok(!ids('Kwang', 'OFFLANE').includes('SpiritOfAmir')); // fait pour la jungle
   // En support, au moins trois items d'équipe pour tous ceux qui jouent ce rôle, et un build moins cher que dans leur autre rôle.
   const prix = (l) => l.reduce((s, i) => s + i.total, 0);
   for (const h of [...D.heros.values()].filter((x) => x.roles.includes('SUPPORT'))) {
-    const b = remplir(h, 'SUPPORT'); assert.ok(b.filter((i) => D.roles.SUPPORT.items.has(i.id)).length >= 3, `${h.nom} : ${b.map((i) => i.id)}`);
+    const b = remplir(h, 'SUPPORT'); assert.ok(b.filter((i) => D.roles.SUPPORT.items.has(i.id) || estJoue(D, h, 'SUPPORT', i)).length >= 3, `${h.nom} : ${b.map((i) => i.id)}`);
     for (const r of h.roles.filter((k) => k !== 'SUPPORT')) assert.ok(prix(b) < prix(remplir(h, r)), `${h.nom} ${r}`);
   }
   for (const h of D.heros.values()) assert.deepEqual(suggerer(D, h, [], 10).map((s) => [s.item.id, s.role]), suggerer({ ...D, roles: {} }, h, [], 10, 'JUNGLE').map((s) => [s.item.id, s.role]), h.nom);
+});
+test('rôle : les items vraiment joués passent devant, et deux rôles ne donnent jamais la même liste', () => {
+  const huit = (h, r) => classerItems(D, h, r).slice(0, 8).map((k) => k.item.id); let releves = 0;
+  for (const h of D.heros.values()) {
+    for (const [r, j] of Object.entries(src.ordres.heros[h.id].joues || {})) {
+      releves++; const l = huit(h, r); for (const [id, [debut]] of Object.entries(j.items)) if (debut >= 50) { assert.ok(l.includes(id), `${h.nom} ${r} : ${id}`); assert.match(direJoue(D, h, r, I(id)).texte, new RegExp(`^très joué .* sur ${h.nom.replace('.', '\\.')}$`)); }
+    }
+    // Entre deux rôles où on connaît les parties, ou deux rôles habituels, la liste change vraiment.
+    const rs = [...new Set([...h.roles, ...Object.keys(h.joues)])]; for (const a of rs) for (const b of rs) if (a < b) assert.ok(huit(h, a).filter((id) => huit(h, b).includes(id)).length <= 7, `${h.nom} ${a} ${b}`);
+    for (const r of Object.keys(ROLES)) {
+      const j = jouesAuRole(D, h, r); assert.equal(j.sien, r in (src.ordres.heros[h.id].joues || {})); assert.match(sourceRole(D, h, r), j.sien ? /^Ce qui est « joué » vient de \d+ parties/ : /^Trop peu de parties/);
+      // Jamais « joué » sans parties derrière : chaque héros cité achète vraiment l'item dans ce rôle.
+      for (const k of classerItems(D, h, r)) if (k.joue && !j.sien) { const cites = j.proches.filter((y) => k.joue.texte.includes(y.nom)); assert.ok(cites.length, k.joue.texte); for (const y of cites) assert.ok(src.ordres.heros[y.id].joues[r].items[k.item.id], `${h.nom} ${r} : ${k.joue.texte}`); }
+    }
+  }
+  assert.ok(releves >= 70); const T = H('TwinBlast'), commun = huit(T, 'MIDLANE').filter((id) => huit(T, 'CARRY').includes(id)).length; assert.ok(commun <= 5, `TwinBlast : ${commun} en commun`);
+  // Un item retiré par un patch, ou un héros sans relevé, ne casse rien.
+  const jeu = structuredClone(src.jeu); jeu.items = jeu.items.filter((i) => i.id !== 'Solaris'); const E = fusionner({ ...src, jeu, corrections: {} }); assert.ok(!classerItems(E, E.heros.get('TwinBlast'), 'CARRY').some((k) => k.item.id === 'Solaris'));
+  const F = fusionner({ ...src, ordres: {}, corrections: {} }); assert.equal(classerItems(F, F.heros.get('TwinBlast'), 'CARRY').some((k) => k.joue), false);
+});
+test('rôle : lecture des items joués sur une page de relevé', () => {
+  const noms = new Map(items.map((i) => [i.en.toLowerCase().replace(/[^a-z0-9]/g, ''), i])), im = (n, k) => `<img alt="${n}" /><svg></svg><p>50% WR</p>${k ? `<p>${k} Matches</p>` : ''}`;
+  const build = (n, trois, quatre) => `Best Carry Crest</span>${im('Marksman Crest', 99)}<div class="evolution-3">${im('Liberator', 30)}${im('Pacifier', 10)}</div><h2 class="hero-section-title">Core Items</h3>${trois.map((x) => im(x)).join('')}<p>${n} Matches</p><h3 class="item-section-title">Fourth Item</h3>${quatre.map(([x, k]) => im(x, k)).join('')} Skill Upgrade Priorities ${im('Rebirth', 900)}`;
+  const l = lireItems(build('1,500', ['Solaris', 'Storm Breaker', 'Vanquisher'], [['Imperator', 30], ['Ashbringer', 10]]) + build(500, ['Solaris', 'Ashbringer', 'Imperator'], [['Terminus', 2]]), noms);
+  assert.equal(l.parties, 2000); assert.deepEqual(l.items, [['Solaris', 100, 0], ['StormBreaker', 75, 0], ['Vanquisher', 75, 0], ['Imperator', 25, 56], ['Ashbringer', 25, 19]]); // deux parties seulement au 4e item : trop peu, on n'en dit rien
+  assert.deepEqual(l.blasons, [['Liberator', 75], ['Pacifier', 25]]); assert.equal(lireItems(build(9, ['Solaris'], []), noms), null); assert.throws(() => lireItems(build(90, ['Item Bidon'], []), noms), /Item inconnu/);
 });
 test('rôle : blason, alertes, rôle habituel et changement de héros', () => {
   const solstone = [...D.roles.SUPPORT.items].filter(([, g]) => g.force === 3).map(([id]) => id).sort(); assert.deepEqual(solstone, items.filter((i) => i.genre === 'blason' && !i.vers.length && /Solstone/.test(i.effet.join())).map((i) => i.id).sort());
