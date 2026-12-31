@@ -10,6 +10,8 @@ import { lireEnCours, boutonBuild, noteBuild, barreBuild } from './encours.js';
 
 let F = { ...FILTRES_VIDES };
 export const large = matchMedia('(min-width: 62rem)');
+// Les filtres choisis sur la page des items servent aussi à choisir un item dans un build, et inversement.
+export const filtresItems = { get f() { return F; }, set f(v) { F = v; } };
 export const poserFiltres = (m) => { F = { ...FILTRES_VIDES, ...m }; };
 
 export const tuile = (i, { href = `#/items/${i.id}`, clic, actif, bloque, titre, decrite } = {}) => {
@@ -19,36 +21,39 @@ export const tuile = (i, { href = `#/items/${i.id}`, clic, actif, bloque, titre,
 };
 
 // Tout l'item d'un coup d'œil, sans ouvrir sa fiche.
-const blocItem = (i, B, actif) => {
+// Dans une fenêtre de choix (« clic »), un bouton « Choisir » remplace le lien vers la fiche et l'ajout au build.
+const blocItem = (i, B, { actif, clic, bloque, titre, plus } = {}) => {
+  const tete = [imgItem(i, 58), h('div', h('h3', i.fr), h('p', h('span.rarete', RARETES[i.rarete]), ', ', i.total ? h('span.prix', `${nombre(i.total)} or`) : 'gratuit'))];
   return h('article.bloc', { vars: { '--rarete': `var(--r-${i.rarete})` }, 'data-item': i.id },
-    h('div.bloc-tete', h('a', { href: `#/items/${i.id}`, 'aria-current': actif ? 'true' : null }, imgItem(i, 58), h('div', h('h3', i.fr), h('p', h('span.rarete', RARETES[i.rarete]), ', ', i.total ? h('span.prix', `${nombre(i.total)} or`) : 'gratuit'))), boutonBuild(i, B)),
-    noteBuild(i, B),
+    h('div.bloc-tete', clic ? h('div.bloc-nom', tete) : h('a', { href: `#/items/${i.id}`, 'aria-current': actif ? 'true' : null }, tete),
+      clic ? h('button.bouton.ajout', { type: 'button', 'data-choisir': i.id, 'aria-label': `Choisir ${i.fr}`, 'aria-disabled': bloque ? 'true' : null, onclick: clic }, 'Choisir') : boutonBuild(i, B)),
+    titre && h('p.bloc-bloque', `${titre}.`), (B || !clic) && noteBuild(i, B),
     // La phrase automatique d'un composant simple ne ferait que répéter ses statistiques.
-    (i.redige || i.aTraduire || !Object.keys(i.stats).length) && h('p.bloc-resume', riche(i.resume, { termes: false })), detailItem(i),
+    (i.redige || i.aTraduire || !Object.keys(i.stats).length) && h('p.bloc-resume', riche(i.resume, { termes: false })), detailItem(i), plus,
     i.quand && h('p.bloc-quand', h('b', "Quand l'acheter : "), riche(i.quand, { termes: false })));
 };
 
 // Trois formes : images seules, « decrite » (une ligne par item, avec en une phrase ce qu'il fait), « blocs » (tout l'item).
-export function grilles(liste, options, forme) {
-  const B = forme === 'blocs' && lireEnCours();
+const enForme = (l, options, forme, B) => h(forme === 'blocs' ? 'div.blocs' : `div.grille${forme ? `.${forme}` : ''}`, l.map((i) => (forme === 'blocs' ? blocItem(i, B, options?.(i)) : tuile(i, { ...options?.(i), decrite: !!forme }))));
+export function grilles(liste, options, forme, B = forme === 'blocs' && lireEnCours(), titre = null) {
   const o = [];
   for (const [g, nom] of Object.entries(GENRES)) {
     const l = liste.filter((i) => i.genre === g).sort((a, b) => a.fr.localeCompare(b.fr, 'fr'));
-    if (l.length) o.push(h('section.groupe', h('h2', `${nom} `, h('span', String(l.length))), h(forme === 'blocs' ? 'div.blocs' : `div.grille${forme ? `.${forme}` : ''}`, l.map((i) => (forme === 'blocs' ? blocItem(i, B, options?.(i).actif) : tuile(i, { ...options?.(i), decrite: !!forme }))))));
+    if (l.length) o.push(h('section.groupe', h('h2', `${titre || nom} `, h('span', String(l.length))), enForme(l, options, forme, B)));
   }
   return o;
 }
 
-const resumeFiltres = () => {
+const resumeFiltres = (E, sans = []) => {
   const o = [];
-  for (const s of F.stats) o.push([STATS[s].nom, () => (F.stats = F.stats.filter((x) => x !== s))]);
-  for (const p of F.profils) o.push([PROFILS[p], () => (F.profils = F.profils.filter((x) => x !== p))]);
-  if (F.heros) o.push([`Pour ${app.D.heros.get(F.heros)?.nom}`, () => (F.heros = '')]);
-  for (const x of F.renforce) o.push([RENFORCE[x], () => (F.renforce = F.renforce.filter((y) => y !== x))]);
-  for (const t of F.tags) o.push([UTILITES[t], () => (F.tags = F.tags.filter((x) => x !== t))]);
-  if (F.prix) o.push([PRIX[F.prix][0], () => (F.prix = '')]);
-  for (const r of F.raretes) o.push([RARETES[r], () => (F.raretes = F.raretes.filter((x) => x !== r))]);
-  for (const g of F.genres) o.push([GENRES[g], () => (F.genres = F.genres.filter((x) => x !== g))]);
+  for (const s of E.f.stats) o.push([STATS[s].nom, () => (E.f.stats = E.f.stats.filter((x) => x !== s))]);
+  for (const p of E.f.profils) o.push([PROFILS[p], () => (E.f.profils = E.f.profils.filter((x) => x !== p))]);
+  if (E.f.heros) o.push([`Pour ${app.D.heros.get(E.f.heros)?.nom}`, () => (E.f.heros = '')]);
+  for (const x of E.f.renforce) o.push([RENFORCE[x], () => (E.f.renforce = E.f.renforce.filter((y) => y !== x))]);
+  for (const t of E.f.tags) o.push([UTILITES[t], () => (E.f.tags = E.f.tags.filter((x) => x !== t))]);
+  if (E.f.prix && !sans.includes('prix')) o.push([PRIX[E.f.prix][0], () => (E.f.prix = '')]);
+  if (!sans.includes('raretes')) for (const r of E.f.raretes) o.push([RARETES[r], () => (E.f.raretes = E.f.raretes.filter((x) => x !== r))]);
+  if (!sans.includes('genres')) for (const g of E.f.genres) o.push([GENRES[g], () => (E.f.genres = E.f.genres.filter((x) => x !== g))]);
   return o;
 };
 
@@ -60,7 +65,7 @@ export function vueItems(vue, [id]) {
   const resultats = h('div', { id: 'resultats' }), ailleurs = h('div', { id: 'ailleurs' }), actifs = h('div.actifs'), compte = h('p.discret', { id: 'compte', role: 'status' }), affichage = h('div', { id: 'affichage' }), aussi = h('p.discret', { id: 'aussi' });
   const panneau = large.matches ? h('aside.fiche.scene', { 'aria-label': "Fiche de l'item" }) : null;
   const dessiner = () => {
-    const l = filtrer(app.D, F), r = resumeFiltres(), detaille = rangement.lire('affichage', 'detaille') === 'detaille';
+    const l = filtrer(app.D, F), r = resumeFiltres(filtresItems), detaille = rangement.lire('affichage', 'detaille') === 'detaille';
     affichage.replaceChildren(segments('Affichage', [['detaille', 'Détaillé'], ['court', 'Court']], detaille ? 'detaille' : 'court', (v) => { rangement.ecrire('affichage', v); dessiner(); }));
     compte.textContent = l.length === app.D.items.size ? `${l.length} items` : `${l.length} item${l.length > 1 ? 's' : ''} sur ${app.D.items.size}`;
     // Ceux qui renforcent les attaques et les compétences ne sont pas dans la liste, mais on dit qu'ils existent.
@@ -75,27 +80,28 @@ export function vueItems(vue, [id]) {
     if (panneau) { const m = item || l.find((i) => i.genre === 'fini') || l[0]; if (m) { panneau.style.setProperty('--teinte', m.teinte); remplir(panneau, fiche(m)); } }
   };
   const champ = h('input', { type: 'search', id: 'recherche', placeholder: 'Nom français ou anglais', 'aria-label': 'Chercher un item', autocomplete: 'off', value: F.q, oninput: () => { F.q = champ.value; dessiner(); } });
-  const bouton = h('button.bouton', { type: 'button', id: 'filtres', onclick: () => ouvrirFiltres(dessiner) }, 'Filtres');
+  const bouton = h('button.bouton', { type: 'button', id: 'filtres', onclick: () => ouvrirFiltres(filtresItems, dessiner) }, 'Filtres');
   const liste = h('div', h('h1', 'Items'), rayons('items'), h('div.recherche', champ, bouton), actifs, h('div.compte', compte, affichage), aussi, resultats, ailleurs, barreBuild());
   vue.replaceChildren(panneau ? h('div.volets', liste, panneau) : liste);
   dessiner();
 }
 
-function ouvrirFiltres(dessiner) {
+// « sans » : les groupes inutiles ici, car tous les items proposés y sont pareils.
+function ouvrirFiltres(E, dessiner, { base = [...app.D.items.values()], sans = [], trouver = () => filtrer(app.D, E.f) } = {}) {
   const corps = h('div.filtres');
-  const basculer = (k) => (v) => { F[k] = F[k].includes(v) ? F[k].filter((x) => x !== v) : [...F[k], v]; tracer(); };
+  const basculer = (k) => (v) => { E.f[k] = E.f[k].includes(v) ? E.f[k].filter((x) => x !== v) : [...E.f[k], v]; tracer(); };
   const tracer = () => {
-    const n = filtrer(app.D, F).length;
-    corps.replaceChildren(
-      h('div', h('h3', "Ce que l'effet renforce"), puces("Ce que l'effet renforce", Object.entries(RENFORCE), F.renforce, basculer('renforce'))),
-      h('div', h('h3', 'Utilité'), puces('Utilité', Object.entries(UTILITES), F.tags, basculer('tags'))),
-      h('div', h('h3', 'Statistiques'), puces('Statistiques', ORDRE_STATS.filter((s) => [...app.D.items.values()].some((i) => i.stats[s])).map((s) => [s, STATS[s].nom]), F.stats, basculer('stats'))),
-      h('div', h('h3', 'Classe'), puces('Classe', Object.entries(PROFILS), F.profils, basculer('profils'))),
-      h('div', h('label', { for: 'f-heros' }, h('h3', 'Conseillé pour un héros')), (() => { const s = h('select', { id: 'f-heros', onchange: () => { F.heros = s.value; tracer(); } }, h('option', { value: '' }, 'Tous les héros'), [...app.D.heros.values()].map((x) => h('option', { value: x.id, selected: F.heros === x.id }, x.nom))); return s; })()),
-      h('div', h('h3', 'Prix en or'), puces('Prix', Object.entries(PRIX).map(([k, v]) => [k, v[0]]), F.prix ? [F.prix] : [], (v) => { F.prix = F.prix === v ? '' : v; tracer(); })),
-      h('div', h('h3', 'Type'), puces('Type', Object.entries(GENRES), F.genres, basculer('genres'))),
-      h('div', h('h3', 'Rareté'), puces('Rareté', Object.entries(RARETES), F.raretes, basculer('raretes'))),
-      h('div.pied-feuille', h('button.bouton.nu', { type: 'button', onclick: () => { F = { ...FILTRES_VIDES, q: F.q }; tracer(); } }, 'Effacer'), h('button.bouton.or', { type: 'button', id: 'voir', onclick: () => d.close() }, n ? `Voir ${n} item${n > 1 ? 's' : ''}` : 'Aucun item')));
+    const n = trouver().length;
+    corps.replaceChildren(...[
+      h('div', h('h3', "Ce que l'effet renforce"), puces("Ce que l'effet renforce", Object.entries(RENFORCE), E.f.renforce, basculer('renforce'))),
+      h('div', h('h3', 'Utilité'), puces('Utilité', Object.entries(UTILITES), E.f.tags, basculer('tags'))),
+      h('div', h('h3', 'Statistiques'), puces('Statistiques', ORDRE_STATS.filter((s) => base.some((i) => i.stats[s])).map((s) => [s, STATS[s].nom]), E.f.stats, basculer('stats'))),
+      h('div', h('h3', 'Classe'), puces('Classe', Object.entries(PROFILS), E.f.profils, basculer('profils'))),
+      h('div', h('label', { for: 'f-heros' }, h('h3', 'Conseillé pour un héros')), (() => { const s = h('select', { id: 'f-heros', onchange: () => { E.f.heros = s.value; tracer(); } }, h('option', { value: '' }, 'Tous les héros'), [...app.D.heros.values()].map((x) => h('option', { value: x.id, selected: E.f.heros === x.id }, x.nom))); return s; })()),
+      !sans.includes('prix') && h('div', h('h3', 'Prix en or'), puces('Prix', Object.entries(PRIX).map(([k, v]) => [k, v[0]]), E.f.prix ? [E.f.prix] : [], (v) => { E.f.prix = E.f.prix === v ? '' : v; tracer(); })),
+      !sans.includes('genres') && h('div', h('h3', 'Type'), puces('Type', Object.entries(GENRES), E.f.genres, basculer('genres'))),
+      !sans.includes('raretes') && h('div', h('h3', 'Rareté'), puces('Rareté', Object.entries(RARETES), E.f.raretes, basculer('raretes'))),
+      h('div.pied-feuille', h('button.bouton.nu', { type: 'button', onclick: () => { E.f = { ...FILTRES_VIDES, q: E.f.q }; tracer(); } }, 'Effacer'), h('button.bouton.or', { type: 'button', id: 'voir', onclick: () => d.close() }, n ? `Voir ${n} item${n > 1 ? 's' : ''}` : 'Aucun item'))].filter(Boolean));
   };
   tracer();
   const d = feuille('Filtres', corps, { auFermer: dessiner });
@@ -136,18 +142,29 @@ function ligneHeros(x) {
     h('div', h('p.haut', h('a.nom', { href: `#/heros/${x.heros.id}` }, x.heros.nom), h(`span.note.note-${x.note}`, NOTES[x.note])), c && nomComp(c), h('p', riche(x.pourquoi)), c && h('div.detail', effetComp(x.heros, c))));
 }
 
-// Fenêtre de choix d'un item, partagée par la comparaison et les builds.
-export function choisirItem(titre, { liste, choisir, bloque, suggestions } = {}) {
+// Fenêtre de choix d'un item, partagée par la comparaison, les builds et l'admin : tout ce que fait chaque item, et les filtres de la page des items.
+// « suggestions » : les items conseillés, du meilleur au moins bon ; les premiers qui passent les filtres s'affichent d'abord, au plus « combien ».
+export function choisirItem(titre, { liste, choisir, bloque, suggestions = [], combien = 8, conseil = 'Conseillés', raison, build = null, filtres = { f: { ...FILTRES_VIDES } } } = {}) {
+  const base = liste || [...app.D.items.values()], dans = new Set(base.map((i) => i.id)), pareils = (k) => new Set(base.map((i) => i[k])).size < 2;
+  const sans = [['genre', 'genres'], ['rarete', 'raretes'], ['total', 'prix']].filter(([k]) => pareils(k)).map(([, g]) => g);
   let q = '';
-  const zone = h('div'), base = liste || [...app.D.items.values()];
+  const trouver = () => filtrer(app.D, { ...filtres.f, q, ...(sans.includes('genres') && { genres: [] }), ...(sans.includes('raretes') && { raretes: [] }), ...(sans.includes('prix') && { prix: '' }) }).filter((i) => dans.has(i.id));
+  const zone = h('div'), actifs = h('div.actifs'), compte = h('p.discret', { role: 'status' }), affichage = h('div');
+  const opt = (i) => { const b = bloque?.(i); return { bloque: !!b, titre: b, plus: raison?.(i), clic: () => { if (b) return; d.close(); choisir(i); } }; };
+  const enHaut = () => { tracer(); d.querySelector('.feuille-corps').scrollTop = 0; };
   const tracer = () => {
-    const ids = new Set(filtrer(app.D, { ...FILTRES_VIDES, q }).map((i) => i.id)), l = base.filter((i) => ids.has(i.id));
-    const opt = (i) => { const b = bloque?.(i); return { bloque: !!b, titre: b, clic: () => { if (b) return; d.close(); choisir(i); } }; };
-    zone.replaceChildren(...(!q && suggestions?.length ? [h('section.groupe', h('h2', 'Conseillés'), h('div.grille', suggestions.map((i) => tuile(i, opt(i)))))] : []), ...(l.length ? grilles(l, opt) : [h('p.attente', 'Aucun item ne correspond.')]));
+    const l = trouver(), r = resumeFiltres(filtres, sans), detaille = rangement.lire('affichage', 'detaille') === 'detaille', forme = detaille ? 'blocs' : r.length || q.trim() ? 'decrite' : '';
+    const vus = new Set(l.map((i) => i.id)), dabord = q.trim() ? [] : suggestions.filter((i) => vus.has(i.id)).slice(0, combien), reste = l.filter((i) => !dabord.includes(i));
+    affichage.replaceChildren(segments('Affichage', [['detaille', 'Détaillé'], ['court', 'Court']], detaille ? 'detaille' : 'court', (v) => { rangement.ecrire('affichage', v); tracer(); }));
+    compte.textContent = l.length === base.length ? `${l.length} ${sans.includes('prix') ? 'blasons' : 'items'}` : `${l.length} sur ${base.length}`; bouton.textContent = r.length ? `Filtres (${r.length})` : 'Filtres';
+    actifs.replaceChildren(...r.map(([t, oter]) => h('button', { type: 'button', 'aria-label': `Retirer le filtre ${t}`, onclick: () => { oter(); enHaut(); } }, t)));
+    zone.replaceChildren(...(dabord.length ? [h('section.groupe', { 'data-conseilles': '' }, h('h2', `${conseil} `, h('span', String(dabord.length))), enForme(dabord, opt, forme, build))] : []),
+      ...(l.length ? grilles(reste, opt, forme, build, dabord.length && sans.includes('genres') ? 'Tous les autres' : null) : [h('p.attente', 'Aucun item ne correspond. ', h('button.bouton', { type: 'button', onclick: () => { filtres.f = { ...FILTRES_VIDES, q: filtres.f.q }; champ.value = q = ''; enHaut(); } }, 'Tout effacer'))]));
   };
-  const champ = h('input', { type: 'search', placeholder: 'Nom français ou anglais', 'aria-label': 'Chercher un item', autocomplete: 'off', oninput: () => { q = champ.value; tracer(); } });
+  const champ = h('input', { type: 'search', placeholder: 'Nom français ou anglais', 'aria-label': 'Chercher un item', autocomplete: 'off', oninput: () => { q = champ.value; enHaut(); } });
+  const bouton = h('button.bouton', { type: 'button', 'data-filtres': '', onclick: () => ouvrirFiltres(filtres, enHaut, { base, sans, trouver }) }, 'Filtres');
   tracer();
-  const d = feuille(titre, [h('div.recherche', champ), zone]);
+  const d = feuille(titre, [h('div.recherche', champ, bouton), actifs, h('div.compte', compte, affichage), zone]);
 }
 
 // ---------- Comparaison ----------

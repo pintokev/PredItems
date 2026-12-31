@@ -1,9 +1,9 @@
 import { app, rangement } from '../etat.js';
 import { h, imgItem, imgHeros, imgAtout, riche, feuille, annoncer, puces, segments } from '../dom.js';
-import { totaux, suggerer, alertes, autresHeros, ordreConseille, incompatibles, versLien, depuisLien, compatibilite, blasonFinal, roleDe, garderRole, roleAvec, poidsRole, EMPLACEMENTS, NIVEAU_MAX } from '../conseils.js';
+import { totaux, suggerer, alertes, autresHeros, ordreConseille, incompatibles, versLien, depuisLien, compatibilite, blasonFinal, roleDe, garderRole, roleAvec, poidsRole, utileAuRole, EMPLACEMENTS, NIVEAU_MAX } from '../conseils.js';
 import { blocOrdre, rappelOrdre } from './ordre.js';
 import { nombre, NOTES, ROLES, EN_ROLE, enumerer, sansAccent } from '../termes.js';
-import { badges, choisirItem, corpsFiche } from './items.js';
+import { badges, choisirItem, corpsFiche, filtresItems } from './items.js';
 import { ligneAtout, ligneChoix, choisirAugment, choisirEternel, choisirBenediction } from './atouts.js';
 import { detailItem, listeCompetences, nomComp } from './detail.js';
 import { tuileHeros } from './heros.js';
@@ -60,14 +60,17 @@ export function vueBuild(vue, p) {
 
   const enlever = (id) => { B.items = B.items.filter((k) => k !== id); tout(); };
   const mettre = (i, place) => { if (place !== undefined && B.items[place]) B.items[place] = i.id; else if (B.items.length < EMPLACEMENTS) B.items.push(i.id); tout(); };
+  // Pourquoi cet item, pour ce héros et pour ce rôle.
+  const pourquoi = (heros, r) => [heros && h('p.raison-role', h('b', `Sur ${x().nom} : `), riche(heros)), r && h('p.raison-role', h('b', `${EN_ROLE[role()]} : `), r)];
   const choix = (place) => {
-    const autres = items().filter((_, k) => k !== place);
+    const autres = items().filter((_, k) => k !== place), l = suggerer(D, x(), autres, Infinity, role()), par = new Map(l.map((k) => [k.item.id, k]));
     choisirItem('Choisir un item', {
-      liste: [...D.items.values()].filter((i) => i.genre === 'fini'), suggestions: suggerer(D, x(), autres, 8, role()).map((s) => s.item),
+      liste: [...D.items.values()].filter((i) => i.genre === 'fini'), build: B, filtres: filtresItems,
+      conseil: `Conseillés pour ${x().nom}`, suggestions: l.filter((k) => k.note || k.role || k.score >= 40).map((k) => k.item), raison: (i) => { const k = par.get(i.id); return k && pourquoi(k.note ? k.raison : null, k.role); },
       bloque: (i) => { const c = autres.find((a) => incompatibles(a, i)); return c ? (c.id === i.id ? 'Déjà dans le build' : `Incompatible avec ${c.fr}`) : null; }, choisir: (i) => mettre(i, place),
     });
   };
-  const choixBlason = () => { const l = classerBlasons(D, x(), role()); choisirItem('Choisir un blason', { liste: l, suggestions: l.slice(0, 4), choisir: (i) => { B.blason = i.id; tout(); } }); };
+  const choixBlason = () => { const l = classerBlasons(D, x(), role()); choisirItem('Choisir un blason', { liste: l, build: B, conseil: `Conseillés pour ${x().nom}`, suggestions: l, combien: 4, raison: (i) => pourquoi(x().items.find((k) => k.id === i.id)?.pourquoi, utileAuRole(D, x(), role(), i)?.raison), choisir: (i) => { B.blason = i.id; tout(); } }); };
   const menuSlot = (i, place) => {
     const s = x().items.find((k) => k.id === i.id);
     const d = feuille(i.fr, [h('div.fiche-tete', imgItem(i, 122, '', false), h('div', h('p.nom-en', i.en), badges(i))),
