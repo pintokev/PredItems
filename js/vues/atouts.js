@@ -18,13 +18,17 @@ export const effetAtout = (a) => h('div.detail', { vars: { '--teinte': a.teinte 
   (a.aRevoir || a.aTraduire) && h('p.discret', a.texte));
 
 // Une ligne : image, nom, effet complet, et ce qu'il faut savoir pour choisir.
-export function ligneAtout(a, { lien, bouton, avant, admin, origine } = {}) {
+export function ligneAtout(a, { lien, bouton, avant, admin, origine, suite } = {}) {
   const nom = [lien ? h('a.nom', { href: lienAtout(a) }, a.fr) : h('b.nom', a.fr), a.en !== a.fr && h('span.nom-en.petit', a.en)];
   return h('div.synergie', { 'data-atout': a.id }, imgAtout(a, 54), h('div',
     h('p.haut', nom, a.conseille && h('span.note.note-3', 'Conseillé')), origine && h('p.discret.petit', origineAtout(a)),
-    avant && h('p', riche(avant)), effetAtout(a), a.quand && !a.aTraduire && h('p.quand', h('b', 'Quand le choisir : '), riche(a.quand)), admin && boutonNom(a), bouton));
+    avant && h('p', riche(avant)), effetAtout(a), a.quand && !a.aTraduire && h('p.quand', h('b', 'Quand le choisir : '), riche(a.quand)), admin && boutonNom(a), bouton), suite);
 }
 export const augmentsDe = (x, options) => x.augments.map((a) => ligneAtout(a, options));
+
+const benediction = (b) => h('div', { 'data-atout': b.id }, imgAtout(b, 34), h('div', h('p.haut', h('b', b.fr), h('span.nom-en.petit', b.en)), effetAtout(b)));
+// Les six bénédictions mineures d'un Éternel, avec tout ce qu'elles font : une à choisir dans chaque groupe de trois.
+const mineures = (e) => h('div.mineures', [1, 2].map((p) => h('div', { 'data-place': String(p) }, h('h3', p === 1 ? 'Première bénédiction' : 'Seconde bénédiction', ' ', h('span', '1 au choix sur 3')), h('div.benedictions', e.benedictions.filter((b) => b.place === p).map(benediction)))));
 
 // Un Éternel avec ses deux bénédictions, tel qu'on le choisit avant la partie.
 export function ligneChoix(c, { titre, lien = true, bouton, texte = c.pourquoi } = {}) {
@@ -32,7 +36,7 @@ export function ligneChoix(c, { titre, lien = true, bouton, texte = c.pourquoi }
   return h('div.synergie', { 'data-choix': E.id }, imgAtout(E, 54), h('div',
     h('p.haut', titre || (lien ? h('a.nom', { href: lienAtout(E) }, E.fr) : h('b.nom', E.fr)), h(`span.note.note-${c.joue ? 3 : 1}`, c.joue ? 'Souvent joué' : 'Autre idée')),
     texte && h('p', riche(texte)), effetAtout(E),
-    h('div.benedictions', c.benedictions.filter(Boolean).map((b) => h('div', { 'data-atout': b.id }, imgAtout(b, 34), h('div', h('p.haut', h('b', b.fr), h('span.nom-en.petit', b.en)), effetAtout(b))))), bouton));
+    h('div.benedictions', c.benedictions.filter(Boolean).map(benediction)), bouton));
 }
 
 // Tout ce qui suit le nom. Sert à la page et au quiz (« premier » : ce que la question vient de demander).
@@ -64,7 +68,7 @@ export function vueEternels(vue, [id]) {
   const familles = [...new Set(D.eternels.map((x) => x.famille))];
   const ligne = (x) => h('div.synergie.eternel', { 'data-atout': x.id }, h('a', { href: lienAtout(x), tabindex: '-1', 'aria-hidden': 'true' }, imgAtout(x, 110)),
     h('div', h('p.haut', h('a.nom', { href: lienAtout(x) }, x.fr), h('span.discret.petit', enumerer(x.pour.map((p) => PROFILS[p])))),
-      x.qui && h('p', riche(x.qui)), effetAtout(x), h('p.discret.mineures', x.benedictions.map((b) => h('span', imgAtout(b, 24), b.fr)))));
+      x.qui && h('p', riche(x.qui)), effetAtout(x)), mineures(x));
   vue.replaceChildren(h('div', h('h1', 'Éternels'), rayons('eternels'),
     h('p.intro', "Pendant la sélection des héros, tu choisis un Éternel. Il te donne sa bénédiction majeure, puis tu prends deux de ses bénédictions mineures. Tout est actif dès le début de la partie, gratuitement."),
     familles.map((f) => {
@@ -92,5 +96,5 @@ const choisir = (nom, faire) => h('p', h('button.bouton', { type: 'button', 'ari
 export const choisirAugment = (x, garder) => fenetre(`Augment de ${x.nom}`, (fermer) => x.augments.map((a) => ligneAtout(a, { bouton: choisir(a.fr, () => { fermer(); garder(a); }) })));
 export const choisirEternel = (x, garder) => fenetre('Choisir un Éternel', (fermer) => [
   x.eternels.length > 0 && h('section', h('h3', `Conseillés pour ${x.nom}`), x.eternels.map((c) => ligneChoix(c, { lien: false, bouton: choisir(`${c.eternel.fr} et ses bénédictions conseillées`, () => { fermer(); garder(c.eternel, c.benedictions); }) }))),
-  h('section.section', h('h3', 'Tous les Éternels'), app.D.eternels.map((e) => ligneAtout(e, { bouton: choisir(e.fr, () => { fermer(); garder(e, [null, null]); }) })))]);
+  h('section.section', h('h3', 'Tous les Éternels'), app.D.eternels.map((e) => ligneAtout(e, { suite: mineures(e), bouton: choisir(e.fr, () => { fermer(); garder(e, [null, null]); }) })))]);
 export const choisirBenediction = (e, place, garder) => fenetre(`${place === 1 ? 'Première' : 'Seconde'} bénédiction de ${e.fr}`, (fermer) => e.benedictions.filter((b) => b.place === place).map((b) => ligneAtout(b, { bouton: choisir(b.fr, () => { fermer(); garder(b); }) })));
